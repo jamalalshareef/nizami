@@ -365,7 +365,39 @@ $('impf').onchange=function(e){
     if(o.D&&o.G)dlg('استبدال البيانات الحالية بالنسخة؟',[],function(){D=o.D;G=o.G;CF=o.CF||[];W=o.W||{};P=o.P||null;WT=o.WT||{};FV=o.FV||[];RC=o.RC||[];SM=o.SM||[];RS=o.RS||RS;if(o.WO)WO=o.WO;if(o.WD)WD=o.WD;if(o.WH)WH=o.WH;if(o.WS)WS=o.WS;if(o.WSCH)WSCH=o.WSCH;if(o.MD){MD=o.MD;MLOG=o.MLOG||{};svM()}if(o.PR){PR=o.PR;PL=o.PL||null;PM=o.PM||0;svP()}if(o.ST){ST=o.ST;SG=+o.SG||SG;saveST()}if(o.RSX){RSX=o.RSX;try{localStorage.setItem('cal_rsx',JSON.stringify(RSX))}catch(e){}}if(o.EQP){EQP=o.EQP;try{localStorage.setItem('cal_eq',JSON.stringify(EQP))}catch(e){}}saveW();save();render();search();plan_ui()});else tst('الملف غير صالح.')}catch(x){alert('الملف غير صالح.')}};
   r.readAsText(f);e.target.value=''
 };
-var ERR={},APR='أنت خبير تغذية. قدّر الوجبة في الصورة بأقرب ما يمكن اعتماداً على قيم USDA وأكلات المطبخ العربي. أجب بـ JSON فقط: {"n":"اسم الوجبة بالعربي","k":سعرات,"p":بروتين غرام,"c":كارب غرام,"f":دهون غرام}. إذا في أكثر من صنف اجمعهم في وجبة واحدة واذكرهم في الاسم. احسب الزيت والصلصات المرجحة.';
+var ERR={},APR='أنت خبير تغذية متخصص بتقدير الوجبات من الصور، وبتعرف الأكل العربي والشرق أوسطي (مندي، منسف، مقلوبة، شاورما، فلافل، حمص، فتة، كبسة، مناقيش...) والأكل العالمي.\n'+
+'الخطوات:\n'+
+'1) حدّد كل صنف ظاهر بالصورة بشكل منفصل (الرز لحاله، اللحم لحاله، الخبز، السلطة، الصوص، المشروب...). لا تدمج الأصناف.\n'+
+'2) قدّر وزن كل صنف بالغرام كما هو بالصورة (مطبوخ وجاهز للأكل). استخدم مراجع الحجم: الصحن العادي قطره ~25 سم، الملعقة الكبيرة ~15 غ، الكوب ~240 مل، الكف ~ 100 غ لحم مطبوخ، رغيف الخبز العربي ~60-90 غ.\n'+
+'3) احسب سعرات وماكروز كل صنف حسب وزنه من قيم USDA للأكل المطبوخ (مش النيء)، وللأكلات العربية استخدم قيم واقعية للوصفات الشائعة.\n'+
+'4) أضف الزيت والسمن والزبدة والمايونيز والصلصات والسكر المخفي اللي الأكل بيتحضر فيها عادةً (مثلاً الرز المطبوخ بالسمن، الأكل المقلي، السلطة بزيت). لا تقلل ولا تبالغ.\n'+
+'5) لا تحسب الأواني ولا الديكور، فقط الأكل والمشروبات الظاهرة. إذا الصورة ما فيها أكل، رجّع items فاضية.\n'+
+'أجب بـ JSON فقط بدون أي نص ثاني، بهالشكل بالضبط:\n'+
+'{"items":[{"n":"اسم الصنف بالعربي","g":وزن_بالغرام,"k":سعرات,"p":بروتين_غ,"c":كارب_غ,"f":دهون_غ}],"conf":"high أو medium أو low"}\n'+
+'كل الأرقام للكمية الفعلية المعروضة بالصورة (مش لكل 100 غرام). السعرات لازم تتطابق تقريباً مع 4×بروتين + 4×كارب + 9×دهون.';
+function jparse(t){
+  t=String(t||'').replace(/```(?:json)?/gi,'');
+  var a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<=a)return null;
+  try{return JSON.parse(t.slice(a,b+1))}catch(e){}
+  try{return JSON.parse(t.slice(a,b+1).replace(/,\s*([}\]])/g,'$1'))}catch(e){return null}
+}
+function nn(x){x=parseFloat(ln(String(x==null?'':x)).replace(',','.'));return isFinite(x)&&x>0?x:0}
+function mealFrom(r,g,h){
+  var it=Array.isArray(r.items)?r.items:(r.k!=null?[{n:r.n,g:r.g,k:r.k,p:r.p,c:r.c,f:r.f}]:[]),out=[];
+  it.forEach(function(x){
+    var p=nn(x.p),c=nn(x.c),f=nn(x.f),k=nn(x.k),mk=4*p+4*c+9*f;
+    if(mk>0&&(!k||Math.abs(k-mk)/mk>.15))k=mk;
+    else if(!mk&&k){/* سعرات بدون ماكروز: نتركها كما هي */}
+    if(k>0)out.push({n:String(x.n||'صنف').trim(),g:nn(x.g),k:k,p:p,c:c,f:f})
+  });
+  if(!out.length)return null;
+  var sg=0;out.forEach(function(x){sg+=x.g});
+  if(g>0&&sg>0&&Math.abs(sg-g)/g>.03){var s=g/sg;out.forEach(function(x){x.g*=s;x.k*=s;x.p*=s;x.c*=s;x.f*=s})}
+  var T={g:0,k:0,p:0,c:0,f:0};out.forEach(function(x){T.g+=x.g;T.k+=x.k;T.p+=x.p;T.c+=x.c;T.f+=x.f});
+  T.g=g>0?g:(T.g>0?Math.round(T.g):0);
+  T.n=h||out.map(function(x){return x.n+(x.g>0?' '+Math.round(x.g)+'غ':'')}).join(' + ');
+  T.items=out;T.low=r.conf==='low';return T
+}
 function tab(n){[1,2,3,4].forEach(function(i){$('p'+i).style.display=i===n?'':'none';$('t'+i).className='tb'+(i===n?' on':'')})}
 [1,2,3,4].forEach(function(i){$('t'+i).onclick=function(){tab(i)}});
 function num(id){var v=parseFloat($(id).value);return isNaN(v)?0:v}
@@ -386,30 +418,43 @@ function shrink(f){return new Promise(function(res,rej){
     c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
     URL.revokeObjectURL(u);c.toBlob(function(b){b?res(b):rej()},'image/jpeg',.8)};
   im.onerror=rej;im.src=u})}
+function slp(ms){return new Promise(function(r){setTimeout(r,ms)})}
 async function gem(parts){
   var k=akey();if(!k){msg('أولاً الصق مفتاح Gemini المجاني بالخانة فوق (من aistudio.google.com) واضغط حفظ.');$('kr').style.display='';throw ERR}
-  var M=localStorage.getItem('cal_model')||'gemini-flash-latest';
-  var gu='https://generativelanguage.googleapis.com/v1beta/models/'+M+':generateContent',gb=JSON.stringify({contents:[{role:'user',parts:parts}],generationConfig:{responseMimeType:'application/json'}}),r;
-  try{r=await fetch(gu,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':k},body:gb})}
-  catch(e1){r=await fetch(gu+'?key='+encodeURIComponent(k),{method:'POST',headers:{'content-type':'application/json'},body:gb})}
-  var j=await r.json();
-  if((r.status===400||r.status===403)&&/api key|api_key|permission/i.test(JSON.stringify(j))){localStorage.removeItem('cal_key');msg('المفتاح غير صحيح. الصقه من جديد واضغط حفظ.');$('kr').style.display='';throw ERR}
-  if(r.status===429){msg('خلصت الحصة المجانية أو الطلبات كتيرة. جرب بعد شوي.');throw ERR}
-  if(r.status===404){msg('اسم النموذج غير صحيح. غيّره من "إعدادات الصور".');throw ERR}
-  if(!r.ok)throw new Error((j.error&&j.error.message)||'api');
-  var c=(j.candidates||[])[0];return((c&&c.content&&c.content.parts)||[]).map(function(x){return x.text||''}).join('')
+  var M=localStorage.getItem('cal_model')||'gemini-flash-latest',ms=[M];
+  ['gemini-2.5-flash','gemini-flash-lite-latest','gemini-2.5-flash-lite'].forEach(function(x){if(ms.indexOf(x)<0)ms.push(x)});
+  var gb=JSON.stringify({contents:[{role:'user',parts:parts}],generationConfig:{responseMimeType:'application/json',temperature:.2}}),busy=0,quota=0,last='';
+  for(var i=0;i<ms.length;i++){
+    var gu='https://generativelanguage.googleapis.com/v1beta/models/'+ms[i]+':generateContent';
+    for(var t=0;t<2;t++){
+      msg(i||t?'النموذج مشغول، عم أجرّب مرة ثانية ('+(i*2+t+1)+'/'+ms.length*2+')...':'عم أقرأ الصورة...');
+      var r,j;
+      try{try{r=await fetch(gu,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':k},body:gb})}
+        catch(e1){r=await fetch(gu+'?key='+encodeURIComponent(k),{method:'POST',headers:{'content-type':'application/json'},body:gb})}
+        j=await r.json()}catch(e2){last=e2&&e2.message||'network';await slp(1500);continue}
+      if((r.status===400||r.status===403)&&/api key|api_key|permission/i.test(JSON.stringify(j))){localStorage.removeItem('cal_key');msg('المفتاح غير صحيح. الصقه من جديد واضغط حفظ.');$('kr').style.display='';throw ERR}
+      if(r.ok){var c=(j.candidates||[])[0],x=((c&&c.content&&c.content.parts)||[]).map(function(p){return p.text||''}).join('');if(x)return x;last='رد فاضي';break}
+      if(r.status===429){quota++;break}
+      if(r.status===404){last='النموذج '+ms[i]+' غير موجود';break}
+      if(r.status===503||r.status===500||r.status===502||r.status===504||/high demand|overloaded|unavailable/i.test(JSON.stringify(j))){busy++;last='busy';await slp(1500+t*1500);continue}
+      throw new Error((j.error&&j.error.message)||'api '+r.status)
+    }
+  }
+  if(busy){msg('سيرفرات Google مشغولة هلأ (ضغط مؤقت). جرّب بعد دقيقة أو دقيقتين، أو استخدم البحث أو الإدخال اليدوي.');throw ERR}
+  if(quota){msg('خلصت الحصة المجانية أو الطلبات كتيرة. جرب بعد شوي.');throw ERR}
+  throw new Error(last||'api')
 }
 async function photo(f){
   var st=$('st');st.textContent='عم أقرأ الصورة...';$('cam').disabled=$('gal').disabled=true;
   try{
     var g=num('gr2'),h=$('tx2').value.trim();
-    var p=APR+(g?'\nالوزن الفعلي المقاس: '+g+' غرام. اعتمده بدقة ولا تخمّن الكمية.':'\nإذا لم يُذكر وزن قدّر الكمية من الصورة وضمّنها في الاسم.')+(h?'\nاسم الأكل: '+h:'');
+    var p=APR+(g?'\nالوزن الكلي المقاس لكل الأكل بالصورة: '+g+' غرام. وزّعه على الأصناف بحيث مجموع أوزانها = '+g+' غرام بالضبط، وحسب السعرات على هالأوزان.':'\nما في وزن مقاس، قدّر الأوزان من الصورة بالمراجع.')+(h?'\nالمستخدم بيقول إن الأكل: '+h+'.':'');
     var t=await gem([{inline_data:{mime_type:'image/jpeg',data:await b64(await shrink(f))}},{text:p}]);
-    var m=t.match(/\{[\s\S]*\}/),r=m&&JSON.parse(m[0]);
-    if(!r||!(+r.k>0))throw 0;
-    $('mn').value=r.n||h||'وجبة';$('mg').value=g||'';$('mk').value=Math.round(+r.k);
-    $('mp').value=r1(+r.p||0);$('mc').value=r1(+r.c||0);$('mf').value=r1(+r.f||0);
-    $('mnote').textContent='تقدير بالذكاء الاصطناعي. راجع الأرقام وعدّلها قبل ما تضيف.';
+    var r=jparse(t),T=r&&mealFrom(r,g,h);
+    if(!T)throw new Error(r&&Array.isArray(r.items)&&!r.items.length?'ما لقيت أكل بالصورة':'رد غير مفهوم');
+    $('mn').value=T.n;$('mg').value=T.g?Math.round(T.g):'';$('mk').value=Math.round(T.k);
+    $('mp').value=r1(T.p);$('mc').value=r1(T.c);$('mf').value=r1(T.f);
+    $('mnote').textContent='تقدير بالذكاء الاصطناعي'+(T.low?' (الصورة مش واضحة، الثقة قليلة)':'')+'. التفصيل: '+T.items.map(function(x){return x.n+(x.g>0?' ~'+Math.round(x.g)+'غ':'')+' = '+Math.round(x.k)+' سعرة'}).join(' · ')+'. راجع الأرقام وعدّلها قبل ما تضيف.';
     st.textContent='الذكاء الاصطناعي بيقدّر الأكل من الصورة. اكتب الوزن بالغرام للدقة.';tab(3)
   }catch(e){if(e!==ERR)st.textContent='ما قدرت أحسب من الصورة'+(e&&e.message?' ('+e.message+')':'')+'. تأكد من الإنترنت وجرب مرة ثانية، أو استخدم البحث.'}
   $('cam').disabled=$('gal').disabled=false
