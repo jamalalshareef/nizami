@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <title>نظامي</title>
 <meta name="theme-color" content="#0b0c0e">
 <link rel="manifest" href="manifest.webmanifest">
@@ -89,7 +89,7 @@ input[type=number],input[type=time]{color:var(--ac)}
 .cta{width:100%;padding:16px;font-size:17px;background:var(--ac);color:#111;border:0;border-radius:14px;font-weight:800}
 select{appearance:none;-webkit-appearance:none}
 body.kb #bn,body.kb #fl{display:none}
-html{min-height:100%}body{min-height:100vh;min-height:100dvh}
+html{min-height:100%}html,body,button,input,select,a,div{touch-action:manipulation;-webkit-tap-highlight-color:transparent}body{min-height:100vh;min-height:100dvh}
 </style>
 </head>
 <body data-tab="0">
@@ -1236,5 +1236,6 @@ try{var bk=+localStorage.getItem('cal_bk')||0;if(Object.keys(D).length>=3&&Date.
 })();
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})</script>
+<script>['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},{passive:false})});var _lt=0;document.addEventListener('touchend',function(e){var n=Date.now();if(n-_lt<300&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))e.preventDefault();_lt=n},{passive:false})</script>
 </body>
 </html>
