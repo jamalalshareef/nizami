@@ -418,20 +418,21 @@ function shrink(f){return new Promise(function(res,rej){
     c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
     URL.revokeObjectURL(u);c.toBlob(function(b){b?res(b):rej()},'image/jpeg',.8)};
   im.onerror=rej;im.src=u})}
+function fx(u,o){var c=new AbortController(),t=setTimeout(function(){c.abort()},25000);o.signal=c.signal;return fetch(u,o).finally(function(){clearTimeout(t)})}
 function slp(ms){return new Promise(function(r){setTimeout(r,ms)})}
 async function gem(parts){
   var k=akey();if(!k){msg('أولاً الصق مفتاح Gemini المجاني بالخانة فوق (من aistudio.google.com) واضغط حفظ.');$('kr').style.display='';throw ERR}
   var M=localStorage.getItem('cal_model')||'gemini-flash-latest',ms=[M];
   ['gemini-2.5-flash','gemini-flash-lite-latest','gemini-2.5-flash-lite'].forEach(function(x){if(ms.indexOf(x)<0)ms.push(x)});
-  var gb=JSON.stringify({contents:[{role:'user',parts:parts}],generationConfig:{responseMimeType:'application/json',temperature:.2}}),busy=0,quota=0,last='';
+  var gb=JSON.stringify({contents:[{role:'user',parts:parts}],generationConfig:{responseMimeType:'application/json',temperature:.2}}),busy=0,quota=0,tmo=0,last='';
   for(var i=0;i<ms.length;i++){
     var gu='https://generativelanguage.googleapis.com/v1beta/models/'+ms[i]+':generateContent';
     for(var t=0;t<2;t++){
       msg(i||t?'النموذج مشغول، عم أجرّب مرة ثانية ('+(i*2+t+1)+'/'+ms.length*2+')...':'عم أقرأ الصورة...');
       var r,j;
-      try{try{r=await fetch(gu,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':k},body:gb})}
-        catch(e1){r=await fetch(gu+'?key='+encodeURIComponent(k),{method:'POST',headers:{'content-type':'application/json'},body:gb})}
-        j=await r.json()}catch(e2){last=e2&&e2.message||'network';await slp(1500);continue}
+      try{try{r=await fx(gu,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':k},body:gb})}
+        catch(e1){if(e1&&e1.name==='AbortError')throw e1;r=await fx(gu+'?key='+encodeURIComponent(k),{method:'POST',headers:{'content-type':'application/json'},body:gb})}
+        j=await r.json()}catch(e2){if(e2&&e2.name==='AbortError'){last='انتهت المهلة';tmo++;break}last=e2&&e2.message||'network';await slp(1500);continue}
       if((r.status===400||r.status===403)&&/api key|api_key|permission/i.test(JSON.stringify(j))){localStorage.removeItem('cal_key');msg('المفتاح غير صحيح. الصقه من جديد واضغط حفظ.');$('kr').style.display='';throw ERR}
       if(r.ok){var c=(j.candidates||[])[0],x=((c&&c.content&&c.content.parts)||[]).map(function(p){return p.text||''}).join('');if(x)return x;last='رد فاضي';break}
       if(r.status===429){quota++;break}
@@ -440,6 +441,7 @@ async function gem(parts){
       throw new Error((j.error&&j.error.message)||'api '+r.status)
     }
   }
+  if(tmo&&!busy){msg('الاتصال بـ Google بطيء أو معلّق. تأكد من النت (وطفّي VPN إذا شغّال) وجرّب مرة ثانية.');throw ERR}
   if(busy){msg('سيرفرات Google مشغولة هلأ (ضغط مؤقت). جرّب بعد دقيقة أو دقيقتين، أو استخدم البحث أو الإدخال اليدوي.');throw ERR}
   if(quota){msg('خلصت الحصة المجانية أو الطلبات كتيرة. جرب بعد شوي.');throw ERR}
   throw new Error(last||'api')
