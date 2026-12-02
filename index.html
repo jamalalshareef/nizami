@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>نظامي</title>
 <meta name="theme-color" content="#0b0c0e">
 <link rel="manifest" href="manifest.webmanifest">
@@ -88,6 +88,7 @@ input[type=number],input[type=time]{color:var(--ac)}
 .sh{font-size:11px;color:var(--mut);text-align:center}
 .cta{width:100%;padding:16px;font-size:17px;background:var(--ac);color:#111;border:0;border-radius:14px;font-weight:800}
 select{appearance:none;-webkit-appearance:none}
+body.kb #bn,body.kb #fl{display:none}
 </style>
 </head>
 <body data-tab="0">
@@ -1126,6 +1127,9 @@ function wrender(){
   if(WA){rsess(c);return}
   var tb=el('div','tabs');['تمرين','برامجي','السجل','تقدّمي'].forEach(function(n,i){var b=el('button','tb'+(i===WTAB?' on':''),n);b.onclick=function(){WTAB=i;WE=-1;wrender();scrollTo(0,0)};tb.appendChild(b)});c.appendChild(tb);
   [rhome,rprog,rhist,rstat][WTAB](c)}
+(function(){var T=/^(INPUT|SELECT|TEXTAREA)$/;
+  document.addEventListener('focusin',function(e){if(!T.test(e.target.tagName))return;document.body.classList.add('kb');var t=e.target;setTimeout(function(){try{t.scrollIntoView({block:'center',behavior:'smooth'})}catch(x){}},350)});
+  document.addEventListener('focusout',function(){setTimeout(function(){if(!document.activeElement||!T.test(document.activeElement.tagName))document.body.classList.remove('kb')},150)})})();
 rui();smui();
 /* ---- الأدوية ---- */
 var MD=[],MLOG={},MLS={};
