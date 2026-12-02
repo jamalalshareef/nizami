@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نظامي</title>
+<meta name="theme-color" content="#0b0c0e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="نظامي">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0c0e;--card:#131418;--tx:#f2f3f5;--mut:#8b8f98;--ac:#f7821b;--ln:rgba(255,255,255,.07);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Tajawal",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;max-width:520px;margin-inline:auto;padding:20px 16px;-webkit-font-smoothing:antialiased;line-height:1.5}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.hd b{font-size:22px;font-weight:800}.hd b span{color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:16px;margin-bottom:12px}
+.hero{display:flex;gap:18px;align-items:center}
+.ring{flex:none;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;position:relative;background:rgba(255,255,255,.07)}
+.ring::before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--card)}
+.big{position:relative;font-size:32px;font-weight:800;line-height:1;color:var(--ac);font-variant-numeric:tabular-nums}
+.mcs{flex:1;min-width:0}
+.row{display:flex;gap:8px;align-items:center}
+.bar{height:5px;background:rgba(255,255,255,.07);border-radius:3px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:3px;background:var(--ac);transition:width .4s}
+#pb{background:#60a5fa}#cb{background:#fbbf24}#fb{background:#c084fc}
+.m{font-size:13px;color:var(--mut);margin-top:10px}
+.mh{display:flex;justify-content:space-between}
+.m b{color:var(--tx);font-size:13px;font-weight:600}
+input,select{padding:13px 14px;border-radius:12px;border:1px solid var(--ln);background:#0e0f12;color:var(--tx);font-size:16px;font-family:inherit;min-width:0;width:100%}
+input:focus,select:focus{outline:none;border-color:rgba(247,130,27,.7)}
+button{border:0;border-radius:12px;padding:13px 16px;background:#262930;color:var(--tx);border:1px solid rgba(255,255,255,.08);font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;transition:opacity .15s,transform .1s}
+button:active{transform:scale(.98)}
+button.g{border:0;background:transparent;color:var(--mut);padding:8px 10px;font-size:14px;font-weight:500}
+button.o{background:transparent;color:var(--tx);border:1px solid rgba(255,255,255,.14)}
+button:disabled{opacity:.5}
+.meal{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--ln)}
+.meal:last-child{border:0}
+.s{font-size:12.5px;color:var(--mut)}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.nav b{font-weight:700;font-size:15px}
+.nav button.g{width:38px;height:38px;padding:0;font-size:22px;line-height:1;color:var(--tx);border:1px solid var(--ln);border-radius:12px}
+.res{max-height:230px;overflow:auto;margin-top:8px}
+.res div{padding:12px 4px;border-bottom:1px solid var(--ln);cursor:pointer;display:flex;justify-content:space-between;gap:8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chips button{padding:8px 14px;font-size:14px;background:#0e0f12;color:var(--tx);border:1px solid var(--ln);border-radius:999px;font-weight:500}
+.wk{display:flex;gap:6px;align-items:flex-end;height:110px}
+.wk div{flex:1;text-align:center;font-size:11px;color:var(--mut)}
+.wk i{display:block;background:var(--ac);opacity:.85;border-radius:4px 4px 0 0;margin-bottom:4px}
+.wk i.over{background:#ef4444}
+h3{margin:0 0 12px;font-size:13px;font-weight:700;color:var(--mut);letter-spacing:.3px}
+.tabs{display:flex;gap:4px;margin-bottom:12px;background:#0e0f12;padding:4px;border-radius:12px;border:1px solid var(--ln)}
+.tb{border:0;flex:1;padding:9px 4px;font-size:14px;background:transparent;color:var(--mut);border-radius:9px;font-weight:500}
+.tb.on{background:#262930;color:var(--tx);font-weight:700}
+.f{display:flex;gap:8px;margin-top:8px}
+body{padding-bottom:90px}
+body[data-tab="0"] [data-t]:not([data-t="0"]),body[data-tab="1"] [data-t]:not([data-t="1"]),body[data-tab="2"] [data-t]:not([data-t="2"]),body[data-tab="3"] [data-t]:not([data-t="3"]),body[data-tab="4"] [data-t]:not([data-t="4"]),body[data-tab="5"] [data-t]:not([data-t="5"]),body[data-tab="6"] [data-t]:not([data-t="6"]){display:none}
+#bn{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;display:flex;background:rgba(11,12,14,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+#bn button{flex:1;background:transparent;border:0;border-radius:0;color:var(--mut);padding:14px 4px;font-size:13px;font-weight:500}
+#bn button.on{color:var(--tx);font-weight:700;box-shadow:inset 0 2px 0 var(--ac)}
+.wk.dense{gap:2px}
+.n{color:var(--ac)}
+#left .n{color:inherit}
+input[type=number],input[type=time]{color:var(--ac)}
+.hd .nav{margin:0;gap:4px}
+.hd .nav b{font-size:14px;font-weight:700;white-space:nowrap}
+.hd .nav button.g{width:32px;height:32px;font-size:18px;border-radius:10px}
+.hd .nav #tdy{width:auto;height:32px;padding:0 10px;font-size:13px;color:var(--ac);border:1px solid var(--ln);border-radius:10px;margin-inline-end:4px}
+.wkc{display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.wkc b{font-size:16px}.wkc>span{font-size:22px}
+.ex{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--ln)}
+.ex:last-child{border:0}
+.ck{flex:none;width:34px;height:34px;border-radius:50%;padding:0;border:2px solid rgba(255,255,255,.22);background:transparent;color:#111;font-size:17px;font-weight:800;line-height:1}
+.ck.on{background:var(--ac);border-color:var(--ac)}
+.exw{flex:none;width:62px;padding:9px 6px;font-size:15px;text-align:center}
+#bn button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;padding:9px 2px 10px}
+#bn button i{font-style:normal;font-size:19px;line-height:1}
+.sr{display:grid;gap:6px;align-items:center;padding:5px 4px}
+.sr.dn{background:rgba(247,130,27,.11);border-radius:12px}
+.sr input{padding:10px 2px;text-align:center;font-size:16px;border-radius:10px}
+.sr .ck{justify-self:center}
+.sh{font-size:11px;color:var(--mut);text-align:center}
+.cta{width:100%;padding:16px;font-size:17px;background:var(--ac);color:#111;border:0;border-radius:14px;font-weight:800}
+select{appearance:none;-webkit-appearance:none}
+</style>
+</head>
+<body data-tab="0">
+<div class="hd"><b><span>نظامي</span></b><div class="nav" data-t="0"><button class="g" id="tdy" style="display:none">اليوم</button><button class="g" id="prev" aria-label="اليوم التالي">→</button><b id="dt"></b><button class="g" id="next" aria-label="اليوم السابق">←</button></div></div>
+
+<div class="card hero" data-t="0">
+  <div class="ring" id="ring"><span class="big" id="left">0</span></div>
+  <div class="mcs">
+    <div class="s" id="lt">سعرة متبقية من <span id="goal"></span></div>
+    <div class="m"><div class="mh"><span>بروتين</span><b id="pt"></b></div><div class="bar"><i id="pb"></i></div></div>
+    <div class="m"><div class="mh"><span>كارب</span><b id="ct"></b></div><div class="bar"><i id="cb"></i></div></div>
+    <div class="m"><div class="mh"><span>دهون</span><b id="ft"></b></div><div class="bar"><i id="fb"></i></div></div>
+  </div>
+</div>
+
+<div class="card" id="dsum" data-t="0" style="font-size:14px;line-height:1.8"></div>
+<div class="card" id="bsum" data-t="0" style="font-size:14px;line-height:1.8;display:none"></div>
+<div class="card" id="stc" data-t="0"></div>
+
+<div class="card" id="plancard" data-t="3">
+  <div class="row" style="justify-content:space-between"><h3 style="margin:0">خطتك الذكية</h3><button class="o" id="pbtn" style="padding:8px 14px;font-size:14px">بياناتي</button></div>
+  <div class="s" id="psum" style="margin-top:8px"></div>
+  <div id="pform" style="display:none;margin-top:10px">
+    <div class="f"><select id="psex"><option value="m">ذكر</option><option value="f">أنثى</option></select><input id="page" type="number" inputmode="numeric" placeholder="العمر"></div>
+    <div class="f"><input id="phh" type="number" inputmode="decimal" placeholder="الطول (سم)"><input id="pww" type="number" inputmode="decimal" placeholder="الوزن (كغ)"></div>
+    <div class="f"><select id="pact"></select></div>
+    <div class="f"><select id="pgoal"></select></div>
+    <div class="f" id="prw"><select id="prate"></select></div>
+    <button id="pgo" style="width:100%;margin-top:10px">احسب خطتي</button>
+    <div class="s" style="margin-top:6px">للبالغين 18+. مش بديل عن استشارة دكتور، خصوصاً مع أمراض أو حمل أو رضاعة.</div>
+  </div>
+  <div class="s" id="pexp" style="margin-top:8px;line-height:1.8"></div>
+  <div id="adv"></div>
+</div>
+<div class="card" data-t="1">
+  <div class="s">الوجبة:</div><div class="tabs" id="mt"></div>
+  <div class="tabs"><button class="tb on" id="t1">بحث</button><button class="tb" id="t2">صورة</button><button class="tb" id="t3">يدوي</button><button class="tb" id="t4">باركود</button></div>
+  <div id="p1">
+    <input id="q" placeholder="ابحث عن صنف: رز، دجاج، زيت زيتون...">
+    <div class="res" id="res"></div>
+    <div id="sel" style="display:none;margin-top:10px">
+      <b id="sn"></b> <button class="g" id="fv"></button> <span class="s" id="s100"></span>
+      <div class="row" style="margin-top:8px"><input id="g" type="number" inputmode="decimal" placeholder="الوزن بالغرام"><button id="add">أضف</button></div>
+      <div class="chips" id="un"></div>
+      <div class="s" id="pv" style="margin-top:8px"></div>
+    </div>
+    <button class="o" id="cf" style="margin-top:10px;padding:10px;font-size:14px">+ صنف جديد (من الملصق)</button>
+  </div>
+  <div id="p2" style="display:none">
+    <div class="f"><input id="tx2" placeholder="اسم الأكل (اختياري)"><input id="gr2" type="number" inputmode="decimal" placeholder="غرام" style="width:100px"></div>
+    <div class="f" id="kr" style="display:none"><input id="ki" type="password" placeholder="مفتاح Gemini (يبدأ بـ AIza)"><button id="ks" style="white-space:nowrap">حفظ</button></div>
+    <div class="f"><button id="cam" style="flex:1">صوّر</button><button id="gal" style="flex:1">استديو</button></div>
+    <input type="file" id="fc" accept="image/*" capture="environment" hidden><input type="file" id="fg" accept="image/*" hidden>
+    <div class="s" id="st" style="margin-top:8px">الذكاء الاصطناعي بيقدّر الأكل من الصورة. اكتب الوزن بالغرام إذا بتعرفه للدقة. بعد التقدير بتراجع الأرقام وبتعدّلها قبل الإضافة.</div>
+  </div>
+  <div id="p4" style="display:none">
+    <div class="f"><input id="bc" type="number" inputmode="numeric" placeholder="رقم الباركود (الأرقام تحت الخطوط)"><button id="bgo">بحث</button></div>
+    <div class="f"><button id="bsc" class="o" style="flex:1">تصوير الباركود</button></div>
+    <input type="file" id="bf" accept="image/*" capture="environment" hidden>
+    <div class="s" id="bst" style="margin-top:8px">القيم من قاعدة Open Food Facts المفتوحة وبتحتاج إنترنت. مش كل المنتجات موجودة، وراجعي الأرقام قبل الإضافة.</div>
+  </div>
+  <div id="p3" style="display:none">
+    <div class="s" id="mnote" style="margin-bottom:6px">أدخل القيم للكمية كاملة اللي أكلتها. إذا تركت السعرات فاضية بتنحسب من البروتين والكارب والدهون.</div>
+    <input id="mn" placeholder="الاسم">
+    <div class="f"><input id="mg" type="number" inputmode="decimal" placeholder="غرام (اختياري)"><input id="mk" type="number" inputmode="decimal" placeholder="سعرات"></div>
+    <div class="f"><input id="mp" type="number" inputmode="decimal" placeholder="بروتين"><input id="mc" type="number" inputmode="decimal" placeholder="كارب"><input id="mf" type="number" inputmode="decimal" placeholder="دهون"></div>
+    <button id="madd" style="width:100%;margin-top:10px">أضف</button>
+  </div>
+</div>
+
+<div class="card" data-t="1"><div class="row" style="justify-content:space-between"><h3 style="margin:0">وجباتي المحفوظة</h3><button class="g" id="smm">إدارة</button></div><div id="sml" class="s" style="margin-top:8px"></div></div>
+<div class="card" id="list" data-t="0"></div>
+<div class="card" data-t="2"><h3>التقرير</h3><div class="tabs"><button class="tb on" id="r7">7 أيام</button><button class="tb" id="r30">30 يوم</button></div><div class="wk" id="wk"></div><div class="s" id="rs" style="margin-top:10px;line-height:1.8"></div></div>
+<div class="card" data-t="0"><h3>الماء</h3><div class="row"><button class="o" id="wm" style="padding:10px 16px">−</button><div style="flex:1;text-align:center"><b id="wtx"></b><div class="bar"><i id="wbar"></i></div></div><button id="wp" style="padding:10px 16px">+ كوب</button></div></div>
+<div class="card" data-t="2"><h3>وزني</h3>
+  <div class="row"><input id="wi" type="number" inputmode="decimal" placeholder="وزن هذا اليوم (كغ)"><button id="wadd">سجّل</button></div>
+  <div class="s" id="wsum" style="margin:8px 0"></div><div class="wk" id="wch"></div></div>
+<div class="card" data-t="3"><h3>تذكيرات التسجيل</h3>
+ <div class="f"><input id="r0" type="time"><input id="r1" type="time"><input id="r2" type="time"></div>
+ <div class="s" style="margin-top:8px">فطور · غداء · عشاء (فضّ الخانة لإلغاء التذكير)</div>
+ <div class="f"><button id="rsv" style="flex:1">حفظ وتفعيل</button><button id="rics" class="o" style="flex:1">إضافة للتقويم</button></div>
+ <div class="s" style="margin-top:8px">الإشعارات بتشتغل والصفحة مفتوحة. للتذكير الدائم استخدم "إضافة للتقويم" وبينزل تذكير يومي بتطبيق التقويم.</div></div>
+<div class="card row" data-t="3" style="flex-wrap:wrap">
+  <button class="g" id="goals">الأهداف</button>
+  <button class="g" id="myf">أصنافي</button>
+  <button class="g" id="ai">إعدادات الصور</button>
+  <button class="g" id="exp">حفظ نسخة</button>
+  <button class="g" id="imp">استرجاع نسخة</button>
+  <input type="file" id="impf" accept=".json" hidden>
+</div>
+<div class="s" data-t="3" style="padding:0 4px 20px">البحث والإدخال اليدوي بيشتغلوا بدون إنترنت. الصورة بتحتاج إنترنت ومفتاح Gemini. القيم لكل 100 غرام حسب جداول تركيب الأغذية (USDA) وهي متوسطات. الأصناف المطبوخة ممكن تختلف حسب طريقة الطبخ، والمنتجات الجاهزة الأدق منها قيم الملصق.</div>
+
+<div id="wo" data-t="4"></div>
+<div id="pr" data-t="5"></div>
+<div id="md" data-t="6"></div>
+<nav id="bn"><button class="on" onclick="gt(0)"><i>🏠</i>اليوم</button><button onclick="gt(1)"><i>🍽</i>أكل</button><button onclick="gt(2)"><i>📊</i>التقارير</button><button onclick="gt(3)"><i>🎯</i>الخطة</button><button onclick="gt(4)"><i>🏋️</i>التمارين</button><button onclick="gt(5)"><i>🕌</i>صلاتي</button><button onclick="gt(6)"><i>💊</i>أدويتي</button></nav>
+<script>
+/* [الاسم, سعرات, بروتين, كارب, دهون, وحدة, وزن الوحدة بالغرام] لكل 100 غ */
+var DB=[
+["أرز أبيض مطبوخ",130,2.7,28.2,0.3,"كوب",158],
+["أرز أبيض نيّ",365,7.1,80,0.7,"كوب",185],
+["برغل مطبوخ",83,3.1,18.6,0.2,"كوب",182],
+["برغل نيّ",342,12.3,75.9,1.3,"كوب",140],
+["معكرونة مطبوخة",158,5.8,30.9,0.9,"كوب",140],
+["خبز عربي أبيض",275,9.1,55.7,1.2,"رغيف صغير",60],
+["خبز توست أبيض",266,8.9,49.4,3.3,"شريحة",28],
+["شوفان نيّ",389,16.9,66.3,6.9,"ملعقة كبيرة",7],
+["بطاطا مسلوقة",87,1.9,20.1,0.1,"حبة وسط",150],
+["بطاطا مقلية",312,3.4,41.4,14.7,"حصة",117],
+["بطاطا حلوة مشوية",90,2,20.7,0.2,"حبة وسط",130],
+["صدر دجاج مطبوخ بدون جلد",165,31,0,3.6,"صدر",172],
+["فخذ دجاج مطبوخ بدون جلد",209,26,0,10.9,"فخذ",52],
+["لحم بقر مفروم مطبوخ (10% دهن)",217,26.1,0,11.7,"",0],
+["لحم غنم مطبوخ",250,25.5,0,16.5,"",0],
+["سلمون مطبوخ",206,22.1,0,12.4,"قطعة",150],
+["تونة معلبة بالماء (مصفاة)",116,25.5,0,0.8,"علبة",142],
+["بيض كامل",143,12.6,0.7,9.5,"بيضة",50],
+["بياض بيض",52,10.9,0.7,0.2,"بياضة",33],
+["لبن زبادي كامل الدسم",61,3.5,4.7,3.3,"كوب",245],
+["جبنة بيضاء (فيتا)",264,14.2,4.1,21.3,"شريحة",30],
+["جبنة موزاريلا قليلة الدسم",254,24.3,2.8,15.9,"شريحة",28],
+["حليب كامل الدسم",61,3.2,4.8,3.3,"كوب",244],
+["حليب 2%",50,3.3,4.8,2,"كوب",244],
+["حمص حب مطبوخ",164,8.9,27.4,2.6,"كوب",164],
+["حمص مطحون (متبّل جاهز)",166,7.9,14.3,9.6,"ملعقة كبيرة",15],
+["فول مطبوخ",110,7.6,19.7,0.4,"كوب",170],
+["عدس مطبوخ",116,9,20.1,0.4,"كوب",198],
+["طحينة",595,17,21.2,53.8,"ملعقة كبيرة",15],
+["زيت زيتون",884,0,0,100,"ملعقة كبيرة",13.5],
+["زبدة",717,0.9,0.1,81.1,"ملعقة كبيرة",14],
+["لوز",579,21.2,21.6,49.9,"حفنة",28],
+["جوز",654,15.2,13.7,65.2,"حفنة",28],
+["فستق حلبي",560,20.2,27.2,45.3,"حفنة",28],
+["زبدة فول سوداني",588,25,20,50,"ملعقة كبيرة",16],
+["تمر",277,1.8,74.9,0.2,"حبة",24],
+["موز",89,1.1,22.8,0.3,"حبة وسط",118],
+["تفاح",52,0.3,13.8,0.2,"حبة وسط",182],
+["برتقال",47,0.9,11.8,0.1,"حبة",131],
+["عنب",69,0.7,18.1,0.2,"كوب",151],
+["بطيخ",30,0.6,7.6,0.2,"كوب",152],
+["خيار",15,0.7,3.6,0.1,"حبة",200],
+["بندورة",18,0.9,3.9,0.2,"حبة وسط",123],
+["خس",15,1.4,2.9,0.2,"كوب",36],
+["جزر",41,0.9,9.6,0.2,"حبة",61],
+["باذنجان مطبوخ",35,0.8,8.7,0.2,"كوب",99],
+["سكر",387,0,100,0,"ملعقة صغيرة",4.2],
+["عسل",304,0.3,82.4,0,"ملعقة كبيرة",21],
+["فلافل (مقلية)",333,13.3,31.8,17.8,"قرص",17],
+["لبنة",190,6,4,16,"ملعقة كبيرة",20],
+["جبنة قريش",98,11.1,3.4,4.3,"كوب",226],
+["جبنة شيدر",403,24.9,1.3,33.1,"شريحة",28],
+["زبادي يوناني قليل الدسم",59,10.2,3.6,0.4,"كوب",245],
+["زبادي قليل الدسم",63,5.3,7,1.6,"كوب",245],
+["خبز قمح كامل",252,12.5,42.7,3.5,"شريحة",28],
+["كينوا مطبوخة",120,4.4,21.3,1.9,"كوب",185],
+["سمك فيليه أبيض مشوي",128,26.2,0,2.7,"قطعة",120],
+["جمبري مطبوخ",99,24,0.2,0.3,"",0],
+["بروكلي مطبوخ",35,2.4,7.2,0.4,"كوب",156],
+["سبانخ مطبوخة",23,3,3.8,0.3,"كوب",180],
+["كوسا مطبوخة",20,1.2,4.4,0.3,"كوب",180],
+["فاصوليا خضراء مطبوخة",35,1.9,7.9,0.3,"كوب",125],
+["أفوكادو",160,2,8.5,14.7,"نصف حبة",100],
+["زيتون أخضر",145,1,3.8,15.3,"حبة",4],
+["فراولة",32,0.7,7.7,0.3,"كوب",152],
+["مانجو",60,0.8,15,0.4,"كوب",165],
+["تين طازج",74,0.8,19.2,0.3,"حبة",50],
+["رمان",83,1.7,18.7,1.2,"كوب",174],
+["كاجو",553,18.2,30.2,43.9,"حفنة",28],
+["بذور شيا",486,16.5,42.1,30.7,"ملعقة كبيرة",12],
+["عصير برتقال",45,0.7,10.4,0.2,"كوب",248],
+["مشروب غازي (كولا)",42,0,10.6,0,"علبة",355],
+["شوكولاتة بالحليب",535,7.7,59.4,29.7,"مربع",10]
+];
+var G={k:1764,p:176,c:146,f:53},D={},CF=[],W={},P=null,day=new Date(),cur=null,WT={},FV=[],RC=[],SM=[],RS=['09:00','14:00','20:00'],MT=(function(h){return h<11?0:h<17?1:h<21?2:3})(new Date().getHours());
+try{var s=JSON.parse(localStorage.getItem('cal_goals')||'null');if(s)G=s;D=JSON.parse(localStorage.getItem('cal_data')||'{}');CF=JSON.parse(localStorage.getItem('cal_cf')||'[]');W=JSON.parse(localStorage.getItem('cal_w')||'{}');P=JSON.parse(localStorage.getItem('cal_prof')||'null');WT=JSON.parse(localStorage.getItem('cal_wt')||'{}');FV=JSON.parse(localStorage.getItem('cal_fv')||'[]');RC=JSON.parse(localStorage.getItem('cal_rc')||'[]');SM=JSON.parse(localStorage.getItem('cal_sm')||'[]');RS=JSON.parse(localStorage.getItem('cal_rs')||'null')||RS}catch(e){}
+function save(){try{localStorage.setItem('cal_data',JSON.stringify(D));localStorage.setItem('cal_goals',JSON.stringify(G));localStorage.setItem('cal_cf',JSON.stringify(CF));localStorage.setItem('cal_w',JSON.stringify(W));localStorage.setItem('cal_prof',JSON.stringify(P));localStorage.setItem('cal_wt',JSON.stringify(WT));localStorage.setItem('cal_fv',JSON.stringify(FV));localStorage.setItem('cal_rc',JSON.stringify(RC));localStorage.setItem('cal_sm',JSON.stringify(SM));localStorage.setItem('cal_rs',JSON.stringify(RS))}catch(e){}}
+function key(d){d=d||day;return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+var $=function(i){return document.getElementById(i)};
+function tot(a){var t={k:0,p:0,c:0,f:0};(a||[]).forEach(function(m){t.k+=m.k;t.p+=m.p;t.c+=m.c;t.f+=m.f});return t}
+function fmt(m){return Math.round(m.k)+' سعرة · ب '+r1(m.p)+' · ك '+r1(m.c)+' · د '+r1(m.f)}
+function r1(x){return Math.round(x*10)/10}
+function ln(t){return String(t).replace(/[\u0660-\u0669]/g,function(c){return c.charCodeAt(0)-1632})}
+function now2(){return new Date().toLocaleTimeString('ar-u-nu-latn',{hour:'2-digit',minute:'2-digit'})}
+function all(){return CF.concat(DB)}
+function add(m){m.m=MT;(D[key()]=D[key()]||[]).push(m);save();render();tst('تمت الإضافة')}
+
+function render(){
+  var a=D[key()]||[],t=tot(a),left=Math.round(GK()-t.k);
+  $('tdy').style.display=key()===key(new Date())?'none':'';$('dt').textContent=day.toLocaleDateString('ar-u-nu-latn',{weekday:'long',day:'numeric',month:'long'});
+  $('left').textContent=Math.abs(left);$('goal').textContent=GK();
+  $('lt').firstChild.textContent=left<0?'سعرة زيادة عن ':'سعرة متبقية من ';
+  $('left').style.color=left<0?'#ef4444':'';$('ring').style.background='conic-gradient('+(left<0?'#ef4444':'#f7821b')+' '+Math.min(360,Math.max(0,t.k/GK()*360))+'deg,rgba(255,255,255,.07) 0)';
+  [['p','pt','pb'],['c','ct','cb'],['f','ft','fb']].forEach(function(x){
+    $(x[1]).textContent=Math.round(t[x[0]])+'/'+G[x[0]]+' غ';
+    $(x[2]).style.width=Math.min(100,t[x[0]]/G[x[0]]*100)+'%'});
+  var L=$('list');L.textContent='';
+  if(!a.length){L.textContent='ما في وجبات بعد.';L.className='card s'}
+  else{L.className='card';
+    var gr=[[],[],[],[],[]],GN=['فطور','غداء','عشاء','سناك','وجبات'];
+    a.forEach(function(m,i){gr[m.m==null?4:m.m].push([m,i])});
+    gr.forEach(function(g,gi){if(!g.length)return;
+      var h=document.createElement('div');h.className='row';h.style.cssText='justify-content:space-between;margin-top:10px;padding-bottom:4px;border-bottom:1px solid var(--ln)';
+      var hb=document.createElement('b');hb.textContent=GN[gi];hb.style.cssText='font-size:13px;color:var(--mut)';var hs=document.createElement('span');hs.className='s';hs.textContent=Math.round(tot(g.map(function(x){return x[0]})).k)+' سعرة';
+      var sv=document.createElement('button');sv.className='g';sv.textContent='حفظ';sv.onclick=function(){saveM(g.map(function(x){return x[0]}))};var hr=document.createElement('span');hr.appendChild(hs);hr.appendChild(sv);h.appendChild(hb);h.appendChild(hr);L.appendChild(h);
+      g.forEach(function(e){var m=e[0],i=e[1];
+        var r=document.createElement('div');r.className='meal';
+        var l=document.createElement('div');l.style.flex='1';
+        var n=document.createElement('div');n.textContent=m.n+(m.g?' ('+r1(m.g)+' غ)':'');
+        var d=document.createElement('div');d.className='s';d.textContent=fmt(m)+(m.t?' · '+ln(m.t):'');
+        l.appendChild(n);l.appendChild(d);
+        var ed=document.createElement('button');ed.className='g';ed.textContent='✎';ed.onclick=function(){editM(m)};
+        var x=document.createElement('button');x.className='g';x.textContent='✕';
+        x.onclick=function(){var rm=a.splice(i,1)[0],ix=i;save();render();atoast('انحذفت الوجبة','تراجع',function(){a.splice(ix,0,rm);save();render()},5000)};
+        r.appendChild(l);r.appendChild(ed);r.appendChild(x);L.appendChild(r)})})}
+  water();
+  week();bsum();stcard()
+}
+var RN=7;
+function week(){
+  var C=$('wk');C.textContent='';var mx=G.k,ds=[],n=0,sk=0,sp=0,ok=0;
+  for(var i=RN-1;i>=0;i--){var d=new Date(day.getTime()-i*864e5),t=tot(D[key(d)]);ds.push([d,t.k]);if(t.k>mx)mx=t.k;if(t.k>300){n++;sk+=t.k;sp+=t.p;if(Math.abs(t.k-G.k)<=G.k*0.1)ok++}}
+  ds.forEach(function(x){var c=document.createElement('div'),b=document.createElement('i');b.style.height=Math.max(2,x[1]/mx*80)+'px';if(x[1]>G.k)b.className='over';
+    if(RN===7){var v=document.createElement('div');v.textContent=x[1]?Math.round(x[1]):'';c.appendChild(v)}
+    c.appendChild(b);
+    if(RN===7){var l=document.createElement('div');l.textContent=x[0].toLocaleDateString('ar-u-nu-latn',{weekday:'narrow'});c.appendChild(l)}
+    C.appendChild(c)});
+  C.className='wk'+(RN>7?' dense':'');
+  var tx=n?'متوسط السعرات '+Math.round(sk/n)+' · متوسط البروتين '+Math.round(sp/n)+' غ · أيام ضمن هدفك (±10%): '+ok+' من '+n+' يوم مسجّل':'ما في بيانات كافية لهالفترة.';
+  var ws=Object.keys(W).map(function(k){return[pk(k),W[k]]}).filter(function(a){return a[0]>day.getTime()-RN*864e5&&a[0]<=day.getTime()+864e5}).sort(function(a,b){return a[0]-b[0]});
+  if(ws.length>1)tx+=' · تغيّر الوزن '+r1(ws[ws.length-1][1]-ws[0][1])+' كغ';
+  $('rs').textContent=tx
+}
+function norm(t){return t.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[\u064B-\u0652]/g,'').toLowerCase()}
+function search(){
+  var q=norm($('q').value.trim()),R=$('res');R.textContent='';
+  var L=q?all().filter(function(f){return norm(f[0]).indexOf(q)>=0}):FV.concat(RC.filter(function(x){return FV.indexOf(x)<0})).slice(0,12).map(function(n){return all().filter(function(f){return f[0]===n})[0]}).filter(Boolean);
+  L.slice(0,40).forEach(function(f){
+    var d=document.createElement('div'),a=document.createElement('span'),b=document.createElement('span');
+    a.textContent=(FV.indexOf(f[0])>=0?'★ ':'')+f[0];b.className='s';b.textContent=f[1]+' سعرة/100غ';
+    d.appendChild(a);d.appendChild(b);d.onclick=function(){pick(f)};R.appendChild(d)});
+  if(!L.length&&q)R.textContent='ما لقيت الصنف. أضفه بزر "صنف جديد".'
+}
+function pick(f){
+  cur=f;$('sel').style.display='block';$('sn').textContent=f[0];fvui();
+  $('s100').textContent='لكل 100 غ: '+f[1]+' سعرة، ب '+f[2]+' ك '+f[3]+' د '+f[4];
+  var U=$('un');U.textContent='';
+  if(f[5]&&f[6]){var b=document.createElement('button');b.textContent='1 '+f[5]+' ('+f[6]+' غ)';
+    b.onclick=function(){$('g').value=(parseFloat($('g').value)||0)+f[6];prev()};U.appendChild(b)}
+  $('g').value='';prev();$('g').focus()
+}
+function calc(f,g){var x=g/100;return{n:f[0],g:g,k:f[1]*x,p:f[2]*x,c:f[3]*x,f:f[4]*x,t:now2()}}
+function prev(){var g=parseFloat($('g').value)||0;$('pv').textContent=g>0&&cur?'= '+fmt(calc(cur,g)):''}
+$('q').oninput=search;$('g').oninput=prev;
+$('add').onclick=function(){
+  var g=parseFloat($('g').value);if(!cur||!(g>0))return;
+  RC=[cur[0]].concat(RC.filter(function(x){return x!==cur[0]})).slice(0,8);add(calc(cur,g));$('sel').style.display='none';$('g').value='';cur=null;$('q').value='';search()
+};
+function nums(v,n){var q=v.split(/[,،]\s*/);if(q.length<n)return null;var x=q.slice(1,n).map(Number);return x.some(function(y){return isNaN(y)||y<0})?null:[q[0]].concat(x)}
+$('cf').onclick=function(){dlg('صنف جديد (القيم لكل 100 غرام من الملصق)',[['الاسم',''],['سعرات','','number'],['بروتين','','number'],['كارب','','number'],['دهون','','number']],function(v){var n=v.slice(1).map(Number);if(!v[0]||n.some(function(x){return isNaN(x)||x<0})||!(n[0]>0)){tst('اكتب الاسم والسعرات، والباقي أرقام.');return false}CF.unshift([v[0],n[0],n[1],n[2],n[3],'',0]);save();$('q').value=v[0];search();pick(CF[0])})};
+$('myf').onclick=function(){if(!CF.length){tst('ما عندك أصناف مضافة بعد.');return}dlg('أصنافي',[[CF.map(function(f,i){return (i+1)+'. '+f[0]}).join('\n')+'\n\nرقم الصنف لحذفه:','','number']],function(v){var i=parseInt(v[0])-1;if(!CF[i]){tst('رقم غير صحيح.');return false}CF.splice(i,1);save();search()})};
+$('tdy').onclick=function(){day=new Date();render()};
+$('prev').onclick=function(){day=new Date(day.getTime()+864e5);render()};
+$('next').onclick=function(){day=new Date(day.getTime()-864e5);render()};
+$('goals').onclick=function(){dlg('أهدافك اليومية',[['سعرات',G.k,'number'],['بروتين (غ)',G.p,'number'],['كارب (غ)',G.c,'number'],['دهون (غ)',G.f,'number']],function(v){var a=v.map(Number);if(!a.every(function(n){return n>0})){tst('كل القيم لازم تكون أرقام أكبر من صفر.');return false}G={k:a[0],p:a[1],c:a[2],f:a[3]};save();render()})};
+$('exp').onclick=function(){try{localStorage.setItem('cal_bk',Date.now())}catch(e){}
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({G:G,D:D,CF:CF,W:W,P:P,WT:WT,FV:FV,RC:RC,SM:SM,RS:RS,WO:WO,WD:WD,WH:WH,EQP:EQP,WS:WS,WSCH:WSCH,RSX:RSX,ST:ST,SG:SG,PR:PR,PL:PL,PM:PM,MD:MD,MLOG:MLOG})],{type:'application/json'}));
+  a.download='calories-backup.json';document.body.appendChild(a);a.click();a.remove()
+};
+$('imp').onclick=function(){$('impf').click()};
+$('impf').onchange=function(e){
+  var f=e.target.files[0];if(!f)return;var r=new FileReader();
+  r.onload=function(){try{var o=JSON.parse(r.result);
+    if(o.D&&o.G)dlg('استبدال البيانات الحالية بالنسخة؟',[],function(){D=o.D;G=o.G;CF=o.CF||[];W=o.W||{};P=o.P||null;WT=o.WT||{};FV=o.FV||[];RC=o.RC||[];SM=o.SM||[];RS=o.RS||RS;if(o.WO)WO=o.WO;if(o.WD)WD=o.WD;if(o.WH)WH=o.WH;if(o.WS)WS=o.WS;if(o.WSCH)WSCH=o.WSCH;if(o.MD){MD=o.MD;MLOG=o.MLOG||{};svM()}if(o.PR){PR=o.PR;PL=o.PL||null;PM=o.PM||0;svP()}if(o.ST){ST=o.ST;SG=+o.SG||SG;saveST()}if(o.RSX){RSX=o.RSX;try{localStorage.setItem('cal_rsx',JSON.stringify(RSX))}catch(e){}}if(o.EQP){EQP=o.EQP;try{localStorage.setItem('cal_eq',JSON.stringify(EQP))}catch(e){}}saveW();save();render();search();plan_ui()});else tst('الملف غير صالح.')}catch(x){alert('الملف غير صالح.')}};
+  r.readAsText(f);e.target.value=''
+};
+var ERR={},APR='أنت خبير تغذية. قدّر الوجبة في الصورة بأقرب ما يمكن اعتماداً على قيم USDA وأكلات المطبخ العربي. أجب بـ JSON فقط: {"n":"اسم الوجبة بالعربي","k":سعرات,"p":بروتين غرام,"c":كارب غرام,"f":دهون غرام}. إذا في أكثر من صنف اجمعهم في وجبة واحدة واذكرهم في الاسم. احسب الزيت والصلصات المرجحة.';
+function tab(n){[1,2,3,4].forEach(function(i){$('p'+i).style.display=i===n?'':'none';$('t'+i).className='tb'+(i===n?' on':'')})}
+[1,2,3,4].forEach(function(i){$('t'+i).onclick=function(){tab(i)}});
+function num(id){var v=parseFloat($(id).value);return isNaN(v)?0:v}
+$('madd').onclick=function(){
+  var p=num('mp'),c=num('mc'),f=num('mf'),k=num('mk');
+  if(!(k>0))k=4*p+4*c+9*f;
+  if(!(k>0)){alert('اكتب السعرات أو القيم الغذائية.');return}
+  add({n:$('mn').value.trim()||'وجبة',g:num('mg'),k:k,p:p,c:c,f:f,t:now2()});
+  ['mn','mg','mk','mp','mc','mf'].forEach(function(i){$(i).value=''});
+  $('mnote').textContent='تمت الإضافة. أدخل القيم للكمية كاملة اللي أكلتها.'
+};
+function msg(t){$('st').textContent=t}
+function akey(){try{return localStorage.getItem('cal_key')||''}catch(e){return ''}}
+function b64(b){return new Promise(function(r){var f=new FileReader();f.onload=function(){r(String(f.result).split(',')[1])};f.readAsDataURL(b)})}
+function shrink(f){return new Promise(function(res,rej){
+  var im=new Image(),u=URL.createObjectURL(f);
+  im.onload=function(){var s=Math.min(1,1024/Math.max(im.width,im.height)),c=document.createElement('canvas');
+    c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    URL.revokeObjectURL(u);c.toBlob(function(b){b?res(b):rej()},'image/jpeg',.8)};
+  im.onerror=rej;im.src=u})}
+async function gem(parts){
+  var k=akey();if(!k){msg('أولاً الصق مفتاح Gemini المجاني بالخانة فوق (من aistudio.google.com) واضغط حفظ.');$('kr').style.display='';throw ERR}
+  var M=localStorage.getItem('cal_model')||'gemini-flash-latest';
+  var r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+M+':generateContent',{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':k},body:JSON.stringify({contents:[{role:'user',parts:parts}],generationConfig:{responseMimeType:'application/json'}})});
+  var j=await r.json();
+  if((r.status===400||r.status===403)&&/api key|api_key|permission/i.test(JSON.stringify(j))){localStorage.removeItem('cal_key');msg('المفتاح غير صحيح. الصقه من جديد واضغط حفظ.');$('kr').style.display='';throw ERR}
+  if(r.status===429){msg('خلصت الحصة المجانية أو الطلبات كتيرة. جرب بعد شوي.');throw ERR}
+  if(r.status===404){msg('اسم النموذج غير صحيح. غيّره من "إعدادات الصور".');throw ERR}
+  if(!r.ok)throw new Error((j.error&&j.error.message)||'api');
+  var c=(j.candidates||[])[0];return((c&&c.content&&c.content.parts)||[]).map(function(x){return x.text||''}).join('')
+}
+async function photo(f){
+  var st=$('st');st.textContent='عم أقرأ الصورة...';$('cam').disabled=$('gal').disabled=true;
+  try{
+    var g=num('gr2'),h=$('tx2').value.trim();
+    var p=APR+(g?'\nالوزن الفعلي المقاس: '+g+' غرام. اعتمده بدقة ولا تخمّن الكمية.':'\nإذا لم يُذكر وزن قدّر الكمية من الصورة وضمّنها في الاسم.')+(h?'\nاسم الأكل: '+h:'');
+    var t=await gem([{inline_data:{mime_type:'image/jpeg',data:await b64(await shrink(f))}},{text:p}]);
+    var m=t.match(/\{[\s\S]*\}/),r=m&&JSON.parse(m[0]);
+    if(!r||!(+r.k>0))throw 0;
+    $('mn').value=r.n||h||'وجبة';$('mg').value=g||'';$('mk').value=Math.round(+r.k);
+    $('mp').value=r1(+r.p||0);$('mc').value=r1(+r.c||0);$('mf').value=r1(+r.f||0);
+    $('mnote').textContent='تقدير بالذكاء الاصطناعي. راجع الأرقام وعدّلها قبل ما تضيف.';
+    st.textContent='الذكاء الاصطناعي بيقدّر الأكل من الصورة. اكتب الوزن بالغرام للدقة.';tab(3)
+  }catch(e){if(e!==ERR)st.textContent='ما قدرت أحسب من الصورة'+(e&&e.message?' ('+e.message+')':'')+'. تأكد من الإنترنت وجرب مرة ثانية، أو استخدم البحث.'}
+  $('cam').disabled=$('gal').disabled=false
+}
+$('cam').onclick=function(){$('fc').click()};$('gal').onclick=function(){$('fg').click()};
+$('fc').onchange=$('fg').onchange=function(e){var f=e.target.files[0];e.target.value='';if(f)photo(f)};
+$('ai').onclick=function(){tab(2);$('kr').style.display='';dlg('اسم النموذج (اتركه الافتراضي إلا إذا طلعت رسالة خطأ)',[['',localStorage.getItem('cal_model')||'gemini-flash-latest']],function(v){if(v[0])localStorage.setItem('cal_model',v[0])})};
+$('ks').onclick=function(){var v=$('ki').value.trim();if(v.length<20){msg('المفتاح قصير، تأكد إنك نسخته كامل.');return}try{localStorage.setItem('cal_key',v)}catch(e){msg('المتصفح ما بيسمح بحفظ المفتاح.');return}$('ki').value='';$('kr').style.display='none';msg('انحفظ المفتاح. صوّر هلأ.')};
+if(!akey())$('kr').style.display='';
+var ACT=[[1.2,'قليل الحركة (شغل مكتبي، بدون رياضة)'],[1.375,'خفيف (رياضة 1-3 أيام بالأسبوع)'],[1.55,'متوسط (رياضة 3-5 أيام)'],[1.725,'عالي (رياضة 6-7 أيام)'],[1.9,'عالي جداً (شغل بدني + تمرين)']];
+var GOALS={lose:'خسارة وزن',recomp:'خسارة دهون + زيادة عضل',keep:'ثبات الوزن',gain:'زيادة وزن (عضل)'};
+function fillSel(id,arr){var e=$(id);e.textContent='';arr.forEach(function(x){var o=document.createElement('option');o.value=x[0];o.textContent=x[1];e.appendChild(o)})}
+fillSel('pact',ACT);fillSel('pgoal',[['lose',GOALS.lose],['recomp',GOALS.recomp],['keep',GOALS.keep],['gain',GOALS.gain]]);
+function fillRate(){var g=$('pgoal').value;$('prw').style.display=(g==='keep'||g==='recomp')?'none':'';
+  fillSel('prate',g==='gain'?[[0.25,'0.25 كغ/أسبوع (هادئ)'],[0.5,'0.5 كغ/أسبوع']]:[[0.25,'0.25 كغ/أسبوع (هادئ)'],[0.5,'0.5 كغ/أسبوع (متوازن)'],[0.75,'0.75 كغ/أسبوع (سريع)']]);
+  if(P&&P.r&&P.g===g)$('prate').value=P.r}
+$('pgoal').onchange=fillRate;
+function calcPlan(p,ko){
+  var bmr=10*p.w+6.25*p.h-5*p.a+(p.s==='m'?5:-161),tdee=bmr*p.act,rate=(p.g==='keep'||p.g==='recomp')?0:p.r,delta=p.g==='recomp'?tdee*0.1:rate*1100,k,notes=[],floor=p.s==='m'?1500:1200;
+  k=ko||((p.g==='lose'||p.g==='recomp')?tdee-delta:p.g==='gain'?tdee+delta:tdee);
+  if(p.g==='lose'||p.g==='recomp'){var mn=Math.max(floor,tdee*0.75);if(k<mn){k=mn;notes.push('رفعت السعرات للحد الأدنى الآمن عشان ما يكون العجز كبير.')}}
+  if(p.g==='gain'&&k>tdee*1.2)k=tdee*1.2;
+  k=Math.round(k/10)*10;
+  var hm=p.h/100,bmi=p.w/(hm*hm),ref=p.w;
+  if(bmi>30){var ideal=25*hm*hm;ref=ideal+0.25*(p.w-ideal)}
+  var pg=p.g==='recomp'?2.2:p.g==='lose'?2:p.g==='gain'?1.8:1.6,pr=Math.round(pg*ref),fat=Math.round(Math.max(0.8*ref,0.2*k/9)),cb=Math.max(50,Math.round((k-4*pr-9*fat)/4));
+  return{bmr:bmr,tdee:tdee,k:k,p:pr,c:cb,f:fat,pg:pg,notes:notes,delta:delta}}
+function pk(k){var a=k.split('-');return new Date(+a[0],+a[1]-1,+a[2]).getTime()}
+function lastW(){var b=0,v=0;Object.keys(W).forEach(function(k){var t=pk(k);if(t>b){b=t;v=W[k]}});return v}
+function applyPlan(q){G={k:q.k,p:q.p,c:q.c,f:q.f};save();render();plan_ui()}
+function plan_ui(){
+  var s=$('psum'),x=$('pexp');
+  if(!P){s.textContent='حدّد بياناتك وبحسبلك سعراتك وماكروزك حسب جسمك وهدفك، وبعدلها حسب نتيجتك الفعلية.';x.textContent='';$('adv').textContent='';wchart();return}
+  var r=calcPlan(P);
+  s.textContent=GOALS[P.g]+((P.g==='keep'||P.g==='recomp')?'':' · '+P.r+' كغ/أسبوع')+' · '+P.w+' كغ · '+P.h+' سم';
+  x.textContent='حرقك الأساسي ≈ '+Math.round(r.bmr)+' سعرة، ومع نشاطك استهلاكك اليومي ≈ '+Math.round(r.tdee)+'. '+(P.g==='recomp'?'عجز خفيف ≈ '+Math.round(r.delta)+' سعرة (حوالي 10%) لتنزل الدهون وتبني عضل بنفس الوقت، بشرط تمرين مقاومة (أثقال) 3 مرات بالأسبوع على الأقل. ':P.g==='lose'?'عجز يومي ≈ '+Math.round(r.delta)+' سعرة للخسارة. ':P.g==='gain'?'فائض يومي ≈ '+Math.round(r.delta)+' سعرة للزيادة. ':'')+'بروتين '+r.p+' غ ('+r.pg+' غ لكل كغ) '+(P.g==='recomp'?'لبناء العضل وحمايته أثناء خسارة الدهون':P.g==='lose'?'لحماية العضل أثناء الخسارة':P.g==='gain'?'لبناء العضل':'للحفاظ على العضل')+'، دهون '+r.f+' غ للهرمونات، والباقي كارب '+r.c+' غ. اشرب ≈ '+(Math.round(P.w*0.35)/10)+' لتر ماء، وألياف ≈ '+Math.round(r.k/1000*14)+' غ. '+r.notes.join(' ');
+  wchart();advice()}
+$('pbtn').onclick=function(){var f=$('pform'),o=f.style.display==='none';f.style.display=o?'':'none';
+  if(o){if(P){$('psex').value=P.s;$('page').value=P.a;$('phh').value=P.h;$('pww').value=lastW()||P.w;$('pact').value=P.act;$('pgoal').value=P.g}else if(lastW())$('pww').value=lastW();fillRate()}};
+$('pgo').onclick=function(){
+  var p={s:$('psex').value,a:+$('page').value,h:+$('phh').value,w:+$('pww').value,act:+$('pact').value,g:$('pgoal').value,r:+$('prate').value||0};
+  if(!(p.a>0&&p.h>0&&p.w>0)){alert('عبّي العمر والطول والوزن.');return}
+  if(p.a<18){alert('هالحاسبة للبالغين (18+). للأعمار الأصغر استشر دكتور أو أخصائي تغذية.');return}
+  if(p.a>90||p.h<120||p.h>230||p.w<35||p.w>250){alert('تأكد من الأرقام: العمر بالسنوات، الطول بالسم، الوزن بالكغ.');return}
+  P=p;$('pform').style.display='none';applyPlan(calcPlan(P))};
+$('wadd').onclick=function(){var v=parseFloat($('wi').value);if(!(v>30&&v<300)){alert('اكتب وزنك بالكيلو.');return}W[key()]=v;$('wi').value='';save();wchart();advice()};
+function wchart(){
+  var ks=Object.keys(W).sort(function(a,b){return pk(a)-pk(b)}).slice(-10),C=$('wch');C.textContent='';
+  if(!ks.length){$('wsum').textContent='سجّل وزنك 3 مرات على الأقل خلال 10 أيام، وبحسّن لك الخطة حسب نتيجتك الفعلية.';return}
+  var v=ks.map(function(k){return W[k]}),mn=Math.min.apply(null,v),mx=Math.max.apply(null,v);
+  $('wsum').textContent='آخر وزن: '+v[v.length-1]+' كغ'+(ks.length>1?' · التغير '+(Math.round((v[v.length-1]-v[0])*10)/10)+' كغ خلال '+ks.length+' قياسات':'');
+  ks.forEach(function(k,i){var c=document.createElement('div'),b=document.createElement('i'),a=document.createElement('div'),l=document.createElement('div'),d=new Date(pk(k));
+    b.style.height=(15+(v[i]-mn)/((mx-mn)||1)*55)+'px';a.textContent=v[i];l.textContent=d.getDate()+'/'+(d.getMonth()+1);
+    c.appendChild(a);c.appendChild(b);c.appendChild(l);C.appendChild(c)})}
+function advice(){
+  var box=$('adv');box.textContent='';if(!P)return;
+  function line(t){var d=document.createElement('div');d.style.cssText='margin-top:8px;line-height:1.8;font-size:14px';d.textContent=t;box.appendChild(d)}
+  function btn(t,f){var b=document.createElement('button');b.textContent=t;b.style.cssText='margin-top:8px;padding:10px 14px;font-size:14px';b.onclick=f;box.appendChild(b)}
+  var lw=lastW(),r=calcPlan(P);
+  if(lw&&Math.abs(lw-P.w)>=2){line('وزنك صار '+lw+' كغ والخطة محسوبة على '+P.w+' كغ.');btn('حدّث الخطة بوزني الجديد',function(){P.w=lw;applyPlan(calcPlan(P))});return}
+  var now=Date.now(),pts=[],sum=0,n=0;
+  for(var i=0;i<14;i++){var kk=key(new Date(now-i*864e5)),kc=tot(D[kk]).k;if(kc>500){sum+=kc;n++}if(W[kk])pts.push([-i,W[kk]])}
+  var xs=pts.map(function(a){return a[0]}),span=pts.length?Math.max.apply(null,xs)-Math.min.apply(null,xs):0;
+  if(pts.length<3||span<10||n<10){line('المتابعة الذكية: سجّل وزنك 3 مرات على الأقل خلال 10 أيام، ووجباتك معظم الأيام. بعدها بقارن نتيجتك الفعلية بالمتوقعة وبعدّل سعراتك.');return}
+  var mx=0,my=0;pts.forEach(function(a){mx+=a[0];my+=a[1]});mx/=pts.length;my/=pts.length;
+  var nu=0,de=0;pts.forEach(function(a){nu+=(a[0]-mx)*(a[1]-my);de+=(a[0]-mx)*(a[0]-mx)});
+  var sl=nu/de,wk=Math.round(sl*7*100)/100,avg=sum/n,est=avg-sl*7700,tgt=(P.g==='lose'||P.g==='recomp')?est-r.delta:P.g==='gain'?est+r.delta:est;
+  tgt=Math.max(G.k-250,Math.min(G.k+250,tgt));
+  if(P.g==='lose'||P.g==='recomp')tgt=Math.max(tgt,P.s==='m'?1500:1200,est*0.75);
+  tgt=Math.round(tgt/10)*10;
+  line('آخر أسبوعين: وزنك تغيّر ≈ '+wk+' كغ/أسبوع، ومتوسط أكلك '+Math.round(avg)+' سعرة. استهلاكك الفعلي ≈ '+Math.round(est)+' سعرة (النظري '+Math.round(r.tdee)+').');
+  if(P.g==='recomp')line('بهالهدف الوزن بيتحرك ببطء أو بيثبت، فالمقياس الحقيقي هو محيط الخصر وزيادة الأوزان اللي بترفعها بالتمرين.');
+  if(P.g==='lose'&&Math.abs(wk)/P.w*100>1)line('خسارتك أسرع من 1% من وزنك بالأسبوع، وهاد ممكن يخسّرك عضل. الأفضل تزيد السعرات شوي.');
+  if(Math.abs(tgt-G.k)>=100)btn('عدّل هدفي إلى '+tgt+' سعرة',function(){applyPlan(calcPlan(P,tgt))});
+  else line('ماشي صح، هدفك الحالي مناسب لنتيجتك الفعلية.')}
+
+function clr(){[].forEach.call(document.querySelectorAll('.at'),function(e){e.remove()})}
+function atoast(t,lb,fn,ms){clr();var d=document.createElement('div');d.className='at';d.style.cssText='position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#1c1d20;border:1px solid var(--ac);color:var(--tx);padding:8px 8px 8px 14px;border-radius:14px;z-index:10;max-width:92%;display:flex;gap:12px;align-items:center;font-size:14px;white-space:nowrap';
+  var s=document.createElement('span');s.textContent=t;var b=document.createElement('button');b.textContent=lb;b.style.cssText='padding:7px 14px;font-size:14px;color:var(--ac)';
+  b.onclick=function(){d.remove();fn()};d.appendChild(s);d.appendChild(b);document.body.appendChild(d);setTimeout(function(){d.remove()},ms||4000)}
+function tst(t){clr();var d=document.createElement('div');d.className='at';d.textContent=t;d.style.cssText='position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#1c1d20;border:1px solid var(--ac);color:var(--tx);padding:12px 16px;border-radius:14px;z-index:10;max-width:90%;text-align:center;font-size:14px';document.body.appendChild(d);setTimeout(function(){d.remove()},3000)}
+window.alert=tst;
+function dlg(t,fs,ok){var o=document.createElement('div');o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9';
+  var c=document.createElement('div');c.className='card';c.style.cssText='width:100%;max-width:420px;margin:0;max-height:90vh;overflow:auto';
+  var h=document.createElement('h3');h.textContent=t;c.appendChild(h);
+  var ins=fs.map(function(f){var l=document.createElement('div');l.className='s';l.style.cssText='margin-top:8px;white-space:pre-line';l.textContent=f[0];var i=document.createElement('input');i.value=f[1]==null?'':f[1];if(f[2]==='number')i.setAttribute('inputmode','decimal');c.appendChild(l);c.appendChild(i);return i});
+  var r=document.createElement('div');r.className='f';r.style.marginTop='14px';
+  var b=document.createElement('button');b.textContent='موافق';b.style.flex='1';
+  var x=document.createElement('button');x.textContent='إلغاء';x.className='o';x.style.flex='1';
+  x.onclick=function(){o.remove()};b.onclick=function(){if(ok(ins.map(function(i){return i.value.trim()}))!==false)o.remove()};
+  r.appendChild(b);r.appendChild(x);c.appendChild(r);o.appendChild(c);document.body.appendChild(o);if(ins[0])ins[0].focus()}
+function editM(m){dlg('تعديل الوجبة',[['الاسم',m.n],['الكمية (غ) — تغييرها لوحدها بيعدّل القيم بنفس النسبة',m.g||'','number'],['سعرات',Math.round(m.k),'number'],['بروتين',r1(m.p),'number'],['كارب',r1(m.c),'number'],['دهون',r1(m.f),'number']],function(v){
+  var ng=+v[1]||0,same=+v[2]===Math.round(m.k)&&+v[3]===r1(m.p)&&+v[4]===r1(m.c)&&+v[5]===r1(m.f);
+  if(same&&m.g>0&&ng>0){var q=ng/m.g;m.k*=q;m.p*=q;m.c*=q;m.f*=q}else{m.p=+v[3]||0;m.c=+v[4]||0;m.f=+v[5]||0;m.k=+v[2]||4*m.p+4*m.c+9*m.f}
+  m.n=v[0]||m.n;m.g=ng;save();render()})}
+function mtui(){var b=$('mt');b.textContent='';['فطور','غداء','عشاء','سناك'].forEach(function(n,i){var x=document.createElement('button');x.className='tb'+(i===MT?' on':'');x.textContent=n;x.onclick=function(){MT=i;mtui()};b.appendChild(x)})}
+function fvui(){if(cur)$('fv').textContent=(FV.indexOf(cur[0])>=0?'★':'☆')+' مفضّل'}
+$('fv').onclick=function(){if(!cur)return;var i=FV.indexOf(cur[0]);if(i>=0)FV.splice(i,1);else FV.unshift(cur[0]);save();fvui();search()};
+function water(){var c=WT[key()]||0,g=P&&P.w?Math.ceil(P.w*35/250):8;$('wtx').textContent=c+' كوب ('+c*250+' مل) من '+g+' أكواب';$('wbar').style.width=Math.min(100,c/g*100)+'%';dsum()}
+$('wp').onclick=function(){WT[key()]=(WT[key()]||0)+1;save();water()};
+$('wm').onclick=function(){WT[key()]=Math.max(0,(WT[key()]||0)-1);save();water()};
+mtui();
+function gt(n){document.body.dataset.tab=n;if(n===4)wrender();if(n===0)render();if(n===5)rpr();if(n===6)mrender();pill();[].forEach.call($('bn').children,function(b,i){b.className=i===n?'on':''});window.scrollTo(0,0)}
+function wgoal(){return P&&P.w?Math.ceil(P.w*35/250):8}
+function dsum(){var a=D[key()]||[],t=tot(a),e=$('dsum');if(!a.length){e.textContent='ما سجّلت وجبات لهاليوم بعد.';return}
+  var gk=GK(),l=Math.round(gk-t.k),x=[],pm=Math.round(G.p-t.p),wl=wgoal()-(WT[key()]||0);
+  if(l<=gk*0.08)x.push(l>=-gk*0.05?'وصلت لهدفك تقريباً.':'تجاوزت هدفك بـ '+(-l)+' سعرة.');
+  x.push(pm>G.p*0.1?'ناقصك '+pm+' غ بروتين.':'البروتين ممتاز.');if(wl>0)x.push('باقي '+wl+' أكواب ماء.');e.textContent=x.join(' ')}
+function smui(){var c=$('sml');c.textContent='';if(!SM.length){c.className='s';c.textContent='احفظ وجبة من قائمة اليوم (زر "حفظ" جنب اسم الوجبة) وبتظهر هون.';return}
+  c.className='chips';SM.forEach(function(m){var b=document.createElement('button');b.textContent=m.n+' · '+Math.round(tot(m.items).k);
+    b.onclick=function(){m.items.forEach(function(x){var y=JSON.parse(JSON.stringify(x));y.t=now2();y.m=MT;(D[key()]=D[key()]||[]).push(y)});save();render();tst('أضيفت '+m.n)};c.appendChild(b)})}
+function saveM(items){dlg('حفظ كوجبة',[['اسم الوجبة (مثلاً: فطوري المعتاد)','']],function(v){if(!v[0]){tst('اكتب اسم للوجبة.');return false}SM.unshift({n:v[0],items:JSON.parse(JSON.stringify(items))});save();smui();tst('انحفظت')})}
+$('smm').onclick=function(){if(!SM.length){tst('ما في وجبات محفوظة.');return}dlg('وجباتي المحفوظة',[[SM.map(function(m,i){return (i+1)+'. '+m.n}).join('\n')+'\n\nرقم الوجبة لحذفها:','','number']],function(v){var i=parseInt(v[0])-1;if(!SM[i]){tst('رقم غير صحيح.');return false}SM.splice(i,1);save();smui()})};
+function rtog(){$('r7').className='tb'+(RN===7?' on':'');$('r30').className='tb'+(RN===30?' on':'')}
+$('r7').onclick=function(){RN=7;rtog();week()};$('r30').onclick=function(){RN=30;rtog();week()};
+async function look(c){
+  if(!/^\d{8,14}$/.test(c)){$('bst').textContent='الباركود لازم يكون من 8 إلى 14 رقم.';return}
+  $('bst').textContent='عم أدوّر...';
+  try{var r=await fetch('https://world.openfoodfacts.org/api/v2/product/'+c+'.json?fields=product_name,product_name_ar,brands,nutriments,serving_quantity'),j=await r.json();
+    if(j.status!==1||!j.product){$('bst').textContent='المنتج مش موجود بالقاعدة. أضفه من "صنف جديد" بقيم الملصق.';return}
+    var p=j.product,n=p.nutriments||{},k=+n['energy-kcal_100g'];
+    if(!(k>0)){$('bst').textContent='المنتج موجود بس بدون قيم غذائية.';return}
+    var sv=+p.serving_quantity||0,f=[(p.product_name_ar||p.product_name||'منتج')+(p.brands?' - '+p.brands.split(',')[0]:''),k,+n.proteins_100g||0,+n.carbohydrates_100g||0,+n.fat_100g||0,sv?'حصة':'',sv];
+    if(!CF.some(function(x){return x[0]===f[0]}))CF.unshift(f);save();$('bst').textContent='لقيته. اكتب الكمية بالغرام.';tab(1);$('q').value=f[0];search();pick(f)
+  }catch(x){$('bst').textContent='ما قدرت أوصل للقاعدة. تأكد من الإنترنت.'}}
+$('bgo').onclick=function(){look($('bc').value.trim())};
+function loadZX(){return new Promise(function(res,rej){if(window.ZXing)return res();var sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)})}
+$('bsc').onclick=function(){$('bf').click()};
+$('bf').onchange=async function(e){var f=e.target.files[0];e.target.value='';if(!f)return;$('bst').textContent='عم أقرأ الباركود...';
+  try{var c=null;
+    if('BarcodeDetector' in window){var r=await new BarcodeDetector().detect(await createImageBitmap(f));if(r.length)c=r[0].rawValue}
+    if(!c){await loadZX();var u=URL.createObjectURL(f);try{c=(await new ZXing.BrowserMultiFormatReader().decodeFromImageUrl(u)).getText()}finally{URL.revokeObjectURL(u)}}
+    $('bc').value=c;look(c)
+  }catch(x){$('bst').textContent='ما قدرت أقرأ الباركود. تأكد من الإنترنت، وقرّب الصورة وخلّي الخطوط واضحة، أو اكتب الرقم يدوياً.'}};
+function rui(){RS.forEach(function(v,i){$('r'+i).value=v||''})}
+$('rsv').onclick=function(){RS=[0,1,2].map(function(i){return $('r'+i).value});save();if('Notification' in window&&Notification.permission==='default')Notification.requestPermission();tst('انحفظت التذكيرات')};
+setInterval(function(){var d=new Date(),z=function(n){return('0'+n).slice(-2)},hm=z(d.getHours())+':'+z(d.getMinutes()),k=key()+hm;
+  if(RS.indexOf(hm)>=0&&window.RL!==k&&'Notification' in window&&Notification.permission==='granted'){window.RL=k;try{new Notification('نظامي',{body:'وقت تسجيل وجبتك'})}catch(e){}}},20000);
+$('rics').onclick=function(){var nm=['فطور','غداء','عشاء'],z=function(n){return('0'+n).slice(-2)},d=new Date(),ds=d.getFullYear()+z(d.getMonth()+1)+z(d.getDate()),L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//calories//AR'];
+  RS.forEach(function(v,i){if(!v)return;var t=v.replace(':','')+'00';L.push('BEGIN:VEVENT','UID:cal-'+i+'@calories','DTSTAMP:'+ds+'T000000','DTSTART:'+ds+'T'+t,'DTEND:'+ds+'T'+t,'RRULE:FREQ=DAILY','SUMMARY:سجّلي '+nm[i],'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:نظامي','TRIGGER:PT0M','END:VALARM','END:VEVENT')});
+  if(L.length<4){tst('حدد وقت واحد على الأقل.');return}
+  L.push('END:VCALENDAR');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar'}));a.download='calories-reminders.ics';document.body.appendChild(a);a.click();a.remove()};
+
+/* ---- التمارين ---- */
+function uid(){return Math.random().toString(36).slice(2,9)}
+function mkw(n,l){return{n:n,ex:l.map(function(x){return{id:uid(),n:x,s:3,r:'8-10',w:''}})}}
+var WO=null,WD={},WH={},WV=-1,WS=[],WA=null,WSCH={};
+try{WO=JSON.parse(localStorage.getItem('cal_wo')||'null');WD=JSON.parse(localStorage.getItem('cal_wd')||'{}')||{};WH=JSON.parse(localStorage.getItem('cal_wh')||'{}')||{};WS=JSON.parse(localStorage.getItem('cal_ws')||'[]')||[];WA=JSON.parse(localStorage.getItem('cal_act')||'null');WSCH=JSON.parse(localStorage.getItem('cal_sch')||'{}')||{}}catch(e){}
+if(!WO)WO=[
+mkw('صدر وظهر',['Dumbbell Incline Bench Press','Machine Chest Press','Machine Pec Deck Fly','Cable Lat Pulldown','Cable Seated Row','Double Kettlebell Deadlift']),
+mkw('باي تراي',['Cable Curl','Cable Tricep Pushdown','Dumbbell Concentration Curl','Cable Bent-Over Tricep Extension','Cable Reverse Wrist Curl']),
+mkw('ارجل',['Dumbbell Standing Hip Abduction','Side-Lying Leg Lift','Machine Leg Extension','Machine Standing Leg Curl','Dumbbell Toe Elevated Single-Leg Calf Raise','Bodyweight Sumo Squat']),
+mkw('كتف بطن',['Cable Kneeling Crunch','Cable Side Bend','Dumbbell Shoulder Press','Cable Standing Shoulder External Rotation','Dumbbell Shrug','Dumbbell Lateral Raise']),
+mkw('كارديو ترامبولين سكواد',[])];
+function saveW(){try{localStorage.setItem('cal_wo',JSON.stringify(WO));localStorage.setItem('cal_wd',JSON.stringify(WD));localStorage.setItem('cal_wh',JSON.stringify(WH));localStorage.setItem('cal_ws',JSON.stringify(WS));localStorage.setItem('cal_sch',JSON.stringify(WSCH));localStorage.setItem('cal_act',JSON.stringify(WA))}catch(e){}}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+
+var CD=[['Trampoline Jumping',3,'60 ثانية'],['Trampoline High Knees',3,'30 ثانية'],['Trampoline Jumping Jacks',3,'40 ثانية'],['Bodyweight Squat',3,'15'],['Jump Squat',3,'12'],['Squat Hold',3,'30 ثانية']];
+WO.forEach(function(w){if(w.n==='كارديو ترامبولين سكواد'&&!w.ex.length){w.ex=CD.map(function(x){return{id:uid(),n:x[0],s:x[1],r:x[2],w:''}});saveW()}});
+function logW(e,v){v=parseFloat(v);if(!(v>0))return;var h=WH[e.id]=WH[e.id]||[],k=key(new Date()),l=h[h.length-1];if(l&&l[0]===k)l[1]=v;else h.push([k,v]);if(h.length>60)h.shift()}
+function wstat(e){var h=WH[e.id]||[],t=e.s+' × '+e.r;if(!h.length)return t;var mx=0;h.forEach(function(x){if(x[1]>mx)mx=x[1]});
+  if(h.length>1){var d=r1(h[h.length-1][1]-h[h.length-2][1]);t+=' · '+(d>0?'+'+d+' كغ عن المرة السابقة':d<0?d+' كغ عن المرة السابقة':'نفس وزن المرة السابقة')}
+  return t+' · الأعلى '+mx+' كغ'}
+function dcnt(i){return Object.keys(WD[key(new Date(Date.now()-i*864e5))]||{}).length}
+function wsumm(c){
+  var days=0,ex=0,ds=[],mx=1,i,n;
+  for(i=6;i>=0;i--){n=dcnt(i);ds.push([i,n]);if(n>mx)mx=n;if(n){days++;ex+=n}}
+  var st=0,j=dcnt(0)?0:1;while(j<400&&dcnt(j)){st++;j++}
+  var cd=el('div','card');cd.appendChild(el('h3','','هذا الأسبوع'));
+  var bars=el('div','wk');
+  ds.forEach(function(x){var b=el('div'),v=el('div','',x[1]||''),i2=el('i'),l=el('div','',new Date(Date.now()-x[0]*864e5).toLocaleDateString('ar-u-nu-latn',{weekday:'narrow'}));
+    i2.style.height=Math.max(2,x[1]/mx*60)+'px';b.appendChild(v);b.appendChild(i2);b.appendChild(l);bars.appendChild(b)});
+  cd.appendChild(bars);
+  var t=el('div','s',days+' أيام تمرين · '+ex+' تمرين منجز'+(st?' · سلسلة '+st+' يوم متتالي':''));t.style.marginTop='10px';cd.appendChild(t);c.appendChild(cd)}
+function hist(e){
+  var h=(WH[e.id]||[]).slice(-12),o=el('div'),c=el('div','card');
+  o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9';
+  c.style.cssText='width:100%;max-width:420px;margin:0';o.onclick=function(ev){if(ev.target===o)o.remove()};
+  c.appendChild(el('h3','',e.n));
+  if(!h.length)c.appendChild(el('div','s','ما في سجل أوزان بعد. اكتب الوزن وعلّم التمرين \"تم\" وبينسجّل.'));
+  else{var v=h.map(function(x){return x[1]}),mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),ch=el('div','wk');
+    h.forEach(function(x,i){var b=el('div'),a=el('div','',x[1]),i2=el('i'),p=x[0].split('-'),l=el('div','',p[2]+'/'+p[1]);
+      i2.style.height=(15+(v[i]-mn)/((mx-mn)||1)*55)+'px';b.appendChild(a);b.appendChild(i2);b.appendChild(l);ch.appendChild(b)});
+    c.appendChild(ch);
+    var d=r1(v[v.length-1]-v[0]),t=el('div','s','الأعلى '+mx+' كغ · التغير من أول تسجيل '+(d>0?'+':'')+d+' كغ ('+h.length+' تسجيلات)');t.style.marginTop='10px';c.appendChild(t)}
+  var cl=el('button','o','إغلاق');cl.style.cssText='width:100%;margin-top:14px';cl.onclick=function(){o.remove()};c.appendChild(cl);o.appendChild(c);document.body.appendChild(o)}
+
+var LIBS={
+'صدر':'Dumbbell Bench Press|بنش دمبل|d+b;Dumbbell Incline Bench Press|بنش مائل دمبل|d+b;Dumbbell Decline Press|بنش منحدر دمبل|d+b;Dumbbell Floor Press|ضغط دمبل من الأرض|d;Dumbbell Squeeze Press|ضغط دمبل مضموم|d+b;Dumbbell Fly|فتح دمبل|d+b;Incline Dumbbell Fly|فتح مائل دمبل|d+b;Dumbbell Pullover|بول أوفر دمبل|d+b;Machine Chest Press|ضغط صدر (الجيم المنزلي)|g;Machine Pec Deck Fly|فراشة (الجيم المنزلي)|g;Push-Up|ضغط أرضي|;Incline Push-Up|ضغط أرضي مائل (إيديك على الكرسي)|b;Decline Push-Up|ضغط أرضي منحدر (رجليك على الكرسي)|b;Diamond Push-Up|ضغط ألماسي|;Chest Dip|متوازي للصدر|t;Barbell Bench Press|بنش برس بار|f;Incline Barbell Bench Press|بنش مائل بار|f;Decline Barbell Bench Press|بنش منحدر بار|f;Smith Machine Bench Press|بنش سميث|f;Cable Crossover|كروس أوفر كيبل|f;Low-to-High Cable Fly|فتح كيبل من تحت لفوق|f',
+'ظهر':'Pull-Up|عقلة|t;Wide-Grip Pull-Up|عقلة واسعة|t;Neutral-Grip Pull-Up|عقلة قبضة محايدة|t;Chin-Up|عقلة عكسية|t;Cable Lat Pulldown|سحب أمامي (الجيم المنزلي)|g;Close-Grip Lat Pulldown|سحب ضيق|g;Straight-Arm Cable Pulldown|سحب بذراع مستقيمة|g;Cable Seated Row|تجديف جلوس (الجيم المنزلي)|g;Dumbbell One-Arm Row|تجديف دمبل ذراع واحدة (ركبة على الكرسي)|d+b;Dumbbell Bent-Over Row|تجديف دمبل بانحناء|d;Chest-Supported Dumbbell Row|تجديف دمبل على الكرسي المائل|d+b;Dumbbell Deadlift|ديدلفت دمبل|d;Dumbbell Romanian Deadlift|ديدلفت روماني دمبل|d;Superman|سوبرمان (أرضي)|;Face Pull|فيس بول|g;Barbell Bent-Over Row|تجديف بار|f;T-Bar Row|تي بار|f;Machine Row|تجديف جهاز|f;Barbell Deadlift|ديدلفت بار|f;Romanian Deadlift|ديدلفت روماني بار|f;Double Kettlebell Deadlift|ديدلفت كيتل بيل|f;Hyperextension|تمديد ظهر (جهاز)|f',
+'أكتاف':'Dumbbell Shoulder Press|ضغط كتف دمبل|d;Seated Dumbbell Shoulder Press|ضغط كتف دمبل جلوس على الكرسي|d+b;Arnold Press|أرنولد برس|d;Dumbbell Lateral Raise|رفرفة جانبية دمبل|d;Dumbbell Front Raise|رفرفة أمامية دمبل|d;Dumbbell Rear Delt Fly|رفرفة خلفية دمبل|d;Chest-Supported Rear Delt Fly|رفرفة خلفية على الكرسي المائل|d+b;Dumbbell Shrug|رفع أكتاف دمبل|d;Dumbbell Upright Row|سحب عمودي دمبل|d;Cable Upright Row|سحب عمودي بكرة|g;Cable Lateral Raise|رفرفة جانبية بكرة|g;Cable Standing Shoulder External Rotation|دوران خارجي للكتف بكرة|g;Pike Push-Up|ضغط كتف (Pike)|;Barbell Overhead Press|ضغط كتف بار|f;Machine Shoulder Press|ضغط كتف جهاز|f;Barbell Shrug|رفع أكتاف بار|f;Machine Reverse Fly|فراشة عكسية جهاز|f',
+'باي':'Dumbbell Curl|باي دمبل|d;Dumbbell Hammer Curl|هامر دمبل|d;Cross-Body Hammer Curl|هامر متقاطع|d;Dumbbell Zottman Curl|زوتمان دمبل|d;Dumbbell Incline Curl|باي دمبل على الكرسي المائل|d+b;Dumbbell Concentration Curl|تركيز دمبل (جلوس)|d+b;Preacher Curl|باي على مسند البريتشر (الجيم المنزلي)|g;Cable Curl|باي بكرة سفلية|g;Cable Rope Hammer Curl|هامر حبل بكرة|g;Barbell Curl|باي بار|f;EZ-Bar Curl|باي بار ملتوي|f;Machine Bicep Curl|باي جهاز|f',
+'تراي':'Dumbbell Overhead Tricep Extension|تراي خلف الرأس دمبل|d;Dumbbell Kickback|كيك باك دمبل|d;Dumbbell Skull Crusher|سكل كراشر دمبل (على الكرسي)|d+b;Bench Dip|متوازي على الكرسي|b;Tricep Dip|متوازي للتراي|t;Close-Grip Push-Up|ضغط أرضي ضيق|;Cable Tricep Pushdown|تراي بكرة علوية نزول|g;Rope Tricep Pushdown|تراي حبل|g;Cable Bent-Over Tricep Extension|تراي بكرة مع انحناء|g;Skull Crusher|سكل كراشر بار|f;Close-Grip Bench Press|بنش ضيق|f;Machine Tricep Extension|تراي جهاز|f',
+'ساعد':'Dumbbell Wrist Curl|رسغ دمبل|d;Dumbbell Reverse Wrist Curl|رسغ عكسي دمبل|d;Cable Reverse Wrist Curl|ريفرس ريست بكرة|g;Farmers Walk|مشي المزارع بالدمبل|d;Dead Hang|تعلّق على العقلة|t;Barbell Reverse Curl|باي عكسي بار|f',
+'أرجل':'Goblet Squat|جوبلت سكوات دمبل|d;Dumbbell Squat|سكوات دمبل|d;Dumbbell Sumo Squat|سومو سكوات دمبل|d;Bodyweight Squat|سكوات وزن الجسم|;Bodyweight Sumo Squat|سومو سكوات|;Squat Hold|ثبات سكوات|;Wall Sit|جلوس على الحيط|;Dumbbell Lunge|لانجز دمبل|d;Walking Lunge|لانجز مشي|;Reverse Lunge|لانجز عكسي|;Bulgarian Split Squat|سبليت سكوات بلغاري (رجل على الكرسي)|d+b;Step-Up|صعود على الكرسي|d+b;Dumbbell Hip Thrust|هيب ثرست دمبل (كتفك على الكرسي)|d+b;Glute Bridge|جسر المؤخرة|;Single-Leg Glute Bridge|جسر المؤخرة رجل واحدة|;Dumbbell Single-Leg Romanian Deadlift|ديدلفت رجل واحدة دمبل|d;Machine Leg Extension|تمديد أرجل (الجيم المنزلي)|g;Machine Seated Leg Curl|ثني أرجل جلوس (الجيم المنزلي)|g;Lying Leg Curl|ثني أرجل نائم|g;Cable Kickback|كيك باك بكرة للمؤخرة|g;Donkey Kick|ركلة خلفية (حمار)|;Fire Hydrant|فاير هيدرانت|;Side-Lying Leg Lift|رفع الرجل جانبي|;Dumbbell Standing Hip Abduction|فتح الورك واقف|d;Barbell Back Squat|سكوات بار|f;Front Squat|سكوات أمامي|f;Smith Machine Squat|سكوات سميث|f;Leg Press|ليج برس|f;Hack Squat|هاك سكوات|f;Machine Standing Leg Curl|ثني أرجل وقوف جهاز|f;Machine Hip Abduction|فتح أرجل جهاز|f;Machine Hip Adduction|ضم أرجل جهاز|f',
+'سمانة':'Dumbbell Toe Elevated Single-Leg Calf Raise|سمانة رجل واحدة دمبل|d;Dumbbell Standing Calf Raise|سمانة واقف دمبل|d;Bodyweight Calf Raise|سمانة وزن الجسم|;Standing Calf Raise|سمانة واقف جهاز|f;Seated Calf Raise|سمانة جلوس جهاز|f;Leg Press Calf Raise|سمانة على الليج برس|f',
+'بطن':'Captain Chair Knee Raise|رفع ركب على كرسي القبطان|t;Captain Chair Leg Raise|رفع أرجل على كرسي القبطان|t;Hanging Knee Raise|رفع ركب معلّق|t;Hanging Leg Raise|رفع أرجل معلّق|t;Decline Sit-Up|سيت أب على الكرسي المنحدر|b;Decline Bench Crunch|كرنش على الكرسي المنحدر|b;Cable Kneeling Crunch|كرنش بكرة ركوع|g;Cable Side Bend|ثني جانبي بكرة|g;Cable Woodchopper|وود تشوبر بكرة|g;Dumbbell Side Bend|ثني جانبي دمبل|d;Crunch|كرنش|;Reverse Crunch|كرنش عكسي|;Bicycle Crunch|دراجة هوائية|;Lying Leg Raise|رفع أرجل نائم|;Plank|بلانك|;Side Plank|بلانك جانبي|;Plank Shoulder Taps|بلانك لمس الكتف|;Russian Twist|روسيان تويست|;Mountain Climber|متسلق الجبال|;V-Up|في آب|;Dead Bug|ديد باغ|;Flutter Kicks|ركلات رفرفة|;Hollow Hold|ثبات هولو|;Ab Wheel Rollout|عجلة البطن|f',
+'كارديو':'Trampoline Jumping|قفز على الترامبولين|tr;Trampoline High Knees|ركب عالية ترامبولين|tr;Trampoline Jumping Jacks|جامبينج جاك ترامبولين|tr;Trampoline Run|ركض على الترامبولين|tr;Trampoline Squat Jump|سكوات قفز ترامبولين|tr;Jump Squat|سكوات قفز|;Burpee|بيربي|;High Knees|ركب عالية|;Jumping Jacks|جامبينج جاك|;Shadow Boxing|ملاكمة هوائية|;Dumbbell Thruster|ثراستر دمبل|d;Dumbbell Swing|سوينج دمبل|d;Treadmill Run|جري على السير|f;Incline Treadmill Walk|مشي مائل|f;Stationary Bike|دراجة ثابتة|f;Elliptical|إليبتيكال|f;Rowing Machine|جهاز التجديف|f;Stair Climber|جهاز الدرج|f;Jump Rope|نط الحبل|f;Box Jump|قفز على الصندوق|f;Battle Ropes|حبال المعركة|f;Kettlebell Swing|كيتل بيل سوينج|f'
+};
+var LIB={};Object.keys(LIBS).forEach(function(k){LIB[k]=LIBS[k].split(';').map(function(x){var a=x.split('|');a[2]=a[2]?a[2].split('+'):[];return a})});
+var EQP=['d','b','g','t','tr'],EQK=['d','b','g','t','tr','f'],EQL={d:'دمبلز',b:'كرسي جيم (مسطح / مائل / منحدر)',g:'الجيم المنزلي (بكرات وأجهزة)',t:'برج العقلة والمتوازي وكرسي القبطان',tr:'ترامبولين',f:'جيم كامل (بار وأجهزة وكيبل) — بيظهر كل التمارين'},EQS={d:'دمبل',b:'كرسي',g:'جيم منزلي',t:'البرج',tr:'ترامبولين',f:'جيم كامل'};
+try{var _e=JSON.parse(localStorage.getItem('cal_eq')||'null');if(_e&&_e.length)EQP=_e}catch(e){}
+function av(x){return EQP.indexOf('f')>=0||x[2].every(function(r){return EQP.indexOf(r)>=0})}
+function rl(r){return r.length?r.map(function(z){return EQS[z]}).join(' + '):'وزن الجسم'}
+function eqdlg(cb){
+  var o=el('div'),c=el('div','card');
+  o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:16px;z-index:12';
+  c.style.cssText='width:100%;max-width:420px;margin:0;max-height:90vh;overflow:auto';
+  c.appendChild(el('h3','','معداتي'));
+  var nt=el('div','s','اختار اللي عندك، والمكتبة بتعرض بس التمارين اللي بتقدر تعملها. تمارين وزن الجسم دايماً موجودة.');nt.style.cssText='margin-bottom:8px;line-height:1.7';c.appendChild(nt);
+  function draw(){[].forEach.call(c.querySelectorAll('.eqr'),function(e){e.remove()});
+    EQK.forEach(function(k){var on=EQP.indexOf(k)>=0,b=el('button','o eqr',(on?'✓  ':'')+EQL[k]);b.style.cssText='width:100%;margin-top:8px;text-align:right;'+(on?'border-color:var(--ac);color:var(--ac)':'');
+      b.onclick=function(){var i=EQP.indexOf(k);if(i>=0)EQP.splice(i,1);else EQP.push(k);try{localStorage.setItem('cal_eq',JSON.stringify(EQP))}catch(e){}draw();if(cb)cb()};c.insertBefore(b,dn)})}
+  var dn=el('button','','تم');dn.style.cssText='width:100%;margin-top:14px';dn.onclick=function(){o.remove()};c.appendChild(dn);draw();o.onclick=function(ev){if(ev.target===o)o.remove()};o.appendChild(c);document.body.appendChild(o)}
+function dfl(k,n){
+  if(/Treadmill|Bike|Elliptical|Rowing Machine|Stair/.test(n))return[1,'20 دقيقة'];
+  if(/Plank|Hold|Jump Rope|Battle|Trampoline|High Knees|Mountain|Jumping Jacks|Burpee|Walk$|Hang|Wall Sit|Flutter|Shadow/.test(n))return[3,'45 ثانية'];
+  if(k==='بطن')return[3,'15-20'];if(k==='سمانة')return[4,'12-15'];if(k==='ساعد')return[3,'12-15'];if(k==='كارديو')return[3,'12'];
+  return[3,'8-12']}
+function lib(cb,names,cust){
+  var o=el('div'),c=el('div','card'),sel={},cat='الكل',q='',have={};
+  (names||[]).forEach(function(n){have[n]=1});
+  o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;justify-content:center;z-index:9';
+  c.style.cssText='width:100%;max-width:520px;margin:0;border-radius:18px 18px 0 0;height:88vh;display:flex;flex-direction:column;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))';
+  o.onclick=function(ev){if(ev.target===o)o.remove()};
+  var hd=el('div','row'),h=el('h3','','مكتبة التمارين'),xb=el('button','g','✕');h.style.margin='0';hd.style.justifyContent='space-between';xb.onclick=function(){o.remove()};var eb=el('button','g','⚙ معداتي');eb.style.cssText='color:var(--ac);font-size:13px';eb.onclick=function(){eqdlg(function(){chips();list()})};hd.appendChild(h);hd.appendChild(eb);hd.appendChild(xb);
+  var si=el('input');si.placeholder='ابحث: صدر، سكوات، Curl...';si.style.marginTop='8px';
+  var ch=el('div','chips');ch.style.cssText='flex-wrap:nowrap;overflow-x:auto;flex:none';
+  var ls=el('div');ls.style.cssText='flex:1;overflow:auto;margin-top:8px;min-height:0';
+  var ft=el('div','f'),ab=el('button','','اختار تمارين'),cu=el('button','o','تمرين مخصص');ab.style.flex='2';cu.style.flex='1';ab.disabled=true;ft.appendChild(ab);ft.appendChild(cu);
+  function cn(){var n=Object.keys(sel).length;ab.textContent=n?'أضف ('+n+')':'اختار تمارين';ab.disabled=!n}
+  function chips(){ch.textContent='';['الكل'].concat(Object.keys(LIB)).forEach(function(k){var b=el('button','',k);b.style.cssText='flex:none;white-space:nowrap'+(k===cat?';border-color:var(--ac);color:var(--ac)':'');b.onclick=function(){cat=k;chips();list()};ch.appendChild(b)})}
+  function list(){
+    var sc=ls.scrollTop,nq=norm(q.trim()),n=0;ls.textContent='';
+    Object.keys(LIB).forEach(function(k){if(cat!=='الكل'&&cat!==k)return;
+      LIB[k].forEach(function(x){if(!av(x))return;if(nq&&norm(x[0]+' '+x[1]+' '+k).indexOf(nq)<0)return;n++;
+        var r=el('div'),a=el('div'),isH=have[x[0]],t=el('div','',x[0]);t.style.fontSize='15px';
+        r.style.cssText='display:flex;align-items:center;gap:10px;padding:11px 8px;border-bottom:1px solid var(--ln);cursor:pointer;border-radius:10px'+(sel[x[0]]?';background:rgba(247,130,27,.14)':'')+(isH?';opacity:.45':'');
+        a.style.flex='1';a.appendChild(t);a.appendChild(el('div','s',x[1]+(cat==='الكل'?' · '+k:'')+' · '+rl(x[2])));
+        var m=el('span','s',isH?'مضاف':sel[x[0]]?'✓':'+');if(!isH)m.style.cssText='font-size:20px;color:var(--ac);font-weight:700';
+        var dv=el('button','g','▶ شرح');dv.style.cssText='padding:6px 8px;font-size:13px;color:var(--ac)';dv.onclick=function(ev){ev.stopPropagation();demo(x[0])};r.appendChild(a);r.appendChild(dv);r.appendChild(m);
+        if(!isH)r.onclick=function(){if(sel[x[0]])delete sel[x[0]];else sel[x[0]]=k;cn();list()};
+        ls.appendChild(r)})});
+    cnt.textContent=n+' تمرين'+(EQP.indexOf('f')>=0?' (كل المعدات)':' حسب معداتك');if(!n)ls.appendChild(el('div','s','ما لقيت تمرين. اضغط \"تمرين مخصص\" لإضافته بنفسك.'));
+    ls.scrollTop=sc}
+  si.oninput=function(){q=si.value;list()};
+  ab.onclick=function(){var ks=Object.keys(sel);if(!ks.length)return;o.remove();cb(ks.map(function(nm){var d=dfl(sel[nm],nm);return{n:nm,s:d[0],r:d[1]}}));tst('أضيفت '+ks.length+' تمارين')};
+  cu.onclick=function(){o.remove();if(cust)cust()};
+  c.appendChild(hd);var cnt=el('div','s','');cnt.style.marginTop='6px';c.appendChild(cnt);c.appendChild(si);ch.style.marginTop='8px';c.appendChild(ch);c.appendChild(ls);c.appendChild(ft);o.appendChild(c);document.body.appendChild(o);chips();list()}
+
+/*==DEMO_START==*/
+var XDB=null,XP=null,XBASE='https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/';
+var STOP={the:1,with:1,on:1,to:1,of:1,a:1,and:1,'in':1},EQ={barbell:1,dumbbell:1,cable:1,kettlebell:1,machine:1,smith:1,band:1,ez:1};
+var POS={incline:1,decline:1,seated:1,lying:1,standing:1,reverse:1,close:1,wide:1,single:1,alternate:1,overhead:1,lateral:1,front:1,rear:1,kneeling:1,bent:1,hanging:1,sumo:1};
+var SYN={flye:'fly',flie:'fly',crunche:'crunch'};
+var ALT={'Dumbbell Pullover':['Bent-Arm Dumbbell Pullover'],'Chest-Supported Dumbbell Row':['Incline Dumbbell Row'],'Dumbbell Bent-Over Row':['Bent Over Two-Dumbbell Row'],'Dumbbell Deadlift':['Stiff-Legged Dumbbell Deadlift'],'Neutral-Grip Pull-Up':['Pullups'],'Wide-Grip Pull-Up':['Wide-Grip Pull-Up','Pullups'],'Dumbbell Sumo Squat':['Plie Dumbbell Squat'],'Captain Chair Knee Raise':['Knee/Hip Raise On Parallel Bars'],'Captain Chair Leg Raise':['Knee/Hip Raise On Parallel Bars'],'Hanging Knee Raise':['Hanging Leg Raise'],'Decline Sit-Up':['Decline Crunch'],'Dumbbell Skull Crusher':['Lying Dumbbell Tricep Extension'],'Dumbbell Upright Row':['Dumbbell One-Arm Upright Row'],'V-Up':['Jackknife Sit-Up'],'Donkey Kick':['Glute Kickback'],'Incline Push-Up':['Incline Push-Up'],'Decline Push-Up':['Decline Push-Up'],'Dumbbell Squat':['Dumbbell Squat'],'Pull-Up':['Pullups'],'Chin-Up':['Chin-Up'],'Push-Up':['Pushups'],'Machine Pec Deck Fly':['Butterfly'],'Dumbbell Fly':['Dumbbell Flyes'],'Incline Dumbbell Fly':['Incline Dumbbell Flyes'],'Cable Seated Row':['Seated Cable Rows'],'Barbell Bent-Over Row':['Bent Over Barbell Row'],'Cable Lat Pulldown':['Wide-Grip Lat Pulldown'],'Close-Grip Lat Pulldown':['Close-Grip Front Lat Pulldown'],'Dumbbell Curl':['Dumbbell Bicep Curl'],'Dumbbell Hammer Curl':['Hammer Curls'],'Cable Tricep Pushdown':['Triceps Pushdown'],'Rope Tricep Pushdown':['Triceps Pushdown - Rope Attachment'],'Crunch':['Crunches'],'Barbell Back Squat':['Barbell Squat'],'Barbell Overhead Press':['Barbell Shoulder Press'],'Dumbbell Lateral Raise':['Side Lateral Raise'],'Standing Calf Raise':['Standing Calf Raises'],'Seated Calf Raise':['Seated Calf Raise'],'Skull Crusher':['EZ-Bar Skullcrusher'],'Hip Thrust':['Barbell Hip Thrust'],'Glute Bridge':['Barbell Glute Bridge'],'Walking Lunge':['Barbell Walking Lunge'],'Dumbbell Lunge':['Dumbbell Lunges'],'Machine Leg Extension':['Leg Extensions'],'Machine Seated Leg Curl':['Seated Leg Curl'],'Lying Leg Curl':['Lying Leg Curls'],'Dumbbell Shoulder Press':['Dumbbell Shoulder Press'],'Dumbbell Bench Press':['Dumbbell Bench Press'],'Dumbbell Shrug':['Dumbbell Shrug'],'Russian Twist':['Russian Twist'],'Mountain Climber':['Mountain Climbers'],'Box Jump':['Front Box Jump'],'Jump Rope':['Rope Jumping'],'Burpee':['Burpee'],'Plank':['Plank'],'Hyperextension':['Hyperextensions (Back Extensions)'],'Bench Dip':['Bench Dips'],'Tricep Dip':['Dips - Triceps Version'],'Chest Dip':['Dips - Chest Version'],'Goblet Squat':['Goblet Squat'],'Hanging Leg Raise':['Hanging Leg Raise'],'Face Pull':['Face Pull'],'Leg Press':['Leg Press']};
+var MU={abdominals:'بطن',abductors:'مبعّدات الورك',adductors:'مقرّبات الورك',biceps:'باي',calves:'سمانة',chest:'صدر',forearms:'ساعد',glutes:'مؤخرة','lower back':'أسفل الظهر','middle back':'منتصف الظهر',neck:'رقبة',quadriceps:'أمامي الفخذ',shoulders:'أكتاف',traps:'ترابيس',triceps:'تراي',lats:'لاتس (جناح الظهر)',hamstrings:'خلفي الفخذ'};
+function tk(n){var o=[];String(n).toLowerCase().replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(Boolean).forEach(function(w){if(STOP[w])return;if(w.length>3&&/s$/.test(w)&&!/ss$|us$/.test(w))w=w.slice(0,-1);w=SYN[w]||w;if(o.indexOf(w)<0)o.push(w)});return o}
+function eqs(t,eq){var r={};t.forEach(function(w){if(EQ[w])r[w==='ez'?'barbell':w==='smith'?'machine':w]=1});eq=String(eq||'').toLowerCase();
+  if(/barbell|e-z/.test(eq))r.barbell=1;if(/dumbbell/.test(eq))r.dumbbell=1;if(/cable/.test(eq))r.cable=1;if(/machine/.test(eq))r.machine=1;if(/kettlebell/.test(eq))r.kettlebell=1;if(/band/.test(eq))r.band=1;return r}
+function sc(q,c,eq){var qe=eqs(q,''),ce=eqs(c,eq),kq=Object.keys(qe);
+  if(kq.length&&Object.keys(ce).length&&!kq.some(function(k){return ce[k]}))return 0;
+  for(var k in POS){if((q.indexOf(k)>=0)!==(c.indexOf(k)>=0))return 0}
+  var n=0;q.forEach(function(w){if(c.indexOf(w)>=0)n++});return 2*n/(q.length+c.length)}
+function findEx(name,db){var best=null,bs=0;
+  [name].concat(ALT[name]||[]).forEach(function(qn){var q=tk(qn);if(!q.length)return;
+    db.forEach(function(e){if(!e[4])e[4]=tk(e[0]);var v=sc(q,e[4],e[3]);if(v>bs||(v===bs&&best&&v>0&&e[0].length<best[0].length)){bs=v;best=e}})});
+  return bs>=0.6?best:null}
+function loadDB(){
+  if(XDB)return Promise.resolve(XDB);if(XP)return XP;
+  try{var c=JSON.parse(localStorage.getItem('cal_exdb')||'null');if(c&&c.length){XDB=c;return Promise.resolve(c)}}catch(e){}
+  XP=fetch(XBASE+'dist/exercises.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+    XDB=j.map(function(x){return[x.name,(x.primaryMuscles||[]).join(','),(x.images||[]).slice(0,2),x.equipment||'']});
+    try{localStorage.setItem('cal_exdb',JSON.stringify(XDB))}catch(e){}return XDB}).catch(function(e){XP=null;throw e});
+  return XP}
+var TIP={'صدر':'يشتغل الصدر مع التراي والكتف الأمامي. ثبّت لوحي الكتف للخلف وللأسفل، وانزل بتحكم، وما تدفع بالكتف لقدام.','ظهر':'يشتغل الظهر والباي. ابدأ الحركة بشدّ لوحي الكتف مش بالذراع، وخلّي صدرك مرفوع وظهرك مستقيم.','أكتاف':'يشتغل الكتف. وزن خفيف وحركة بطيئة، وما تهز جسمك عشان ترفع الوزن، وخلّي رقبتك مرتخية.','باي':'يشتغل عضلة الباي. ثبّت المرفق جنب جسمك وما تتأرجح، وانزل ببطء أكتر من الطلوع.','تراي':'يشتغل عضلة التراي. ثبّت المرفق مكانه وحرّك الساعد بس، وافرد الذراع كامل بدون قفل عنيف.','ساعد':'يقوّي الساعد والقبضة. وزن خفيف وتكرارات أكتر، وحركة كاملة بدون سرعة.','أرجل':'يشتغل الفخذ والمؤخرة. خلّي ركبك بنفس اتجاه أصابع قدمك وظهرك مستقيم، ونزّل بتحكم.','سمانة':'يشتغل السمانة. اطلع على أطراف أصابعك لآخر نقطة، وانزل ببطء لتمدّد كامل.','بطن':'يشتغل البطن والجذع. شدّ بطنك طول الحركة، وتنفّس بانتظام، وما تسحب رقبتك بإيديك.','كارديو':'يرفع النبض ويحرق سعرات. ابدأ بإحماء ووتيرة مريحة، وزيّد الشدة تدريجياً.'};
+function lk(t,u){var a=el('a','',t);a.href=u;a.target='_blank';a.rel='noopener';a.style.cssText='display:block;text-align:center;padding:13px 16px;border-radius:12px;background:#262930;border:1px solid rgba(255,255,255,.08);color:var(--tx);font-weight:700;text-decoration:none;margin-top:8px;font-size:15px';return a}
+function demo(name){
+  var ar='',cat='';Object.keys(LIB).forEach(function(k){LIB[k].forEach(function(x){if(x[0]===name){ar=x[1];cat=k}})});
+  var o=el('div'),c=el('div','card');
+  o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;justify-content:center;z-index:11';
+  c.style.cssText='width:100%;max-width:520px;margin:0;border-radius:18px 18px 0 0;max-height:90vh;overflow:auto;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))';
+  o.onclick=function(ev){if(ev.target===o)o.remove()};
+  var hd=el('div','row'),t=el('b','',name),xb=el('button','g','✕');t.style.cssText='font-size:17px;flex:1';hd.style.justifyContent='space-between';xb.onclick=function(){o.remove()};hd.appendChild(t);hd.appendChild(xb);c.appendChild(hd);
+  if(ar||cat)c.appendChild(el('div','s',(ar||'')+(ar&&cat?' · ':'')+(cat||'')));
+  var im=el('div');im.style.cssText='display:flex;gap:8px;margin-top:12px';c.appendChild(im);
+  var cp=el('div','s','عم أدوّر على صور توضيحية...');cp.style.cssText='margin-top:8px;line-height:1.7';c.appendChild(cp);
+  if(TIP[cat]){var tp=el('div','',TIP[cat]);tp.style.cssText='margin-top:12px;font-size:14px;line-height:1.8';c.appendChild(tp)}
+  var sf=el('div','s','نصيحة للمبتدئ: ابدأ بوزن خفيف لتتعلم الحركة صح قبل ما تزيد الوزن، ووقّف إذا حسيت بألم حاد (مش حرقان العضل).');sf.style.cssText='margin-top:10px;line-height:1.7';c.appendChild(sf);
+  c.appendChild(lk('▶ فيديو شرح (يوتيوب)','https://www.youtube.com/results?search_query='+encodeURIComponent(name+' proper form tutorial')));
+  c.appendChild(lk('▶ فيديو بالعربي','https://www.youtube.com/results?search_query='+encodeURIComponent((ar||name)+' شرح التمرين')));
+  c.appendChild(lk('🖼 صور على جوجل','https://www.google.com/search?tbm=isch&q='+encodeURIComponent(name+' exercise')));
+  o.appendChild(c);document.body.appendChild(o);
+  loadDB().then(function(db){
+    var m=findEx(name,db);
+    if(!m||!m[2].length){cp.textContent='ما لقيت صورة مطابقة بقاعدة الصور. استخدم أزرار الفيديو تحت.';return}
+    m[2].forEach(function(pth){var g=document.createElement('img');g.src=XBASE+'exercises/'+pth;g.loading='lazy';g.alt=name;g.style.cssText='flex:1;min-width:0;width:50%;border-radius:12px;background:#0e0f12;object-fit:cover';g.onerror=function(){g.style.display='none'};im.appendChild(g)});
+    var ms=m[1]?m[1].split(',').map(function(z){return MU[z]||z}).join('، '):'';
+    cp.textContent='الصور من قاعدة تمارين مفتوحة (اسمه عندهم: '+m[0]+(ms?' · العضلات: '+ms:'')+'). الصورة الأولى غالباً بداية الحركة والتانية نهايتها. تأكد إنها تشبه تمرينك، وإذا مش واضحة شوف الفيديو.'
+  }).catch(function(){cp.textContent='ما قدرت أحمّل الصور. تأكد من الإنترنت، أو شوف الفيديو تحت.'})}
+/*==DEMO_END==*/
+/* ===== وحدة التمارين: تسجيل مجموعات، راحة، سجل، تقدّم ===== */
+var WDN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],WSH=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'],WORD=[6,0,1,2,3,4,5],WTAB=0,WE=-1,WPX='',HOP={},HN=20,REST=90,RT={end:0,tot:0},FL=null,TMR=null,RSX={},EB=false,WL=null;
+try{REST=+localStorage.getItem('cal_rest')||90}catch(e){}
+try{RSX=JSON.parse(localStorage.getItem('cal_rsx')||'{}')||{}}catch(e){}
+try{EB=localStorage.getItem('cal_eb')==='1'}catch(e){}
+var TPL=[
+{n:'دفع (صدر · كتف · تراي)',ex:[['Dumbbell Bench Press',4,'8-10'],['Dumbbell Incline Bench Press',3,'8-12'],['Machine Pec Deck Fly',3,'12-15'],['Seated Dumbbell Shoulder Press',3,'8-10'],['Dumbbell Lateral Raise',3,'12-15'],['Cable Tricep Pushdown',3,'10-12'],['Tricep Dip',3,'8-12']]},
+{n:'سحب (ظهر · باي)',ex:[['Pull-Up',3,'6-10'],['Cable Lat Pulldown',3,'8-12'],['Cable Seated Row',3,'10-12'],['Dumbbell One-Arm Row',3,'10-12'],['Face Pull',3,'15'],['Dumbbell Curl',3,'10-12'],['Dumbbell Hammer Curl',3,'12']]},
+{n:'أرجل',ex:[['Goblet Squat',4,'10-12'],['Dumbbell Romanian Deadlift',3,'10-12'],['Bulgarian Split Squat',3,'8-10'],['Machine Leg Extension',3,'12-15'],['Lying Leg Curl',3,'12-15'],['Dumbbell Hip Thrust',3,'10-12'],['Dumbbell Standing Calf Raise',4,'15'],['Captain Chair Knee Raise',3,'12-15']]},
+{n:'جسم كامل',ex:[['Goblet Squat',3,'10'],['Dumbbell Bench Press',3,'8-10'],['Cable Seated Row',3,'10'],['Seated Dumbbell Shoulder Press',3,'10'],['Dumbbell Curl',2,'12'],['Cable Tricep Pushdown',2,'12'],['Plank',3,'45 ثانية']]},
+{n:'كارديو وبطن',ex:[['Trampoline Jumping',3,'60 ثانية'],['Trampoline High Knees',3,'30 ثانية'],['Jump Squat',3,'12'],['Burpee',3,'10'],['Captain Chair Leg Raise',3,'12-15'],['Russian Twist',3,'20'],['Plank',3,'45 ثانية']]}];
+function wn(x){x=parseFloat(x);return isNaN(x)?0:x}
+function fdur(s){s=Math.max(0,Math.floor(s));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60,z=function(n){return('0'+n).slice(-2)};return(h?h+':':'')+z(m)+':'+z(x)}
+function e1(w,r){return w>0&&r>0?w*(1+Math.min(r,30)/30):0}
+
+
+var ST={},SG=8000;
+try{ST=JSON.parse(localStorage.getItem('cal_st')||'{}')||{};SG=+localStorage.getItem('cal_sg')||8000}catch(e){}
+function saveST(){try{localStorage.setItem('cal_st',JSON.stringify(ST));localStorage.setItem('cal_sg',SG)}catch(e){}}
+function stcard(){
+  var c=$('stc'),k=key(),n=ST[k]||0;c.textContent='';
+  var h=el('div','row');h.style.justifyContent='space-between';h.appendChild(el('h3','','الخطوات'));
+  var gb=el('button','g','الهدف '+SG);gb.style.cssText='padding:0 0 12px;font-size:13px';
+  gb.onclick=function(){dlg('هدف الخطوات اليومي',[['',SG,'number']],function(v){var x=Math.round(+ln(v[0]));if(!(x>=1000&&x<=50000)){tst('اكتب رقم بين 1000 و 50000.');return false}SG=x;saveST();render()})};
+  h.appendChild(gb);c.appendChild(h);
+  var r=el('div','row');r.style.cssText='justify-content:space-between;align-items:flex-end';
+  var big=el('span','',n?n.toLocaleString('en-US'):'0');big.style.cssText='font-size:30px;font-weight:800;line-height:1';
+  var bt=el('button','',n?'تعديل':'+ سجّل خطواتي');bt.style.cssText='padding:10px 16px;font-size:14px';if(!n){bt.style.background='var(--ac)';bt.style.color='#111';bt.style.border='0'}
+  bt.onclick=function(){dlg('خطوات هاليوم',[['اكتب إجمالي خطواتك (انسخه من تطبيق الصحة بجوالك)',n||'','number']],function(v){var x=Math.round(+ln(v[0]));if(!(x>=0&&x<=100000)){tst('اكتب عدد الخطوات.');return false}if(x)ST[k]=x;else delete ST[k];saveST();render()})};
+  r.appendChild(big);r.appendChild(bt);c.appendChild(r);
+  var br=el('div','bar'),bi=el('i');bi.style.width=Math.min(100,n/SG*100)+'%';if(n>=SG)bi.style.background='#4ade80';br.appendChild(bi);c.appendChild(br);
+  var sm=el('div','s',n>=SG?'🎉 وصلت لهدفك':(n?'باقي '+(SG-n).toLocaleString('en-US')+' خطوة':'ما سجّلت خطوات لهاليوم بعد.'));sm.style.marginTop='8px';
+  if(n)sm.textContent+=' · ≈ '+(Math.round(n*0.0008*10)/10)+' كم · ≈ '+Math.round(n*bwNow()*0.00057)+' سعرة';
+  c.appendChild(sm);
+  var wk=el('div','wk dense'),mx=SG,ds=[];wk.style.cssText='height:90px;margin-top:12px';
+  for(var i=6;i>=0;i--){var d=new Date(day.getTime()-i*864e5),v=ST[key(d)]||0;ds.push([d,v]);if(v>mx)mx=v}
+  ds.forEach(function(x){var b=el('div'),i2=el('i');i2.style.height=Math.max(2,x[1]/mx*52)+'px';if(x[1]>=SG)i2.style.background='#4ade80';
+    var a=el('div','',x[1]?(x[1]>=1000?Math.round(x[1]/100)/10+'k':x[1]):'');a.style.fontSize='10px';b.appendChild(a);b.appendChild(i2);b.appendChild(el('div','',x[0].toLocaleDateString('ar-u-nu-latn',{weekday:'narrow'})));wk.appendChild(b)});
+  c.appendChild(wk)}
+
+/* الصلاة والأذكار */
+var CITY=[['عمّان',31.95,35.93],['القدس',31.77,35.21],['غزة',31.5,34.47],['رام الله',31.9,35.2],['دمشق',33.51,36.29],['حلب',36.2,37.16],['بيروت',33.89,35.5],['بغداد',33.31,44.36],['الرياض',24.71,46.68],['مكة',21.42,39.83],['المدينة',24.47,39.61],['القاهرة',30.04,31.24],['دبي',25.2,55.27],['الكويت',29.38,47.99],['الدوحة',25.29,51.53],['مسقط',23.59,58.41],['الدار البيضاء',33.57,-7.59],['تونس',36.81,10.18],['الجزائر',36.75,3.06],['طرابلس',32.89,13.19],['إسطنبول',41.01,28.98]];
+var MTH=[['رابطة العالم الإسلامي',18,17],['أم القرى',18.5,90],['الهيئة المصرية',19.5,17.5],['أمريكا الشمالية',15,15]];
+var PL=null,PM=0,PR={},ADP={},PSEC='';
+try{PL=JSON.parse(localStorage.getItem('cal_pl')||'null');PM=+localStorage.getItem('cal_pm')||0;PR=JSON.parse(localStorage.getItem('cal_pr')||'{}')||{};ADP=JSON.parse(localStorage.getItem('cal_adp')||'{}')||{}}catch(e){}
+function svP(){try{localStorage.setItem('cal_pl',JSON.stringify(PL));localStorage.setItem('cal_pm',PM);localStorage.setItem('cal_pr',JSON.stringify(PR));localStorage.setItem('cal_adp',JSON.stringify(ADP))}catch(e){}}
+var D2=Math.PI/180;
+function sn(x){return Math.sin(x*D2)}function cs(x){return Math.cos(x*D2)}function tn(x){return Math.tan(x*D2)}
+function fa(x){x=x%360;return x<0?x+360:x}function fh(x){x=x%24;return x<0?x+24:x}
+function sunP(jd){var d=jd-2451544.5,g=fa(357.529+.98560028*d),q=fa(280.459+.98564736*d),L=fa(q+1.915*sn(g)+.02*sn(2*g)),e=23.439-3.6e-7*d,ra=Math.atan2(cs(e)*sn(L),cs(L))/D2/15;return{dc:Math.asin(sn(e)*sn(L))/D2,eq:q/15-fh(ra)}}
+function ptimes(date,la,lo,mi){
+  var y=date.getFullYear(),m=date.getMonth()+1,d=date.getDate(),tz=-new Date(y,m-1,d,12).getTimezoneOffset()/60;
+  if(m<=2){y--;m+=12}var A=Math.floor(y/100),B=2-A+Math.floor(A/4),jd=Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5-lo/360;
+  var mid=function(t){return fh(12-sunP(jd+t).eq)};
+  var ang=function(a,t,ccw){var dc=sunP(jd+t).dc,x=Math.acos((-sn(a)-sn(dc)*sn(la))/(cs(dc)*cs(la)))/D2/15;return mid(t)+(ccw?-x:x)};
+  var asr=function(t){var dc=sunP(jd+t).dc;return ang(-Math.atan(1/(1+tn(Math.abs(la-dc))))/D2,t)};
+  var M=MTH[mi],t={f:5/24,s:6/24,d:.5,a:13/24,g:18/24,i:18/24},r,o=tz-lo/15,out={};
+  for(var k=0;k<2;k++){r={f:ang(M[1],t.f,1),s:ang(.833,t.s,1),d:mid(t.d),a:asr(t.a),g:ang(.833,t.g),i:M[2]>30?0:ang(M[2],t.i)};for(var z in r)t[z]=r[z]/24}
+  for(var z in r)out[z]=r[z]+o;if(M[2]>30)out.i=out.g+M[2]/60;return out}
+function hm(h){var m=Math.round(fh(h)*60)%1440,x=Math.floor(m/60),n=m%60;return(x%12||12)+':'+('0'+n).slice(-2)+(x>=12?' م':' ص')}
+function kdur(m){var h=Math.floor(m/60);return(h?h+' س ':'')+(m%60)+' د'}
+function cityDlg(){var o=el('div'),c=el('div','card');o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;justify-content:center;z-index:11';
+  c.style.cssText='width:100%;max-width:520px;margin:0;border-radius:18px 18px 0 0;max-height:80vh;overflow:auto;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))';o.onclick=function(e){if(e.target===o)o.remove()};
+  c.appendChild(el('h3','','اختر مدينتك'));
+  var g=el('button','cta','📍 استخدم موقعي الحالي');g.style.cssText+=';font-size:15px;padding:13px';
+  g.onclick=function(){if(!navigator.geolocation){tst('جوالك ما بدعم تحديد الموقع.');return}navigator.geolocation.getCurrentPosition(function(p){PL={n:'موقعي',la:p.coords.latitude,lo:p.coords.longitude};svP();o.remove();rpr()},function(){tst('ما قدرت أحدد موقعك، اختر مدينة.')},{timeout:10000})};c.appendChild(g);
+  var ch=el('div','chips');ch.style.marginTop='12px';CITY.forEach(function(x){var b=el('button','',x[0]);b.onclick=function(){PL={n:x[0],la:x[1],lo:x[2]};svP();o.remove();rpr()};ch.appendChild(b)});c.appendChild(ch);o.appendChild(c);document.body.appendChild(o)}
+var KRS='اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ',
+IKH='قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ',
+FLQ='قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ',
+NAS='قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ',
+LAI='لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ',
+SUB='سُبْحَانَ اللَّهِ',HAM='الْحَمْدُ لِلَّهِ',KBR='اللَّهُ أَكْبَرُ',SUR=[IKH,FLQ,NAS];
+function adl(k){
+  if(k==='m'||k==='e'){var v=k==='e',a=v?['أَمْسَيْنَا وَأَمْسَى','هَذِهِ اللَّيْلَةِ','بَعْدَهَا']:['أَصْبَحْنَا وَأَصْبَحَ','هَذَا الْيَوْمِ','بَعْدَهُ'];
+    var L=[[KRS,1,'آية الكرسي'],[IKH,3,'سورة الإخلاص'],[FLQ,3,'سورة الفلق'],[NAS,3,'سورة الناس'],
+    [a[0]+' الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، '+LAI+'، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي '+a[1]+' وَخَيْرَ مَا '+a[2]+'، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي '+a[1]+' وَشَرِّ مَا '+a[2]+'، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ',1],
+    [v?'اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ':'اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ',1],
+    ['اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ',1,'سيد الاستغفار'],
+    ['اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ',3],
+    ['بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ',3],
+    ['رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا',3]];
+    if(v)L.push(['أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ',3]);
+    L.push([SUB+' وَبِحَمْدِهِ',100],['أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ',100]);return L}
+  if(k==='p')return[['أَسْتَغْفِرُ اللَّهَ',3],['اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ',1],[LAI+'، اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ، وَلَا مُعْطِيَ لِمَا مَنَعْتَ، وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ',1],[KRS,1,'آية الكرسي'],[SUB,33],[HAM,33],[KBR,33],[LAI,1,'تمام المئة'],['الإخلاص والفلق والناس',1,'مرة بعد كل صلاة، وثلاث مرات بعد الفجر والمغرب'],['اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ',1]];
+  if(k==='s')return[['بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا',1],[KRS,1,'آية الكرسي'],['الإخلاص والفلق والناس',3,'اقرأها وانفث في كفّيك وامسح بهما جسدك'],['آمَنَ الرَّسُولُ بِمَا أُنْزِلَ إِلَيْهِ مِنْ رَبِّهِ وَالْمُؤْمِنُونَ ۚ كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِنْ رُسُلِهِ ۚ وَقَالُوا سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ ۝ لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَا إِنْ نَسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِنْ قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنْتَ مَوْلَانَا فَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ',1,'آخر آيتين من سورة البقرة'],['اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ',3],[SUB,33,'تسبيح فاطمة'],[HAM,33],[KBR,34]];
+  if(k==='d')return[['رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',0],['رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي ۝ وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي ۝ يَفْقَهُوا قَوْلِي',0],['رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً ۚ إِنَّكَ أَنْتَ الْوَهَّابُ',0],['يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ',0],['لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ',0,'دعاء ذي النون'],['اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ',0],['لَا إِلَهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ',0,'دعاء الكرب'],['اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي',0],['اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ',0],['رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ',0],['رَبِّ زِدْنِي عِلْمًا',0]];
+  return[['اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ',1,'الصلاة الإبراهيمية'],['اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ',100,'في صحيح مسلم: من صلّى عليّ صلاة صلّى الله عليه بها عشرًا']]}
+var ADN={m:'أذكار الصباح',e:'أذكار المساء',p:'أذكار بعد الصلاة',s:'أذكار النوم',d:'أدعية',r:'الصلاة على النبي'};
+function adprog(k){var st=ADP[key(new Date())+'|'+k]||[],t=0,d=0;adl(k).forEach(function(it,i){if(it[1]>0){t++;if((st[i]||0)>=it[1])d++}});return[d,t]}
+function radk(c){var td=key(new Date()),k=PSEC,L=adl(k),sk=td+'|'+k;
+  Object.keys(ADP).forEach(function(x){if(x.split('|')[0]!==td)delete ADP[x]});var st=ADP[sk]=ADP[sk]||[];
+  var tp=el('div','row');tp.style.cssText='justify-content:space-between;margin-bottom:12px';var bk=el('button','g','→ رجوع');bk.onclick=function(){PSEC='';rpr();scrollTo(0,0)};
+  var nm=el('b','',ADN[k]);nm.style.fontSize='17px';tp.appendChild(bk);tp.appendChild(nm);tp.appendChild(el('span'));c.appendChild(tp);
+  var pg=adprog(k);if(pg[1]){var pl=el('div','s','تم '+pg[0]+' من '+pg[1]+' ذكر'),pb=el('div','bar'),pi=el('i');pl.style.textAlign='center';pi.style.width=(pg[0]/pg[1]*100)+'%';if(pg[0]>=pg[1])pi.style.background='#4ade80';pb.appendChild(pi);pb.style.marginBottom='12px';c.appendChild(pl);c.appendChild(pb)}
+  L.forEach(function(it,i){var cd=el('div','card'),tx=el('div','',it[0]);tx.style.cssText='font-size:20px;line-height:2.1;text-align:center';cd.appendChild(tx);
+    if(it[2]){var n2=el('div','s',it[2]);n2.style.cssText='text-align:center;margin-top:4px';cd.appendChild(n2)}
+    if(it[1]>0){var cur=st[i]||0,dn=cur>=it[1],b=el('button','o'),bg=el('span','',dn?'✓':it[1]-cur),sl=el('span','s',dn?'تم':'باقي من '+it[1]);
+      b.style.cssText='margin-top:10px;width:100%;padding:10px;display:flex;align-items:center;justify-content:center;gap:12px;border-color:'+(dn?'#4ade80':'var(--ac)');
+      bg.style.cssText='font-size:38px;font-weight:800;line-height:1;color:'+(dn?'#4ade80':'var(--ac)');b.appendChild(bg);b.appendChild(sl);
+      b.onclick=function(){if(dn)return;st[i]=cur+1;if(st[i]>=it[1]){try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}}svP();var y=scrollY;rpr();scrollTo(0,y)};cd.appendChild(b);
+      if(cur>0){var rs=el('button','g','↺ إعادة');rs.style.cssText='width:100%;font-size:13px;padding:6px';rs.onclick=function(){st[i]=0;svP();var y=scrollY;rpr();scrollTo(0,y)};cd.appendChild(rs)}}
+    c.appendChild(cd)})}
+function rpr(){var c=$('pr');c.textContent='';if(PSEC){radk(c);return}
+  var td=key(new Date()),tp=PR[td]=PR[td]||{},cd=el('div','card'),h=el('div','row');h.style.justifyContent='space-between';
+  h.appendChild(el('h3','','مواقيت الصلاة'+(PL?' · '+PL.n:'')));var cb=el('button','g',PL?'تغيير':'اختر مدينتك');cb.style.cssText='padding:0 0 12px;font-size:13px;color:var(--ac)';cb.onclick=cityDlg;h.appendChild(cb);cd.appendChild(h);
+  if(!PL)cd.appendChild(el('div','s','اختر مدينتك أو حدّد موقعك وبتظهر المواقيت.'));
+  else{var now=new Date(),nm=now.getHours()*60+now.getMinutes(),T=ptimes(now,PL.la,PL.lo,PM),nx=null,P5=[['f','الفجر'],['s','الشروق'],['d','الظهر'],['a','العصر'],['g','المغرب'],['i','العشاء']];
+    P5.forEach(function(p){if(p[0]!=='s'&&!nx&&Math.round(T[p[0]]*60)>nm)nx=p});
+    var df,nn;if(nx){df=Math.round(T[nx[0]]*60)-nm;nn=nx[1]}else{var tm=new Date(now.getTime()+864e5);df=1440-nm+Math.round(ptimes(tm,PL.la,PL.lo,PM).f*60);nn='الفجر'}
+    var bg=el('div','',nn+' بعد '+kdur(df));bg.style.cssText='font-size:19px;font-weight:800;color:var(--ac);margin-bottom:6px';cd.appendChild(bg);
+    P5.forEach(function(p){var r=el('div','ex'),isn=nx&&nx[0]===p[0],l=el('div','',p[1]),t=el('div','',hm(T[p[0]]));l.style.flex='1';t.style.cssText='font-weight:700;margin-inline-end:8px';if(isn){l.style.color='var(--ac)';t.style.color='var(--ac)'}
+      r.appendChild(l);r.appendChild(t);
+      if(p[0]!=='s'){var ck=el('button','ck'+(tp[p[0]]?' on':''),tp[p[0]]?'✓':'');ck.setAttribute('aria-label','صلّيت');ck.onclick=function(){tp[p[0]]=tp[p[0]]?0:1;svP();rpr()};r.appendChild(ck)}else{var sp=el('span');sp.style.width='34px';r.appendChild(sp)}
+      cd.appendChild(r)});
+    var w=0;for(var i=0;i<7;i++){var q=PR[key(new Date(Date.now()-i*864e5))]||{};for(var z in q)w+=q[z]?1:0}
+    var sm=el('div','s','صلّيت '+w+' من 35 صلاة هالأسبوع (علّم الصلاة بدائرة ✓)');sm.style.marginTop='10px';cd.appendChild(sm);
+    var mb=el('button','g','طريقة الحساب: '+MTH[PM][0]);mb.style.cssText='padding:8px 0;font-size:13px';mb.onclick=function(){PM=(PM+1)%MTH.length;svP();rpr()};cd.appendChild(mb);
+    var nt=el('div','s','المواقيت محسوبة، قارنها بتقويم مسجدك أو الأوقاف عندكم.');nt.style.fontSize='12px';cd.appendChild(nt)}
+  c.appendChild(cd);
+  var g=el('div');g.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:10px';
+  [['m','🌅'],['e','🌙'],['p','🤲'],['s','😴'],['d','📿'],['r','🕋']].forEach(function(x){var b=el('button'),p2=adprog(x[0]);b.appendChild(el('div','',x[1]+'  '+ADN[x[0]]));
+    if(p2[1]){var s2=el('div','s',p2[0]>=p2[1]?'✓ خلصت':p2[0]+' من '+p2[1]);s2.style.marginTop='4px';if(p2[0]>=p2[1])s2.style.color='#4ade80';b.appendChild(s2)}
+    b.style.cssText='padding:16px 8px;font-size:15px';b.onclick=function(){PSEC=x[0];rpr();scrollTo(0,0)};g.appendChild(b)});
+  c.appendChild(g)}
+setInterval(function(){if(document.body.dataset.tab==='5'&&!PSEC)rpr()},30000);
+function topOf(r){var m=String(r).match(/\d+/g);return m?+m[m.length-1]:0}
+function restFor(e){return RSX[e.n]||REST}
+function sugOf(e,lw){if(e.tm||!lw.length)return 0;var top=topOf(e.tr),ws=lw.filter(function(z){return z.w>0});
+  if(!top||ws.length<lw.length)return 0;if(!ws.every(function(z){return z.r>=top}))return 0;
+  if(e.sets.some(function(q){return q.d}))return 0;
+  var mw=Math.max.apply(null,ws.map(function(z){return z.w})),nw=mw+(mw<10?1:mw<40?2.5:5),cur=Math.max.apply(null,e.sets.map(function(q){return wn(q.w)}));
+  return cur>=nw?0:nw}
+function bwNow(){var ks=Object.keys(W||{});if(ks.length){ks.sort(function(a,b){return pk(a)-pk(b)});var v=+W[ks[ks.length-1]];if(v>0)return v}return(P&&+P.w)||75}
+function burnEst(du){return Math.round(4*bwNow()*Math.min(du,10800)/3600)}
+function kcOf(q){return q.kc!=null?q.kc:burnEst(q.du)}
+function burnDay(k){var t=0;(WS||[]).forEach(function(q){if(q.d===k)t+=kcOf(q)});return t}
+function GK(){return G.k+(EB?burnDay(key()):0)}
+function bsum(){var e=$('bsum'),b=Math.round(burnDay(key()));if(!b){e.style.display='none';return}e.style.display='';e.textContent='';
+  var t=el('div','','🔥 حرقت بالتمرين ≈ '+b+' سعرة (تقدير تقريبي)'),s2=el('div','s',EB?'مضافة لميزانية اليوم.':'مش مضافة لميزانية اليوم. خطتك أصلاً محسوبة على نشاطك.');s2.style.marginTop='4px';
+  var bt=el('button','o',EB?'شيلها من الميزانية':'أضفها للميزانية');bt.style.cssText='margin-top:10px;padding:9px 14px;font-size:14px';
+  bt.onclick=function(){EB=!EB;try{localStorage.setItem('cal_eb',EB?'1':'0')}catch(x){}render()};
+  e.appendChild(t);e.appendChild(s2);e.appendChild(bt)}
+function wlk(){try{if(WA&&navigator.wakeLock&&!WL&&document.visibilityState==='visible'){navigator.wakeLock.request('screen').then(function(l){WL=l;l.addEventListener('release',function(){WL=null})}).catch(function(){})}else if(!WA&&WL){WL.release();WL=null}}catch(e){}}
+document.addEventListener('visibilitychange',wlk);
+function tickT(){if(!TMR)return;var l=Math.ceil((TMR.end-Date.now())/1000);
+  if(l<=0){var T=TMR;TMR=null;T.q.r=T.v;T.q.d=1;saveW();beep();rest(restFor(T.e));if(WA){var y=scrollY;wrender();scrollTo(0,y)}return}
+  var b=$('tmb');if(b)b.textContent=fdur(l)}
+function editHist(q,e){
+  var fs=e.sets.map(function(t,i){return['مجموعة '+(i+1)+(t.wu?' (إحماء)':'')+(e.tm?' — '+unit(e.tr):' — كغ × تكرار'),e.tm?t.r:(t.w?t.w+' × '+t.r:''+t.r)]});
+  fs.push(['ملاحظة',e.note||'']);
+  dlg('تعديل «'+e.n+'»',fs,function(v){
+    var ns=[];
+    for(var i=0;i<e.sets.length;i++){
+      var nums=ln(v[i]).replace(/[\u066B,]/g,'.').split(/[^0-9.]+/).filter(function(z){return z!==''&&!isNaN(+z)}).map(Number),o=e.sets[i],w=0,r=0;
+      if(!nums.length)continue;
+      if(e.tm)r=nums[0];else if(nums.length>=2){w=nums[0];r=nums[1]}else r=nums[0];
+      if(!(r>0)){tst('اكتب التكرارات بكل مجموعة.');return false}
+      ns.push({w:w,r:r,wu:o.wu?1:0})}
+    if(!ns.length){tst('لازم تبقى مجموعة وحدة على الأقل.');return false}
+    e.sets=ns;e.note=(v[v.length-1]||'').trim();
+    q.v=0;q.sc=0;q.ex.forEach(function(x){x.sets.forEach(function(t){if(t.wu)return;q.sc++;if(!x.tm)q.v+=t.w*t.r})});
+    saveW();wrender();return true})}
+function isTm(r){return /ثانية|دقيقة/.test(String(r))}
+function trg(r){var m=String(r).match(/\d+/);return m?+m[0]:8}
+function unit(t){return /دقيقة/.test(String(t))?'دقيقة':'ثانية'}
+function catOf(n){var r='أخرى';Object.keys(LIB).forEach(function(k){LIB[k].forEach(function(x){if(x[0]===n)r=k})});return r}
+function arOf(n){var r='';Object.keys(LIB).forEach(function(k){LIB[k].forEach(function(x){if(x[0]===n)r=x[1]})});return r}
+function lastOf(n){for(var i=WS.length-1;i>=0;i--){var q=WS[i];for(var j=0;j<q.ex.length;j++)if(q.ex[j].n===n)return q.ex[j]}return null}
+function bestOf(n){var b={e:0,w:0,r:0,n:0,mw:0};WS.forEach(function(q){q.ex.forEach(function(e){if(e.n!==n||e.tm)return;b.n++;e.sets.forEach(function(t){if(t.wu)return;var v=e1(t.w,t.r);if(v>b.e){b.e=v;b.w=t.w;b.r=t.r}if(t.w>b.mw)b.mw=t.w})})});return b}
+function ago(k){var d=Math.round((pk(key(new Date()))-pk(k))/864e5);return d<=0?'اليوم':d===1?'أمس':d===2?'قبل يومين':d<=10?'قبل '+d+' أيام':'قبل '+d+' يوم'}
+function dl(k){return new Date(pk(k)).toLocaleDateString('ar-u-nu-latn',{weekday:'long',day:'numeric',month:'long'})}
+function rtOf(n){var r=null;WO.forEach(function(w){if(w.n===n)r=w});return r}
+function emp(c,t){var d=el('div','card s',t);d.style.lineHeight='1.8';c.appendChild(d)}
+function pvt(p,tm){return tm?String(p.r):(p.w?p.w+'×'+p.r:p.r+' تكرار')}
+function mkE(n,s,r,w){var tm=isTm(r),l=lastOf(n),sets=[],k=Math.max(1,+s||3),ls=l?l.sets.filter(function(z){return !z.wu}):[];if(l&&!ls.length)ls=l.sets;
+  for(var i=0;i<k;i++){var p=ls.length&&ls[Math.min(i,ls.length-1)];sets.push({w:tm?'':(p?(p.w||''):(w||'')),r:p?p.r:trg(r),d:0})}
+  return{id:uid(),n:n,tm:tm,tr:r,sets:sets}}
+function customEx(cb){dlg('تمرين جديد',[['الاسم',''],['عدد المجموعات',3,'number'],['التكرارات أو المدة (مثلاً 8-12 أو 45 ثانية)','8-12']],function(v){if(!v[0]){tst('اكتب اسم التمرين.');return false}cb({n:v[0],s:+v[1]||3,r:v[2]||'8-12'})})}
+/* راحة + صوت */
+function getAC(){try{var a=window.AC||(window.AC=new (window.AudioContext||window.webkitAudioContext)());if(a.state==='suspended')a.resume();return a}catch(e){return null}}
+function beep(){var a=getAC();try{if(a)[0,.3].forEach(function(t){var o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.value=.2;o.start(a.currentTime+t);o.stop(a.currentTime+t+.2)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
+function fl(){if(!FL){FL=el('div');FL.id='fl';FL.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(66px + env(safe-area-inset-bottom,0px));width:calc(100% - 24px);max-width:496px;display:flex;flex-direction:column;gap:6px;z-index:6;pointer-events:none';document.body.appendChild(FL)}return FL}
+function rest(sec){getAC();RT.end=Date.now()+sec*1000;RT.tot=sec;rbar()}
+function rbar(){var f=fl(),b=$('rb');
+  if(!RT.end){if(b)b.remove();return}
+  if(!b){b=el('div');b.id='rb';b.style.cssText='pointer-events:auto;display:flex;align-items:center;gap:6px;background:#1c1d20;border:1px solid var(--ac);border-radius:14px;padding:6px 10px';
+    var lb=el('span','s','راحة'),t=el('b','n','');t.id='rt';t.style.cssText='font-size:22px;flex:1;text-align:center';
+    var m=el('button','g','−15'),pl=el('button','g','+15'),sk=el('button','g','تخطّي');
+    m.onclick=function(){RT.end-=15000;tickR()};pl.onclick=function(){RT.end+=15000;RT.tot+=15;tickR()};sk.onclick=function(){RT.end=0;rbar()};
+    [lb,t,m,pl,sk].forEach(function(x){b.appendChild(x)});f.insertBefore(b,f.firstChild)}
+  tickR()}
+function tickR(){if(!RT.end)return;var l=Math.ceil((RT.end-Date.now())/1000);if(l<=0){RT.end=0;rbar();beep();return}var t=$('rt');if(t)t.textContent=fdur(l)}
+function pill(){var f=fl(),p=$('wpl');
+  if(!WA||document.body.dataset.tab==='4'){if(p)p.remove();return}
+  if(!p){p=el('button','n');p.id='wpl';p.style.cssText='pointer-events:auto;background:#1c1d20;border:1px solid var(--ac);border-radius:14px;padding:11px;font-size:14px;font-weight:700';p.onclick=function(){gt(4)};f.appendChild(p)}
+  p.textContent='💪 تمرين شغّال · '+fdur((Date.now()-WA.st)/1000)+' · اضغط للرجوع'}
+setInterval(function(){tickR();tickT();pill();var e=$('wel');if(e&&WA)e.textContent=fdur((Date.now()-WA.st)/1000)},500);
+/* بدء وإنهاء */
+function startS(rt){WA={st:Date.now(),rn:rt?rt.n:'تمرين حر',ex:(rt?rt.ex:[]).map(function(e){return mkE(e.n,e.s,e.r,e.w)})};RT.end=0;rbar();saveW();gt(4);wlk()}
+function finS(){
+  var cx=WA.ex.map(function(e){return{n:e.n,tm:e.tm,tr:e.tr,note:(e.note||'').trim(),sets:e.sets.filter(function(q){return q.d&&wn(q.r)>0}).map(function(q){return{w:e.tm?0:wn(q.w),r:wn(q.r),wu:q.wu?1:0}})}}).filter(function(e){return e.sets.length});
+  if(!cx.length){dlg('ما علّمت ولا مجموعة. تلغي التمرين؟',[],function(){WA=null;RT.end=0;TMR=null;rbar();saveW();wrender();pill();wlk()});return}
+  var sk=0;WA.ex.forEach(function(e){e.sets.forEach(function(q){if(!q.d)sk++})});
+  dlg('إنهاء التمرين وحفظه؟'+(sk?(sk===1?' (مجموعة وحدة غير معلّمة ما رح تنحفظ)':' ('+sk+' مجموعات غير معلّمة ما رح تنحفظ)'):''),[],function(){
+    var prs=[],vol=0,sc=0;
+    cx.forEach(function(e){var b=bestOf(e.n),bs=null,be=0;
+      e.sets.forEach(function(q){if(q.wu)return;sc++;if(!e.tm)vol+=q.w*q.r;var v=e1(q.w,q.r);if(!e.tm&&v>be){be=v;bs=q}});
+      if(!e.tm&&b.n>0&&bs&&be>b.e*1.001)prs.push({n:e.n,w:bs.w,r:bs.r})});
+    var S={id:uid(),d:key(new Date(WA.st)),t:WA.st,du:Math.max(1,Math.round((Date.now()-WA.st)/1000)),rn:WA.rn,ex:cx,v:vol,sc:sc,prs:prs};S.kc=burnEst(S.du);
+    WS.push(S);if(WS.length>600)WS.shift();WA=null;RT.end=0;TMR=null;rbar();saveW();wrender();pill();wlk();render();sumS(S)})}
+function sumS(S){
+  var o=el('div'),c=el('div','card');o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;padding:16px;z-index:12';c.style.cssText='width:100%;max-width:420px;margin:0;max-height:90vh;overflow:auto';
+  var h=el('div','','🎉 أحسنت! خلصت تمرينك');h.style.cssText='font-size:19px;font-weight:800;text-align:center';c.appendChild(h);
+  var g=el('div');g.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px';
+  [['المدة',fdur(S.du)],['الحجم الكلي',Math.round(S.v)+' كغ'],['المجموعات',S.sc],['التمارين',S.ex.length],['سعرات محروقة ≈',S.kc||0]].forEach(function(x,xi){var b=el('div'),v=el('div','n',x[1]);b.style.cssText='background:#0e0f12;border:1px solid var(--ln);border-radius:12px;padding:10px;text-align:center';v.style.cssText='font-size:20px;font-weight:800';if(xi===4)b.style.gridColumn='1 / -1';b.appendChild(v);b.appendChild(el('div','s',x[0]));g.appendChild(b)});c.appendChild(g);
+  if(S.prs.length){var p=el('div');p.style.marginTop='14px';p.appendChild(el('b','','🏆 أرقام قياسية جديدة'));S.prs.forEach(function(r){var d=el('div','s',r.n+' — '+r.w+' كغ × '+r.r);d.style.marginTop='4px';p.appendChild(d)});c.appendChild(p)}
+  var b=el('button','','تم');b.style.cssText='width:100%;margin-top:16px;background:var(--ac);color:#111;border:0';b.onclick=function(){o.remove()};c.appendChild(b);o.appendChild(c);document.body.appendChild(o)}
+/* شاشة التمرين الشغّال */
+function rsess(c){
+  var t=WA,hd=el('div','card'),r1=el('div','row');r1.style.justifyContent='space-between';
+  var nm=el('b','',t.rn);nm.style.fontSize='17px';
+  var tm=el('span','n',fdur((Date.now()-t.st)/1000));tm.id='wel';tm.style.cssText='font-size:22px;font-weight:800';
+  r1.appendChild(nm);r1.appendChild(tm);hd.appendChild(r1);
+  var pg=el('div','s','');pg.style.marginTop='8px';hd.appendChild(pg);
+  var br=el('div','bar'),bi=el('i');br.appendChild(bi);hd.appendChild(br);
+  var rw=el('div','f');
+  var rb=el('button','o','⏱ راحة '+REST+' ث');rb.style.flex='1';
+  rb.onclick=function(){dlg('مدة الراحة بين المجموعات (بالثواني)',[['',REST,'number']],function(v){var n=Math.round(+v[0]);if(!(n>=10&&n<=600)){tst('اكتب رقم بين 10 و 600.');return false}REST=n;try{localStorage.setItem('cal_rest',n)}catch(e){}wrender()})};
+  var fb=el('button','','إنهاء ✓');fb.style.cssText='flex:1;background:var(--ac);color:#111;border:0';fb.onclick=finS;
+  var cb=el('button','g','إلغاء');cb.onclick=function(){dlg('تلغي التمرين؟ ما رح ينحفظ.',[],function(){WA=null;RT.end=0;TMR=null;rbar();saveW();wrender();pill();wlk()})};
+  rw.appendChild(rb);rw.appendChild(fb);rw.appendChild(cb);hd.appendChild(rw);
+  var hn=el('div','s','اضغط على رقم المجموعة لتحويلها إحماء (ما بتنحسب بالحجم والأرقام).');hn.style.cssText='margin-top:10px;font-size:12px';hd.appendChild(hn);c.appendChild(hd);
+  function updP(){var a=0,b=0;t.ex.forEach(function(e){e.sets.forEach(function(q){b++;if(q.d)a++})});pg.textContent='تم '+a+' من '+b+' مجموعة';bi.style.width=(b?a/b*100:0)+'%'}
+  if(!t.ex.length)emp(c,'التمرين فاضي. اضغط "+ إضافة تمرين" واختار من المكتبة.');
+  t.ex.forEach(function(e,ei){
+    var cd=el('div','card'),h=el('div','row'),l=el('div'),lo=lastOf(e.n),lw=lo?lo.sets.filter(function(z){return !z.wu}):[],keep=function(){var y=scrollY;wrender();scrollTo(0,y)};
+    h.style.cssText='justify-content:space-between;align-items:flex-start';l.style.flex='1';
+    var nb=el('b','',e.n);nb.style.fontSize='15px';l.appendChild(nb);
+    var ar=arOf(e.n);l.appendChild(el('div','s',(ar?ar+' · ':'')+'الهدف '+e.tr));
+    var lr=el('div','row');lr.style.gap='16px';
+    var dv=el('button','g','▶ شرح');dv.style.cssText='padding:4px 0;font-size:13px;color:var(--ac)';dv.onclick=function(){demo(e.n)};
+    var rr=el('button','g','⏱ راحة '+restFor(e)+' ث');rr.style.cssText='padding:4px 0;font-size:13px';
+    rr.onclick=function(){dlg('راحة هالتمرين بالثواني (اتركها فاضية للافتراضي '+REST+')',[['',RSX[e.n]||'','number']],function(v){
+      if(v[0]===''){delete RSX[e.n]}else{var n=Math.round(+v[0]);if(!(n>=10&&n<=600)){tst('اكتب رقم بين 10 و 600.');return false}RSX[e.n]=n}
+      try{localStorage.setItem('cal_rsx',JSON.stringify(RSX))}catch(x){}keep()})};
+    lr.appendChild(dv);lr.appendChild(rr);l.appendChild(lr);
+    var sg=sugOf(e,lw);
+    if(sg){var sd=el('div','s'),st=el('span','','💡 وصلت للحد الأعلى المرة الماضية، جرّب '+sg+' كغ');sd.style.cssText='margin-top:8px;color:var(--ac);display:flex;gap:10px;align-items:center;justify-content:space-between';sd.appendChild(st);
+      var sb=el('button','g','طبّق');sb.style.cssText='padding:3px 12px;font-size:13px;color:var(--ac);border:1px solid var(--ac);border-radius:999px';
+      sb.onclick=function(){e.sets.forEach(function(q){if(!q.d&&!q.wu){q.w=sg;q.r=trg(e.tr)}});saveW();keep()};sd.appendChild(sb);l.appendChild(sd)}
+    var x=el('button','g','✕');x.onclick=function(){var rm=t.ex.splice(ei,1)[0];saveW();wrender();atoast('انحذف التمرين','تراجع',function(){t.ex.splice(ei,0,rm);saveW();wrender()},5000)};
+    h.appendChild(l);h.appendChild(x);cd.appendChild(h);
+    var cols=e.tm?'28px 1fr 74px 36px 40px':'28px 1fr 64px 58px 40px',hr=el('div','sr');hr.style.gridTemplateColumns=cols;
+    (e.tm?['#','السابق',unit(e.tr),'','']:['#','السابق','كغ','تكرار','']).forEach(function(z){hr.appendChild(el('div','sh',z))});cd.appendChild(hr);
+    var wi=0;
+    e.sets.forEach(function(q,i){
+      var row=el('div','sr'+(q.d?' dn':'')),ix=el('div','sh',q.wu?'إ':(++wi)),pv=el('div','sh',!q.wu&&lw[wi-1]?pvt(lw[wi-1],e.tm):'—');
+      ix.style.cssText='cursor:pointer;padding:8px 0'+(q.wu?';color:var(--ac);font-weight:800':'');
+      ix.onclick=function(){q.wu=q.wu?0:1;saveW();keep()};
+      row.style.gridTemplateColumns=cols;row.appendChild(ix);row.appendChild(pv);
+      var mk=function(k,ph){var f=el('input');f.type='number';f.setAttribute('inputmode','decimal');f.placeholder=ph;f.value=q[k];f.oninput=function(){q[k]=f.value;saveW()};return f};
+      if(!e.tm)row.appendChild(mk('w','كغ'));
+      row.appendChild(mk('r',e.tm?unit(e.tr):'تكرار'));
+      if(e.tm){var run=TMR&&TMR.q===q,tb2=el('button','g',run?fdur(Math.max(0,Math.ceil((TMR.end-Date.now())/1000))):'▶');
+        tb2.style.cssText='padding:8px 0;color:var(--ac);font-size:14px';if(run)tb2.id='tmb';
+        tb2.onclick=function(){if(TMR&&TMR.q===q){TMR=null;keep();return}
+          var v=wn(q.r)||trg(e.tr),sec=v*(unit(e.tr)==='دقيقة'?60:1);if(!(sec>0))return;getAC();TMR={q:q,e:e,end:Date.now()+sec*1000,v:v};keep()};
+        row.appendChild(tb2)}
+      var ck=el('button','ck'+(q.d?' on':''),q.d?'✓':'');ck.setAttribute('aria-label','تم');
+      ck.onclick=function(){
+        if(!q.d){if(!(wn(q.r)>0)){tst('اكتب التكرارات.');return}q.d=1;rest(restFor(e))}else{q.d=0;RT.end=0;rbar()}
+        ck.className='ck'+(q.d?' on':'');ck.textContent=q.d?'✓':'';row.className='sr'+(q.d?' dn':'');saveW();updP()};
+      row.appendChild(ck);cd.appendChild(row)});
+    var a2=el('div','f'),ad=el('button','o','+ مجموعة'),rm2=el('button','g','− مجموعة');ad.style.flex='1';
+    ad.onclick=function(){var p=e.sets[e.sets.length-1]||{w:'',r:trg(e.tr)};e.sets.push({w:p.w,r:p.r,d:0});saveW();keep()};
+    rm2.onclick=function(){if(e.sets.length>1){e.sets.pop();saveW();keep()}};
+    a2.appendChild(ad);a2.appendChild(rm2);cd.appendChild(a2);
+    var nin=function(){var f=el('input');f.placeholder='ملاحظة (مثلاً: الكتف ضايقني، زيّد الوزن)';f.value=e.note||'';f.style.cssText='margin-top:8px;padding:10px 12px;font-size:14px';f.oninput=function(){e.note=f.value;saveW()};return f};
+    if(e.note)cd.appendChild(nin());
+    else{var nb2=el('button','g','📝 ملاحظة');nb2.style.cssText='padding:6px 0;font-size:13px;margin-top:4px';nb2.onclick=function(){var f=nin();cd.replaceChild(f,nb2);f.focus()};cd.appendChild(nb2)}
+    c.appendChild(cd)});
+  var ab=el('button','o','+ إضافة تمرين');ab.style.cssText='width:100%;margin-bottom:10px';
+  ab.onclick=function(){lib(function(list){list.forEach(function(x){t.ex.push(mkE(x.n,x.s,x.r,''))});saveW();wrender()},t.ex.map(function(e){return e.n}),function(){customEx(function(x){t.ex.push(mkE(x.n,x.s,x.r,''));saveW();wrender()})})};
+  c.appendChild(ab);
+  var f2=el('button','cta','إنهاء التمرين وحفظه ✓');f2.onclick=finS;c.appendChild(f2);updP()}
+/* الرئيسية */
+function rhome(c){
+  var td=key(new Date()),wd=new Date().getDay(),rt=WSCH[wd]?rtOf(WSCH[wd]):null,dn=WS.filter(function(q){return q.d===td}),cd=el('div','card');
+  cd.appendChild(el('h3','','تمرين اليوم'));
+  if(dn.length){var q=dn[dn.length-1],ok=el('div','','✓ تمرنت اليوم: '+q.rn);ok.style.cssText='font-weight:800;font-size:16px;color:#4ade80';cd.appendChild(ok);
+    var s2=el('div','s',fdur(q.du)+' · '+Math.round(q.v)+' كغ حجم · '+q.sc+' مجموعة');s2.style.marginTop='4px';cd.appendChild(s2)}
+  else if(rt){var b=el('div','',rt.n);b.style.cssText='font-weight:800;font-size:19px';cd.appendChild(b);
+    var s3=el('div','s',rt.ex.length+' تمارين · '+WDN[wd]);s3.style.cssText='margin:4px 0 12px';cd.appendChild(s3);
+    var go=el('button','cta','▶ ابدأ التمرين');go.onclick=function(){startS(rt)};cd.appendChild(go)}
+  else{var m=el('div','s','ما في برنامج مجدول لليوم. ابدأ تمرين فاضي، أو حدّد أيام برامجك من تبويب "برامجي".');m.style.cssText='line-height:1.8;margin-bottom:12px';cd.appendChild(m);
+    var g0=el('button','cta','▶ ابدأ تمرين');g0.onclick=function(){startS(null)};cd.appendChild(g0)}
+  c.appendChild(cd);
+  var pc=el('div','card');pc.appendChild(el('h3','','ابدأ برنامج'));
+  if(!WO.length){var e0=el('div','s','ما عندك برامج. روح لتبويب "برامجي" وضيف من القوالب الجاهزة.');e0.style.lineHeight='1.8';pc.appendChild(e0)}
+  WO.forEach(function(w){var lq=null;WS.forEach(function(q){if(q.rn===w.n)lq=q});
+    var r=el('div','ex'),l=el('div');l.style.flex='1';l.appendChild(el('div','',w.n));l.appendChild(el('div','s',w.ex.length+' تمارين'+(lq?' · آخر مرة '+ago(lq.d):'')));
+    var b=el('button','',w.ex.length?'ابدأ':'فاضي');b.style.cssText='padding:9px 18px;font-size:14px';b.disabled=!w.ex.length;b.onclick=function(){startS(w)};r.appendChild(l);r.appendChild(b);pc.appendChild(r)});
+  var fr=el('button','o','+ تمرين حر (فاضي)');fr.style.cssText='width:100%;margin-top:10px';fr.onclick=function(){startS(null)};pc.appendChild(fr);c.appendChild(pc);
+  var wc=el('div','card');wc.appendChild(el('h3','','هذا الأسبوع'));
+  var st=el('div');st.style.cssText='display:flex;justify-content:space-between';
+  for(var i=6;i>=0;i--)(function(i){var d=new Date(Date.now()-i*864e5),k=key(d),did=WS.some(function(q){return q.d===k}),sch=WSCH[d.getDay()]&&rtOf(WSCH[d.getDay()]);
+    var b=el('div'),ci=el('div','',did?'✓':'');b.style.cssText='text-align:center;font-size:11px;color:var(--mut)';
+    ci.style.cssText='width:36px;height:36px;border-radius:50%;margin:0 auto 4px;display:grid;place-items:center;font-weight:800;border:2px '+(did||!sch?'solid':'dashed')+' '+(did?'var(--ac)':sch?'rgba(247,130,27,.6)':'rgba(255,255,255,.12)')+(did?';background:var(--ac);color:#111':'');
+    b.appendChild(ci);b.appendChild(el('div','',WSH[d.getDay()]));st.appendChild(b)})(i);
+  wc.appendChild(st);
+  var cut=new Date();cut.setHours(0,0,0,0);cut=cut.getTime()-6*864e5,wk=WS.filter(function(q){return q.t>=cut}),vv=0;wk.forEach(function(q){vv+=q.v});
+  var goal=0;for(var z in WSCH)if(rtOf(WSCH[z]))goal++;
+  var sm=el('div','s',wk.length+' تمارين'+(goal?' من '+goal+' مجدولة':'')+' · حجم '+Math.round(vv)+' كغ');sm.style.marginTop='10px';wc.appendChild(sm);c.appendChild(wc)}
+/* برامجي */
+function tplDlg(){
+  var o=el('div'),c=el('div','card');o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;justify-content:center;z-index:11';
+  c.style.cssText='width:100%;max-width:520px;margin:0;border-radius:18px 18px 0 0;max-height:88vh;overflow:auto;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))';o.onclick=function(ev){if(ev.target===o)o.remove()};
+  var h=el('div','row');h.style.justifyContent='space-between';h.appendChild(el('h3','','قوالب جاهزة'));var x=el('button','g','✕');x.onclick=function(){o.remove()};h.appendChild(x);c.appendChild(h);
+  c.appendChild(el('div','s','كلها مبنية على معداتك: دمبلز، كرسي، جيم منزلي، البرج. بتقدر تعدّلها بعد الإضافة.'));
+  TPL.forEach(function(t){var r=el('div','ex'),l=el('div');l.style.flex='1';l.appendChild(el('div','',t.n));
+    var pv=el('div','s',t.ex.length+' تمارين · '+t.ex.slice(0,3).map(function(e){return arOf(e[0])||e[0]}).join('، ')+'...');pv.style.lineHeight='1.6';l.appendChild(pv);
+    var b=el('button','','أضف');b.style.cssText='padding:9px 16px;font-size:14px';
+    b.onclick=function(){var nm=t.n,k=2;while(rtOf(nm))nm=t.n+' '+(k++);WO.push({n:nm,ex:t.ex.map(function(e){return{id:uid(),n:e[0],s:e[1],r:e[2],w:''}})});saveW();o.remove();tst('انضاف: '+nm);wrender()};
+    r.appendChild(l);r.appendChild(b);c.appendChild(r)});
+  o.appendChild(c);document.body.appendChild(o)}
+function rprog(c){
+  var w=WE>=0?WO[WE]:null;
+  if(!w){
+    c.appendChild(el('h3','','برامجي'));
+    if(!WO.length)emp(c,'ما عندك برامج بعد. أضف من القوالب الجاهزة أو أنشئ برنامج جديد.');
+    WO.forEach(function(r,i){var cd=el('div','card wkc'),l=el('div'),dys=WORD.filter(function(d){return WSCH[d]===r.n}).map(function(d){return WDN[d]}).join(' · ');
+      l.appendChild(el('b','',r.n));var sb=el('div','s',r.ex.length+' تمارين'+(dys?' · '+dys:' · بدون أيام محدّدة'));sb.style.marginTop='2px';l.appendChild(sb);
+      cd.appendChild(l);cd.appendChild(el('span','s','‹'));cd.onclick=function(){WE=i;wrender();scrollTo(0,0)};c.appendChild(cd)});
+    var r2=el('div','f');
+    var nb=el('button','o','+ برنامج جديد');nb.style.flex='1';nb.onclick=function(){dlg('برنامج جديد',[['الاسم (مثلاً: صدر وظهر)','']],function(v){if(!v[0]){tst('اكتب اسم البرنامج.');return false}if(rtOf(v[0])){tst('في برنامج بنفس الاسم.');return false}WO.push({n:v[0],ex:[]});saveW();WE=WO.length-1;wrender()})};
+    var tb=el('button','o','📋 قوالب جاهزة');tb.style.flex='1';tb.onclick=tplDlg;r2.appendChild(nb);r2.appendChild(tb);c.appendChild(r2);return}
+  var top=el('div','row');top.style.cssText='justify-content:space-between;margin-bottom:12px';
+  var bk=el('button','g','→ برامجي');bk.onclick=function(){WE=-1;wrender()};
+  var nm=el('b','',w.n);nm.style.fontSize='17px';var ac=el('span'),ed=el('button','g','✎'),dl2=el('button','g','✕');
+  ed.onclick=function(){dlg('اسم البرنامج',[['الاسم',w.n]],function(v){if(!v[0])return false;if(v[0]!==w.n&&rtOf(v[0])){tst('في برنامج بنفس الاسم.');return false}for(var d in WSCH)if(WSCH[d]===w.n)WSCH[d]=v[0];w.n=v[0];saveW();wrender()})};
+  dl2.onclick=function(){dlg('حذف «'+w.n+'»؟',[],function(){var rm=WO.splice(WE,1)[0],ix=WE,days=[];for(var d in WSCH)if(WSCH[d]===rm.n){days.push(d);delete WSCH[d]}WE=-1;saveW();wrender();atoast('انحذف البرنامج','تراجع',function(){WO.splice(ix,0,rm);days.forEach(function(d){WSCH[d]=rm.n});saveW();wrender()},5000)})};
+  ac.appendChild(ed);ac.appendChild(dl2);top.appendChild(bk);top.appendChild(nm);top.appendChild(ac);c.appendChild(top);
+  if(w.ex.length){var go=el('button','cta','▶ ابدأ هالبرنامج الآن');go.style.marginBottom='12px';go.onclick=function(){startS(w)};c.appendChild(go)}
+  var dc=el('div','card');dc.appendChild(el('h3','','أيام التمرين'));
+  var cs=el('div','chips');cs.style.marginTop='0';
+  WORD.forEach(function(d){var on=WSCH[d]===w.n,b=el('button','',WDN[d]);if(on)b.style.cssText='border-color:var(--ac);color:var(--ac);font-weight:700';
+    b.onclick=function(){if(on)delete WSCH[d];else WSCH[d]=w.n;saveW();wrender()};cs.appendChild(b)});
+  dc.appendChild(cs);var nt=el('div','s','اختار الأيام اللي بتتمرن فيها. بيظهر لك البرنامج تلقائياً بشاشة "تمرين" بهداك اليوم.');nt.style.cssText='margin-top:8px;line-height:1.7';dc.appendChild(nt);c.appendChild(dc);
+  var lc=el('div','card');lc.appendChild(el('h3','','التمارين ('+w.ex.length+')'));
+  if(!w.ex.length)lc.appendChild(el('div','s','ما في تمارين. اضغط "+ إضافة من المكتبة".'));
+  w.ex.forEach(function(e,i){
+    var r=el('div','ex'),l=el('div'),a=el('div','',e.n),ar=arOf(e.n);l.style.cssText='flex:1;min-width:0;cursor:pointer';a.style.fontSize='15px';l.appendChild(a);l.appendChild(el('div','s',(ar?ar+' · ':'')+e.s+' × '+e.r));
+    var dv=el('button','g','▶ شرح');dv.style.cssText='padding:2px 0;font-size:13px;color:var(--ac)';dv.onclick=function(ev){ev.stopPropagation();demo(e.n)};l.appendChild(dv);
+    l.onclick=function(){dlg('تعديل التمرين',[['الاسم',e.n],['عدد المجموعات',e.s,'number'],['التكرارات أو المدة (مثلاً 8-12 أو 45 ثانية)',e.r]],function(v){if(!v[0]){tst('اكتب اسم التمرين.');return false}e.n=v[0];e.s=+v[1]||e.s;e.r=v[2]||e.r;saveW();wrender()})};
+    var up=el('button','g','↑'),dw=el('button','g','↓'),x=el('button','g','✕');
+    up.onclick=function(){if(i>0){var t=w.ex[i-1];w.ex[i-1]=e;w.ex[i]=t;saveW();wrender()}};
+    dw.onclick=function(){if(i<w.ex.length-1){var t=w.ex[i+1];w.ex[i+1]=e;w.ex[i]=t;saveW();wrender()}};
+    x.onclick=function(){var rm=w.ex.splice(i,1)[0];saveW();wrender();atoast('انحذف التمرين','تراجع',function(){w.ex.splice(i,0,rm);saveW();wrender()},5000)};
+    r.appendChild(l);r.appendChild(up);r.appendChild(dw);r.appendChild(x);lc.appendChild(r)});
+  c.appendChild(lc);
+  var ab=el('button','o','+ إضافة من مكتبة التمارين');ab.style.width='100%';
+  ab.onclick=function(){lib(function(list){list.forEach(function(x){w.ex.push({id:uid(),n:x.n,s:x.s,r:x.r,w:''})});saveW();wrender()},w.ex.map(function(e){return e.n}),function(){customEx(function(x){w.ex.push({id:uid(),n:x.n,s:x.s,r:x.r,w:''});saveW();wrender()})})};
+  c.appendChild(ab)}
+/* السجل */
+function rhist(c){
+  if(!WS.length){emp(c,'ما في تمارين محفوظة بعد. ابدأ أول تمرين من تبويب "تمرين" وبيظهر هون مع كل التفاصيل.');return}
+  var L=WS.slice().reverse();
+  L.slice(0,HN).forEach(function(q){
+    var cd=el('div','card'),h=el('div','row');h.style.cssText='justify-content:space-between;cursor:pointer';
+    var l=el('div'),nm=el('b','',q.rn+(q.prs&&q.prs.length?'  🏆':''));l.appendChild(nm);l.appendChild(el('div','s',dl(q.d)));
+    var rt=el('div','s',fdur(q.du)+' · '+Math.round(q.v)+' كغ · '+q.sc+' مجموعة');rt.style.textAlign='left';
+    h.appendChild(l);h.appendChild(rt);cd.appendChild(h);
+    h.onclick=function(){HOP[q.id]=!HOP[q.id];wrender()};
+    if(HOP[q.id]){
+      q.ex.forEach(function(e){var d=el('div');d.style.cssText='margin-top:10px;padding-top:8px;border-top:1px solid var(--ln)';d.appendChild(el('div','',e.n));
+        var s2=el('div','s',e.sets.map(function(t){return(t.wu?'إحماء ':'')+(e.tm?t.r+' '+unit(e.tr):(t.w?t.w+' × '+t.r:t.r+' تكرار'))}).join('  ·  '));s2.style.cssText='margin-top:3px;line-height:1.7';d.appendChild(s2);
+        if(e.note){var nn=el('div','s','📝 '+e.note);nn.style.cssText='margin-top:3px;line-height:1.7';d.appendChild(nn)}
+        var eb=el('button','g','✎ تعديل');eb.style.cssText='padding:4px 0;font-size:13px;color:var(--ac)';eb.onclick=function(){editHist(q,e)};d.appendChild(eb);cd.appendChild(d)});
+      if(q.prs&&q.prs.length){var p=el('div','s','🏆 '+q.prs.map(function(r){return r.n+' ('+r.w+'×'+r.r+')'}).join('، '));p.style.cssText='margin-top:10px;line-height:1.7';cd.appendChild(p)}
+      var dl3=el('button','g','حذف هالتمرين');dl3.style.marginTop='8px';
+      dl3.onclick=function(){var i=WS.indexOf(q),rm=WS.splice(i,1)[0];saveW();wrender();atoast('انحذف التمرين من السجل','تراجع',function(){WS.splice(i,0,rm);saveW();wrender()},5000)};cd.appendChild(dl3)}
+    c.appendChild(cd)});
+  if(L.length>HN){var mb=el('button','o','عرض المزيد');mb.style.width='100%';mb.onclick=function(){HN+=20;wrender()};c.appendChild(mb)}}
+/* تقدّمي */
+function rstat(c){
+  if(!WS.length){emp(c,'التقدّم بيظهر بعد ما تسجّل أول تمرين: رسم لالتزامك، وحجم كل عضلة، وتطور أوزانك وأرقامك القياسية.');return}
+  var sod=new Date();sod.setHours(0,0,0,0);sod=sod.getTime();
+  var cc=el('div','card');cc.appendChild(el('h3','','التزامك (آخر 8 أسابيع)'));var wb=el('div','wk'),cs=[],mx=1;
+  for(var i=7;i>=0;i--){var en=sod+864e5-i*7*864e5,sa=en-7*864e5,n=WS.filter(function(q){return q.t>=sa&&q.t<en}).length;cs.push([n,new Date(sa)]);if(n>mx)mx=n}
+  cs.forEach(function(x){var b=el('div'),v=el('div','',x[0]||''),i2=el('i'),l=el('div','',x[1].getDate()+'/'+(x[1].getMonth()+1));i2.style.height=Math.max(2,x[0]/mx*60)+'px';b.appendChild(v);b.appendChild(i2);b.appendChild(l);wb.appendChild(b)});
+  cc.appendChild(wb);cc.appendChild(el('div','s','عدد التمارين بكل أسبوع'));c.appendChild(cc);
+  var cut=sod-6*864e5,ms={},mm=0;WS.forEach(function(q){if(q.t>=cut)q.ex.forEach(function(e){var k=catOf(e.n);ms[k]=(ms[k]||0)+e.sets.filter(function(t){return !t.wu}).length})});
+  var ks=Object.keys(ms).sort(function(a,b){return ms[b]-ms[a]});ks.forEach(function(k){if(ms[k]>mm)mm=ms[k]});
+  var mc=el('div','card');mc.appendChild(el('h3','','المجموعات لكل عضلة (آخر 7 أيام)'));
+  if(!ks.length)mc.appendChild(el('div','s','ما في تمارين آخر 7 أيام.'));
+  ks.forEach(function(k){var r=el('div'),h=el('div','mh'),b=el('div','bar'),i2=el('i');r.style.marginTop='10px';h.appendChild(el('span','',k));h.appendChild(el('b','',ms[k]+' مجموعة'));h.style.fontSize='13px';i2.style.width=(ms[k]/mm*100)+'%';b.appendChild(i2);r.appendChild(h);r.appendChild(b);mc.appendChild(r)});
+  c.appendChild(mc);
+  var names=[],seen={};for(var j=WS.length-1;j>=0;j--)WS[j].ex.forEach(function(e){if(!e.tm&&!seen[e.n]){seen[e.n]=1;names.push(e.n)}});
+  if(!names.length)return;
+  if(names.indexOf(WPX)<0)WPX=names[0];
+  var pc=el('div','card');pc.appendChild(el('h3','','تطوّر تمرين'));
+  var se=document.createElement('select');names.forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=n;se.appendChild(o)});se.value=WPX;se.onchange=function(){WPX=se.value;var y=scrollY;wrender();scrollTo(0,y)};pc.appendChild(se);
+  var pts=[];WS.forEach(function(q){q.ex.forEach(function(e){if(e.n!==WPX||e.tm)return;var b=0;e.sets.forEach(function(t){if(t.wu)return;var v=e1(t.w,t.r);if(v>b)b=v});if(b>0)pts.push([q.d,b])})});
+  var bo=bestOf(WPX);
+  if(pts.length){pts=pts.slice(-12);var v=pts.map(function(x){return x[1]}),mn=Math.min.apply(null,v),mxx=Math.max.apply(null,v),ch=el('div','wk');ch.style.marginTop='12px';
+    pts.forEach(function(x,i){var b=el('div'),a=el('div','',Math.round(x[1])),i2=el('i'),p=x[0].split('-'),l=el('div','',p[2]+'/'+p[1]);i2.style.height=(15+(v[i]-mn)/((mxx-mn)||1)*55)+'px';b.appendChild(a);b.appendChild(i2);b.appendChild(l);ch.appendChild(b)});pc.appendChild(ch);
+    var sm=el('div','s','أعلى وزن: '+bo.mw+' كغ · أفضل 1RM تقديري: '+Math.round(bo.e)+' كغ (من '+bo.w+' × '+bo.r+') · '+bo.n+' مرات');sm.style.cssText='margin-top:10px;line-height:1.8';pc.appendChild(sm);
+    var nt=el('div','s','الرسم = أفضل 1RM تقديري بكل تمرين (أقصى وزن بتقدر ترفعه مرة وحدة، محسوب من وزنك وتكراراتك).');nt.style.cssText='margin-top:6px;line-height:1.7';pc.appendChild(nt)}
+  else pc.appendChild(el('div','s','ما في أوزان مسجّلة لهالتمرين.'));
+  c.appendChild(pc);
+  var rc=el('div','card');rc.appendChild(el('h3','','أرقامي القياسية'));
+  names.slice(0,10).forEach(function(n){var b=bestOf(n);if(!b.e)return;var r=el('div','ex'),l=el('div');l.style.flex='1';l.appendChild(el('div','',n));l.appendChild(el('div','s',(arOf(n)||'')));r.appendChild(l);var v=el('div','n',b.w+' × '+b.r);v.style.fontWeight='800';r.appendChild(v);rc.appendChild(r)});
+  c.appendChild(rc)}
+function wrender(){
+  var c=$('wo');c.textContent='';
+  if(WA){rsess(c);return}
+  var tb=el('div','tabs');['تمرين','برامجي','السجل','تقدّمي'].forEach(function(n,i){var b=el('button','tb'+(i===WTAB?' on':''),n);b.onclick=function(){WTAB=i;WE=-1;wrender();scrollTo(0,0)};tb.appendChild(b)});c.appendChild(tb);
+  [rhome,rprog,rhist,rstat][WTAB](c)}
+rui();smui();
+/* ---- الأدوية ---- */
+var MD=[],MLOG={},MLS={};
+try{MD=JSON.parse(localStorage.getItem('cal_md')||'[]')||[];MLOG=JSON.parse(localStorage.getItem('cal_ml')||'{}')||{};
+  Object.keys(MLOG).forEach(function(k){if(Date.now()-pk(k)>60*864e5)delete MLOG[k]})}catch(e){}
+function svM(){try{localStorage.setItem('cal_md',JSON.stringify(MD));localStorage.setItem('cal_ml',JSON.stringify(MLOG))}catch(e){}}
+function mon(m,d){return !m.days||!m.days.length||m.days.indexOf(d.getDay())>=0}
+function mdoses(d){var o=[];MD.forEach(function(m){if(!mon(m,d)||(m.cr&&pk(key(new Date(m.cr)))>pk(key(d))))return;m.times.forEach(function(t){o.push({m:m,t:t,k:m.id+'|'+t})})});o.sort(function(a,b){return a.t<b.t?-1:a.t>b.t?1:0});return o}
+function tfmt(t){var a=t.split(':');return hm(+a[0]+(+a[1])/60)}
+function ptimesIn(s){var out=[],ok=true;ln(s).split(/[,،\s]+/).filter(Boolean).forEach(function(x){var m=x.match(/^(\d{1,2})(?:[:.](\d{2}))?$/);if(!m){ok=false;return}var h=+m[1],n=+(m[2]||0);if(h>23||n>59){ok=false;return}var t=('0'+h).slice(-2)+':'+('0'+n).slice(-2);if(out.indexOf(t)<0)out.push(t)});return ok&&out.length?out.sort():null}
+function medDlg(m){
+  var nw=!m,x=m||{id:uid(),n:'',dose:'',times:['08:00'],days:[],note:''},ds=x.days.slice();
+  var o=el('div'),c=el('div','card');o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:16px;z-index:12';
+  c.style.cssText='width:100%;max-width:420px;margin:0;max-height:90vh;overflow:auto';
+  c.appendChild(el('h3','',nw?'دواء جديد':'تعديل الدواء'));
+  function fld(l,v){var d=el('div','s',l);d.style.marginTop='8px';var i=el('input');i.value=v;c.appendChild(d);c.appendChild(i);return i}
+  var fn=fld('اسم الدواء',x.n),fd=fld('الجرعة (مثلاً: حبة، 500 ملغ)',x.dose),ft=fld('أوقات الجرعات بنظام 24 ساعة (افصل بفاصلة، مثلاً: 08:00, 20:00)',x.times.join(', ')),fo=fld('ملاحظة (اختياري، مثلاً: بعد الأكل)',x.note||'');
+  var dl=el('div','s','الأيام (اتركها فاضية = كل يوم)');dl.style.marginTop='10px';c.appendChild(dl);
+  var ch=el('div','chips');c.appendChild(ch);
+  function dr(){ch.textContent='';WORD.forEach(function(d){var on=ds.indexOf(d)>=0,b=el('button','',WSH[d]);if(on)b.style.cssText='border-color:var(--ac);color:var(--ac);font-weight:700';b.onclick=function(){var i=ds.indexOf(d);if(i>=0)ds.splice(i,1);else ds.push(d);dr()};ch.appendChild(b)})}dr();
+  var r=el('div','f');r.style.marginTop='14px';
+  var sv=el('button','','حفظ'),cn=el('button','o','إلغاء');sv.style.flex='1';cn.style.flex='1';cn.onclick=function(){o.remove()};
+  sv.onclick=function(){var n=fn.value.trim(),t=ptimesIn(ft.value);
+    if(!n){tst('اكتب اسم الدواء.');return}if(!t){tst('اكتب الأوقات مثل 08:00, 20:00');return}
+    x.n=n;x.dose=fd.value.trim();x.times=t;x.days=ds.slice().sort();x.note=fo.value.trim();
+    if(nw){x.cr=Date.now();MD.push(x)}svM();o.remove();mrender();
+    if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()};
+  r.appendChild(sv);r.appendChild(cn);c.appendChild(r);
+  if(!nw){var dl2=el('button','g','حذف الدواء');dl2.style.cssText='width:100%;margin-top:6px;color:#ef4444';
+    dl2.onclick=function(){var i=MD.indexOf(x),rm=MD.splice(i,1)[0];svM();o.remove();mrender();atoast('انحذف الدواء','تراجع',function(){MD.splice(i,0,rm);svM();mrender()},5000)};c.appendChild(dl2)}
+  o.onclick=function(ev){if(ev.target===o)o.remove()};o.appendChild(c);document.body.appendChild(o);fn.focus()}
+function mrender(){
+  var c=$('md');c.textContent='';
+  var td=new Date(),k=key(td),lg=MLOG[k]||{},ds=mdoses(td),nm=td.getHours()*60+td.getMinutes();
+  var cd=el('div','card');cd.appendChild(el('h3','','أدوية اليوم'));
+  if(!MD.length){var e0=el('div','s','ما أضفت أدوية بعد. اضغط "+ دواء جديد" وحدّد الأوقات وبيذكّرك.');e0.style.lineHeight='1.8';cd.appendChild(e0)}
+  else if(!ds.length)cd.appendChild(el('div','s','ما في جرعات لهاليوم.'));
+  else{
+    var dn=ds.filter(function(x){return lg[x.k]}).length,pg=el('div','s','تم '+dn+' من '+ds.length+' جرعة'),br=el('div','bar'),bi=el('i');
+    bi.style.width=(dn/ds.length*100)+'%';if(dn>=ds.length)bi.style.background='#4ade80';br.appendChild(bi);br.style.marginBottom='6px';cd.appendChild(pg);cd.appendChild(br);
+    var nx=null;ds.forEach(function(x){var a=x.t.split(':');x.mn=+a[0]*60+ +a[1];if(!lg[x.k]&&!nx&&x.mn>=nm)nx=x});
+    ds.forEach(function(x){var tk=lg[x.k],late=!tk&&x.mn<nm,r=el('div','ex'),l=el('div');l.style.flex='1';
+      var a=el('div','',x.m.n+(x.m.dose?' · '+x.m.dose:''));if(tk)a.style.opacity='.55';l.appendChild(a);
+      var st=tk?'أخدته '+new Date(tk).toLocaleTimeString('ar-u-nu-latn',{hour:'2-digit',minute:'2-digit'}):late?'فاتت':nx===x?'الجرعة الجاية':'';
+      var b=el('div','s',tfmt(x.t)+(x.m.note?' · '+x.m.note:'')+(st?' · '+st:''));if(late)b.style.color='#ef4444';if(nx===x&&!tk)b.style.color='var(--ac)';l.appendChild(b);
+      var ck=el('button','ck'+(tk?' on':''),tk?'✓':'');ck.setAttribute('aria-label','أخدت الدواء');
+      ck.onclick=function(){var q=MLOG[k]=MLOG[k]||{};if(q[x.k])delete q[x.k];else q[x.k]=Date.now();svM();mrender()};
+      r.appendChild(l);r.appendChild(ck);cd.appendChild(r)})}
+  c.appendChild(cd);
+  if(MD.length){
+    var wc=el('div','card');wc.appendChild(el('h3','','الالتزام آخر 7 أيام'));var wk=el('div','wk'),T=0,H=0;
+    for(var i=6;i>=0;i--){var d=new Date(Date.now()-i*864e5),q=mdoses(d),g=MLOG[key(d)]||{},n=q.filter(function(x){return g[x.k]}).length,p=q.length?n/q.length:0;T+=q.length;H+=n;
+      var b=el('div'),v=el('div','',q.length?Math.round(p*100)+'%':''),i2=el('i');i2.style.height=Math.max(2,p*80)+'px';if(q.length&&p<1)i2.style.background='#ef4444';else if(q.length)i2.style.background='#4ade80';
+      b.appendChild(v);b.appendChild(i2);b.appendChild(el('div','',d.toLocaleDateString('ar-u-nu-latn',{weekday:'narrow'})));wk.appendChild(b)}
+    wc.appendChild(wk);var sm=el('div','s',T?'التزامك '+Math.round(H/T*100)+'% ('+H+' من '+T+' جرعة). الحساب على جدولك الحالي.':'ما في بيانات بعد.');sm.style.marginTop='10px';wc.appendChild(sm);c.appendChild(wc)}
+  var lc=el('div','card'),hh=el('div','row');hh.style.justifyContent='space-between';hh.appendChild(el('h3','','أدويتي'));
+  var ab=el('button','','+ دواء جديد');ab.style.cssText='padding:8px 14px;font-size:14px;margin-bottom:12px';ab.onclick=function(){medDlg()};hh.appendChild(ab);lc.appendChild(hh);
+  MD.forEach(function(m){var r=el('div','ex'),l=el('div');l.style.flex='1';l.appendChild(el('div','',m.n+(m.dose?' · '+m.dose:'')));
+    var dy=m.days&&m.days.length?WORD.filter(function(d){return m.days.indexOf(d)>=0}).map(function(d){return WSH[d]}).join(' · '):'كل يوم';
+    l.appendChild(el('div','s',m.times.map(tfmt).join(' · ')+' · '+dy));
+    var e=el('button','g','✎');e.onclick=function(){medDlg(m)};r.appendChild(l);r.appendChild(e);lc.appendChild(r)});
+  if(!MD.length)lc.appendChild(el('div','s','فاضية.'));
+  c.appendChild(lc);
+  if(MD.length){
+    var rc=el('div','card');rc.appendChild(el('h3','','التذكير'));
+    var nt=el('div','s','الإشعارات بتشتغل والصفحة مفتوحة. للتذكير الأكيد حتى لو التطبيق مسكّر، أضف الأدوية لتقويم الجوال.');nt.style.lineHeight='1.8';rc.appendChild(nt);
+    var f=el('div','f'),nb=el('button','o','تفعيل الإشعارات'),ib=el('button','','إضافة للتقويم');nb.style.flex='1';ib.style.flex='1';
+    nb.onclick=function(){if(!('Notification' in window)){tst('المتصفح ما بدعم الإشعارات.');return}Notification.requestPermission().then(function(p){tst(p==='granted'?'انفعّلت الإشعارات':'الإشعارات مرفوضة من إعدادات المتصفح')})};
+    ib.onclick=mics;f.appendChild(nb);f.appendChild(ib);rc.appendChild(f);
+    var dc=el('div','s','التطبيق للتذكير والتنظيم فقط. لا تغيّر جرعة ولا توقف دواء بدون استشارة الدكتور أو الصيدلاني.');dc.style.cssText='margin-top:10px;line-height:1.8';rc.appendChild(dc);c.appendChild(rc)}}
+function mics(){
+  var z=function(n){return('0'+n).slice(-2)},d=new Date(),ds=d.getFullYear()+z(d.getMonth()+1)+z(d.getDate()),BD=['SU','MO','TU','WE','TH','FR','SA'],L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//calories//AR'];
+  MD.forEach(function(m){m.times.forEach(function(t){var tt=t.replace(':','')+'00',nm=(m.n+(m.dose?' '+m.dose:'')).replace(/[,;\r\n]/g,' ');
+    L.push('BEGIN:VEVENT','UID:med-'+m.id+'-'+tt+'@calories','DTSTAMP:'+ds+'T000000','DTSTART:'+ds+'T'+tt,'DTEND:'+ds+'T'+tt,
+      m.days&&m.days.length?'RRULE:FREQ=WEEKLY;BYDAY='+m.days.map(function(i){return BD[i]}).join(','):'RRULE:FREQ=DAILY',
+      'SUMMARY:💊 '+nm,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+nm,'TRIGGER:PT0M','END:VALARM','END:VEVENT')})});
+  if(L.length<4){tst('أضف دواء أول.');return}
+  L.push('END:VCALENDAR');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar'}));a.download='medicine-reminders.ics';document.body.appendChild(a);a.click();a.remove()}
+setInterval(function(){var d=new Date(),z=function(n){return('0'+n).slice(-2)},t=z(d.getHours())+':'+z(d.getMinutes()),k=key(),lg=MLOG[k]||{};
+  mdoses(d).forEach(function(x){var id=k+'|'+x.k;if(x.t!==t||lg[x.k]||MLS[id])return;MLS[id]=1;
+    var b='💊 وقت دواءك: '+x.m.n+(x.m.dose?' · '+x.m.dose:'');tst(b);
+    if('Notification' in window&&Notification.permission==='granted'){try{new Notification('نظامي',{body:b})}catch(e){}}
+    try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}
+    if(document.body.dataset.tab==='6')mrender()})},15000);
+
+render();search();plan_ui();wlk();
+
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+try{var bk=+localStorage.getItem('cal_bk')||0;if(Object.keys(D).length>=3&&Date.now()-bk>7*864e5)setTimeout(function(){atoast('احفظ نسخة من بياناتك','حفظ',function(){$('exp').click()},9000)},1500)}catch(e){}
+
+(function(){
+  var RX=/[0-9\u0660-\u0669]+(?:[.,\u066B:\/][0-9\u0660-\u0669]+)*/g,SK={SCRIPT:1,STYLE:1,OPTION:1,TEXTAREA:1,TITLE:1,INPUT:1,SELECT:1},busy=false,q=false;
+  function wrap(root){
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode;if(!p||SK[p.nodeName]||(p.classList&&p.classList.contains('n')))return NodeFilter.FILTER_REJECT;RX.lastIndex=0;return RX.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}}),L=[],n;
+    while((n=w.nextNode()))L.push(n);
+    L.forEach(function(t){var v=t.nodeValue,f=document.createDocumentFragment(),i=0,m;RX.lastIndex=0;
+      while((m=RX.exec(v))){if(m.index>i)f.appendChild(document.createTextNode(v.slice(i,m.index)));var e=document.createElement('span');e.className='n';e.textContent=m[0];f.appendChild(e);i=m.index+m[0].length}
+      if(i<v.length)f.appendChild(document.createTextNode(v.slice(i)));t.parentNode.replaceChild(f,t)})}
+  function run(){q=false;busy=true;try{wrap(document.body)}catch(e){}busy=false}
+  new MutationObserver(function(){if(!busy&&!q){q=true;requestAnimationFrame(run)}}).observe(document.body,{childList:true,subtree:true,characterData:true});
+  run()
+})();
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})</script>
+</body>
+</html>
