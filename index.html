@@ -110,7 +110,6 @@ html{min-height:100%}html,body,button,input,select,a,div{touch-action:manipulati
 <div class="card" id="bsum" data-t="0" style="font-size:14px;line-height:1.8;display:none"></div>
 <div class="card" id="stc" data-t="0"></div>
 <div class="card" id="tdc" data-t="0" style="display:none"></div>
-<div class="card" id="hc" data-t="0"></div>
 
 <div class="card" id="plancard" data-t="3">
   <div class="row" style="justify-content:space-between"><h3 style="margin:0">خطتك الذكية</h3><button class="o" id="pbtn" style="padding:8px 14px;font-size:14px">بياناتي</button></div>
@@ -149,7 +148,7 @@ html{min-height:100%}html,body,button,input,select,a,div{touch-action:manipulati
     <div class="f"><input id="bc" type="number" inputmode="numeric" placeholder="رقم الباركود (الأرقام تحت الخطوط)"><button id="bgo">بحث</button></div>
     <div class="f"><button id="bsc" class="o" style="flex:1">تصوير الباركود</button></div>
     <input type="file" id="bf" accept="image/*" capture="environment" hidden>
-    <div class="s" id="bst" style="margin-top:8px">القيم من قاعدة Open Food Facts المفتوحة وبتحتاج إنترنت. مش كل المنتجات موجودة، وراجعي الأرقام قبل الإضافة.</div>
+    <div class="s" id="bst" style="margin-top:8px">القيم من قاعدة Open Food Facts المفتوحة وبتحتاج إنترنت. مش كل المنتجات موجودة، وراجع الأرقام قبل الإضافة.</div>
   </div>
   <div id="p3" style="display:none">
     <div class="s" id="mnote" style="margin-bottom:6px">أدخل القيم للكمية كاملة اللي أكلتها. إذا تركت السعرات فاضية بتنحسب من البروتين والكارب والدهون.</div>
@@ -164,7 +163,6 @@ html{min-height:100%}html,body,button,input,select,a,div{touch-action:manipulati
 <div class="card" data-t="1"><div class="row" style="justify-content:space-between"><h3 style="margin:0">وجباتي المحفوظة</h3><button class="g" id="smm">إدارة</button></div><div id="sml" class="s" style="margin-top:8px"></div></div>
 <div class="card" id="list" data-t="0"></div>
 <div class="card" id="wsc" data-t="2"></div>
-<div class="card" id="slc" data-t="2"></div>
 <div class="card" data-t="2"><h3>التقرير</h3><div class="tabs"><button class="tb on" id="r7">7 أيام</button><button class="tb" id="r30">30 يوم</button></div><div class="wk" id="wk"></div><div class="s" id="rs" style="margin-top:10px;line-height:1.8"></div></div>
 <div class="card" data-t="0"><h3>الماء</h3><div class="row"><button class="o" id="wm" style="padding:10px 16px">−</button><div style="flex:1;text-align:center"><b id="wtx"></b><div class="bar"><i id="wbar"></i></div></div><button id="wp" style="padding:10px 16px">+ كوب</button></div></div>
 <div class="card" data-t="2"><h3>وزني</h3>
@@ -350,14 +348,14 @@ $('prev').onclick=function(){day=new Date(day.getTime()+864e5);render()};
 $('next').onclick=function(){day=new Date(day.getTime()-864e5);render()};
 $('goals').onclick=function(){dlg('أهدافك اليومية',[['سعرات',G.k,'number'],['بروتين (غ)',G.p,'number'],['كارب (غ)',G.c,'number'],['دهون (غ)',G.f,'number']],function(v){var a=v.map(Number);if(!a.every(function(n){return n>0})){tst('كل القيم لازم تكون أرقام أكبر من صفر.');return false}G={k:a[0],p:a[1],c:a[2],f:a[3]};save();render()})};
 $('exp').onclick=function(){try{localStorage.setItem('cal_bk',Date.now())}catch(e){}
-  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({G:G,D:D,CF:CF,W:W,P:P,WT:WT,FV:FV,RC:RC,SM:SM,RS:RS,WO:WO,WD:WD,WH:WH,EQP:EQP,WS:WS,WSCH:WSCH,RSX:RSX,ST:ST,SG:SG,PR:PR,PL:PL,PM:PM,MD:MD,MLOG:MLOG,HL:HL,SRC:SRC})],{type:'application/json'}));
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({G:G,D:D,CF:CF,W:W,P:P,WT:WT,FV:FV,RC:RC,SM:SM,RS:RS,WO:WO,WD:WD,WH:WH,EQP:EQP,WS:WS,WSCH:WSCH,RSX:RSX,ST:ST,SG:SG,PR:PR,PL:PL,PM:PM,MD:MD,MLOG:MLOG,SRC:SRC})],{type:'application/json'}));
   a.download='calories-backup.json';document.body.appendChild(a);a.click();a.remove()
 };
 $('imp').onclick=function(){$('impf').click()};
 $('impf').onchange=function(e){
   var f=e.target.files[0];if(!f)return;var r=new FileReader();
   r.onload=function(){try{var o=JSON.parse(r.result);
-    if(o.D&&o.G)dlg('استبدال البيانات الحالية بالنسخة؟',[],function(){D=o.D;G=o.G;CF=o.CF||[];W=o.W||{};P=o.P||null;WT=o.WT||{};FV=o.FV||[];RC=o.RC||[];SM=o.SM||[];RS=o.RS||RS;if(o.WO)WO=o.WO;if(o.WD)WD=o.WD;if(o.WH)WH=o.WH;if(o.WS)WS=o.WS;if(o.WSCH)WSCH=o.WSCH;if(o.MD){MD=o.MD;MLOG=o.MLOG||{};svM()}if(o.PR){PR=o.PR;PL=o.PL||null;PM=o.PM||0;svP()}if(o.ST){ST=o.ST;SG=+o.SG||SG;saveST()}if(o.RSX){RSX=o.RSX;try{localStorage.setItem('cal_rsx',JSON.stringify(RSX))}catch(e){}}if(o.EQP){EQP=o.EQP;try{localStorage.setItem('cal_eq',JSON.stringify(EQP))}catch(e){}}if(o.HL)HL=o.HL;if(o.SRC){SRC.on=o.SRC.on!==false;SRC.t=o.SRC.t||SRC.t}saveHL();saveW();save();render();plan_ui()});else tst('الملف غير صالح.')}catch(x){alert('الملف غير صالح.')}};
+    if(o.D&&o.G)dlg('استبدال البيانات الحالية بالنسخة؟',[],function(){D=o.D;G=o.G;CF=o.CF||[];W=o.W||{};P=o.P||null;WT=o.WT||{};FV=o.FV||[];RC=o.RC||[];SM=o.SM||[];RS=o.RS||RS;if(o.WO)WO=o.WO;if(o.WD)WD=o.WD;if(o.WH)WH=o.WH;if(o.WS)WS=o.WS;if(o.WSCH)WSCH=o.WSCH;if(o.MD){MD=o.MD;MLOG=o.MLOG||{};svM()}if(o.PR){PR=o.PR;PL=o.PL||null;PM=o.PM||0;svP()}if(o.ST){ST=o.ST;SG=+o.SG||SG;saveST()}if(o.RSX){RSX=o.RSX;try{localStorage.setItem('cal_rsx',JSON.stringify(RSX))}catch(e){}}if(o.EQP){EQP=o.EQP;try{localStorage.setItem('cal_eq',JSON.stringify(EQP))}catch(e){}}if(o.SRC){SRC.on=o.SRC.on!==false;SRC.t=o.SRC.t||SRC.t}saveSR();saveW();save();render();plan_ui()});else tst('الملف غير صالح.')}catch(x){alert('الملف غير صالح.')}};
   r.readAsText(f);e.target.value=''
 };
 var ERR={},APR='أنت خبير تغذية متخصص بتقدير الوجبات من الصور، وبتعرف الأكل العربي والشرق أوسطي (مندي، منسف، مقلوبة، شاورما، فلافل، حمص، فتة، كبسة، مناقيش...) والأكل العالمي.\n'+
@@ -603,7 +601,7 @@ $('rsv').onclick=function(){RS=[0,1,2].map(function(i){return $('r'+i).value});s
 setInterval(function(){var d=new Date(),z=function(n){return('0'+n).slice(-2)},hm=z(d.getHours())+':'+z(d.getMinutes()),k=key()+hm;
   if(RS.indexOf(hm)>=0&&window.RL!==k&&'Notification' in window&&Notification.permission==='granted'){window.RL=k;try{new Notification('نظامي',{body:'وقت تسجيل وجبتك'})}catch(e){}}},20000);
 $('rics').onclick=function(){var nm=['فطور','غداء','عشاء'],z=function(n){return('0'+n).slice(-2)},d=new Date(),ds=d.getFullYear()+z(d.getMonth()+1)+z(d.getDate()),L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//calories//AR'];
-  RS.forEach(function(v,i){if(!v)return;var t=v.replace(':','')+'00';L.push('BEGIN:VEVENT','UID:cal-'+i+'@calories','DTSTAMP:'+ds+'T000000','DTSTART:'+ds+'T'+t,'DTEND:'+ds+'T'+t,'RRULE:FREQ=DAILY','SUMMARY:سجّلي '+nm[i],'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:نظامي','TRIGGER:PT0M','END:VALARM','END:VEVENT')});
+  RS.forEach(function(v,i){if(!v)return;var t=v.replace(':','')+'00';L.push('BEGIN:VEVENT','UID:cal-'+i+'@calories','DTSTAMP:'+ds+'T000000','DTSTART:'+ds+'T'+t,'DTEND:'+ds+'T'+t,'RRULE:FREQ=DAILY','SUMMARY:سجّل '+nm[i],'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:نظامي','TRIGGER:PT0M','END:VALARM','END:VEVENT')});
   if(L.length<4){tst('حدد وقت واحد على الأقل.');return}
   L.push('END:VCALENDAR');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar'}));a.download='calories-reminders.ics';document.body.appendChild(a);a.click();a.remove()};
 
@@ -799,24 +797,24 @@ function pItems(){var o=[],now=Date.now(),P5=[['f','الفجر'],['d','الظه�
     if(PL){var T=ptimes(d,PL.la,PL.lo,PM);P5.forEach(function(p){var m=Math.round(T[p[0]]*60)%1440,a=at(d,Math.floor(m/60),m%60);var dn=(PR[key(d)]||{})[p[0]];if(a>now)o.push({at:a,title:'🕌 أذان '+p[1],body:'حان وقت صلاة '+p[1]});if(!dn){var NX={f:'s',d:'a',a:'g',g:'i'},en,q;if(NX[p[0]]){q=Math.round(T[NX[p[0]]]*60)%1440;en=at(d,Math.floor(q/60),q%60)}else en=a+3*36e5;
       for(var mm=30;a+mm*6e4<en-3e5;mm+=30){var b=a+mm*6e4,w=mm<60?'نص ساعة':(mm%60?Math.floor(mm/60)+' ساعة ونص':(mm===60?'ساعة':mm===120?'ساعتين':mm/60+' ساعات'));if(b>now)o.push({at:b,title:'🕌 صلّيت '+p[1]+'؟',body:'مرّ '+w+' على أذان '+p[1]+'. قوم صلّي.'})}}})}
     mdoses(d).forEach(function(x){var q=x.t.split(':'),a=at(d,+q[0],+q[1]);if(a>now)o.push({at:a,title:'💊 وقت دواءك',body:x.m.n+(x.m.dose?' · '+x.m.dose:'')+(x.m.note?' · '+x.m.note:'')})});
-    (RS||[]).forEach(function(v,j){if(!v)return;var q=String(v).split(':'),a=at(d,+q[0],+q[1]);if(a>now)o.push({at:a,title:'🍽️ سجّلي '+NM[j],body:'خذي دقيقة وسجّلي أكلك بنظامي'})})}
+    (RS||[]).forEach(function(v,j){if(!v)return;var q=String(v).split(':'),a=at(d,+q[0],+q[1]);if(a>now)o.push({at:a,title:'🍽️ سجّل '+NM[j],body:'خذ دقيقة وسجّل أكلك بنظامي'})})}
   return o}
 var _pst;function pushSync(){if(!PW||!PT||!PS)return;clearTimeout(_pst);_pst=setTimeout(function(){pwReq('/sync','POST',{sub:PS,items:pItems()}).catch(function(){})},2500)}
 function pushEnable(){
-  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){tst('الإشعارات مش مدعومة هون. على الآيفون لازم تفتحي التطبيق من أيقونة الشاشة الرئيسية (iOS 16.4 أو أحدث).');return}
+  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){tst('الإشعارات مش مدعومة هون. على الآيفون لازم تفتح التطبيق من أيقونة الشاشة الرئيسية (iOS 16.4 أو أحدث).');return}
   var pp=Notification.requestPermission();
-  Promise.resolve(pp).then(function(p){if(p!=='granted')throw new Error('الإذن مرفوض. فعّليه من إعدادات الآيفون ← الإشعارات ← نظامي.');return pwReq('/vapid','GET')})
+  Promise.resolve(pp).then(function(p){if(p!=='granted')throw new Error('الإذن مرفوض. فعّله من إعدادات الآيفون ← الإشعارات ← نظامي.');return pwReq('/vapid','GET')})
   .then(function(j){if(!j.pub)throw new Error('رابط السيرفر مش صحيح.');return navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription().then(function(s){return s?s.unsubscribe():0}).then(function(){return reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(j.pub)})})})})
   .then(function(s){PS=s.toJSON();try{localStorage.setItem('cal_ps',JSON.stringify(PS))}catch(e){}return pwReq('/sync','POST',{sub:PS,items:pItems()})})
   .then(function(j){if(j._s===401)throw new Error('كلمة السر غلط.');if(!j.ok)throw new Error('السيرفر رفض الطلب.');tst('تم التفعيل ✓ ('+j.n+' تنبيه). لحظة وبتوصلك رسالة تجربة.');return pwReq('/test','POST')})
   .then(function(j){if(j&&j._s&&j._s!==200)tst('السيرفر اشتغل بس Apple رفضت الرسالة (رمز '+j.status+').')})
-  .catch(function(e){tst(e&&e.message&&!/fetch|Load failed|NetworkError|headers|ISO-8859/i.test(e.message)?e.message:'ما قدرت أوصل للسيرفر ('+(e&&e.message?String(e.message).slice(0,60):'')+'). تأكدي من الرابط وكلمة السر.')})}
+  .catch(function(e){tst(e&&e.message&&!/fetch|Load failed|NetworkError|headers|ISO-8859/i.test(e.message)?e.message:'ما قدرت أوصل للسيرفر ('+(e&&e.message?String(e.message).slice(0,60):'')+'). تأكد من الرابط وكلمة السر.')})}
 function pushDlg(){
   dlg('إشعارات حقيقية',[['الحالة: '+(PS?'مفعّلة ✓':'مش مفعّلة')+'\nالإشعارات بتوصلك حتى لو التطبيق مسكّر، عن طريق سيرفر Cloudflare مجاني (طريقة الإعداد بملف الشرح).\n\nرابط السيرفر:',PW],['كلمة السر:',PT]],function(v){
     var u=v[0].replace(/[\u200e\u200f\u202a-\u202e\s]/g,'').replace(/\/+$/,''),t=v[1].replace(/[\u200e\u200f\u202a-\u202e\s]/g,'');
     if(!u&&!t){PW=PT='';PS=null;try{['cal_pw','cal_pt','cal_ps'].forEach(function(k){localStorage.removeItem(k)})}catch(e){}if('serviceWorker' in navigator)navigator.serviceWorker.ready.then(function(r){return r.pushManager.getSubscription()}).then(function(s){if(s)s.unsubscribe()}).catch(function(){});tst('انلغت الإشعارات.');rpr();return true}
     if(!/^https:\/\/[A-Za-z0-9.-]+$/.test(u)){tst('الرابط لازم يكون بالشكل: https://اسم.workers.dev (حروف إنجليزية، بدون / بالآخر).');return false}
-    if(!/^[\x21-\x7E]+$/.test(t)){tst('كلمة السر لازم تكون حروف إنجليزية وأرقام بس. بدّلي الكيبورد للإنجليزي.');return false}
+    if(!/^[\x21-\x7E]+$/.test(t)){tst('كلمة السر لازم تكون حروف إنجليزية وأرقام بس. بدّل الكيبورد للإنجليزي.');return false}
     PW=u;PT=t;try{localStorage.setItem('cal_pw',PW);localStorage.setItem('cal_pt',PT)}catch(e){}
     pushEnable();return true})}
 (function(){var a=svM,b=svP,c=save;svM=function(){a();pushSync()};svP=function(){b();pushSync()};save=function(){c();pushSync()}})();
@@ -830,7 +828,7 @@ function ntSync(){if(!NT)return;var ac=new AbortController(),tm=setTimeout(funct
       if(n>=0&&n<=100000&&ST[d]!==n){ST[d]=n;ch=true}}catch(e){}});
     if(ch){saveST();render()}}).catch(function(){}).then(function(){clearTimeout(tm)})}
 function ntDlg(){var rnd='nizami-'+Math.random().toString(36).slice(2,8)+Math.random().toString(36).slice(2,8);
-  dlg('ربط الخطوات تلقائياً',[['الآيفون بيبعت خطواتك لكود سري، والتطبيق بيجيبها لما تفتحيه.\n\nالإعداد مرة وحدة بتطبيق الاختصارات (Shortcuts):\n1) أتمتة ← جديدة ← وقت اليوم. سوّي أكتر من وحدة (مثلاً 9 ص، 3 م، 9 م) وفعّلي "تشغيل فوراً".\n2) أضيفي الإجراءات بالترتيب: Find Health Samples (النوع: الخطوات، التاريخ: اليوم) ← Calculate Statistics (المجموع) ← Get Contents of URL.\n3) الرابط: https://ntfy.sh/ + الكود تحت، الطريقة POST، ونص الطلب (Request Body) = الرقم الناتج.\n\nملاحظات: الخدمة بتحتفظ بالرسائل 12 ساعة بس، فلا تتركي التطبيق أكتر من نص يوم بدون فتح. الكود هو الحماية الوحيدة فلا تشاركيه. لإلغاء الربط امسحي الكود.\n\nالكود:',NT||rnd]],function(v){var x=v[0].replace(/\s/g,'');if(x&&!/^[A-Za-z0-9_-]{8,64}$/.test(x)){tst('الكود حروف إنجليزية وأرقام، 8 خانات على الأقل.');return false}NT=x;try{localStorage.setItem('cal_nt',NT)}catch(e){}ntSync();render();tst(NT?'انربط. انسخي الكود لرابط الاختصار.':'انلغى الربط')})}
+  dlg('ربط الخطوات تلقائياً',[['الآيفون بيبعت خطواتك لكود سري، والتطبيق بيجيبها لما تفتحه.\n\nالإعداد مرة وحدة بتطبيق الاختصارات (Shortcuts):\n1) أتمتة ← جديدة ← وقت اليوم. سوّي أكتر من وحدة (مثلاً 9 ص، 3 م، 9 م) وفعّل "تشغيل فوراً".\n2) أضف الإجراءات بالترتيب: Find Health Samples (النوع: الخطوات، التاريخ: اليوم) ← Calculate Statistics (المجموع) ← Get Contents of URL.\n3) الرابط: https://ntfy.sh/ + الكود تحت، الطريقة POST، ونص الطلب (Request Body) = الرقم الناتج.\n\nملاحظات: الخدمة بتحتفظ بالرسائل 12 ساعة بس، فلا تترك التطبيق أكتر من نص يوم بدون فتح. الكود هو الحماية الوحيدة فلا تشاركه. لإلغاء الربط امسح الكود.\n\nالكود:',NT||rnd]],function(v){var x=v[0].replace(/\s/g,'');if(x&&!/^[A-Za-z0-9_-]{8,64}$/.test(x)){tst('الكود حروف إنجليزية وأرقام، 8 خانات على الأقل.');return false}NT=x;try{localStorage.setItem('cal_nt',NT)}catch(e){}ntSync();render();tst(NT?'انربط. انسخ الكود لرابط الاختصار.':'انلغى الربط')})}
 function stcard(){
   if(!SGM&&P){var _g=stepGoal(P);if(_g.n!==SG){SG=_g.n;saveST()}}
   var c=$('stc'),k=key(),n=ST[k]||0;c.textContent='';
@@ -1341,85 +1339,46 @@ render();plan_ui();wlk();ntSync();pushSync();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 try{var bk=+localStorage.getItem('cal_bk')||0;if(Object.keys(D).length>=3&&Date.now()-bk>7*864e5)setTimeout(function(){atoast('احفظ نسخة من بياناتك','حفظ',function(){$('exp').click()},9000)},1500)}catch(e){}
 
-/* ===== نوم + مزاج + ملخص أسبوعي + تذكير ذكي ===== */
-var HL={},SRC={on:true,t:'20:00'};
-try{HL=JSON.parse(localStorage.getItem('cal_hl')||'{}')||{};var _s0=JSON.parse(localStorage.getItem('cal_src')||'null');if(_s0){SRC.on=_s0.on!==false;SRC.t=_s0.t||'20:00'}}catch(e){}
-function saveHL(){try{localStorage.setItem('cal_hl',JSON.stringify(HL));localStorage.setItem('cal_src',JSON.stringify(SRC))}catch(e){}}
-function hset(f,v){var k=key();(HL[k]=HL[k]||{})[f]=v;saveHL();hcRender();slRender();tdRender()}
-var ML=['😞','😕','😐','🙂','😄'],EL=['🪫','😴','🙂','⚡','🔥'],QN=['سيئة','ضعيفة','عادية','جيدة','ممتازة'];
-function actB(b){b.style.background='var(--ac)';b.style.color='#111';b.style.borderColor='var(--ac)'}
-function opt5(c,label,f,arr,big){var h=HL[key()]||{},r=el('div','s',label);r.style.marginTop='12px';c.appendChild(r);
-  var ch=el('div','chips');arr.forEach(function(t,i){var b=el('button','',t);if(big){b.style.fontSize='20px';b.style.padding='6px 14px'}if(h[f]===i+1)actB(b);
-    b.onclick=function(){hset(f,h[f]===i+1?undefined:i+1)};ch.appendChild(b)});c.appendChild(ch)}
-function hcRender(){var c=$('hc');if(!c)return;c.textContent='';var h=HL[key()]||{};
-  c.appendChild(el('h3','','نومي ومزاجي'));
-  var r=el('div','row');r.style.justifyContent='space-between';r.appendChild(el('span','','😴 ساعات نوم الليلة الماضية'));
-  var g=el('div','row'),mn=el('button','o','−'),vl=el('b','',h.sl==null?'—':h.sl+' س'),pl=el('button','o','+');
-  mn.style.padding='6px 14px';pl.style.padding='6px 14px';vl.style.minWidth='52px';vl.style.textAlign='center';
-  function st(d){hset('sl',h.sl==null?7:Math.min(16,Math.max(0,Math.round((h.sl+d)*2)/2)))}
-  mn.onclick=function(){st(-.5)};pl.onclick=function(){st(.5)};
-  g.appendChild(mn);g.appendChild(vl);g.appendChild(pl);r.appendChild(g);c.appendChild(r);
-  opt5(c,'جودة النوم','q',QN,false);opt5(c,'المزاج','md',ML,true);opt5(c,'الطاقة','en',EL,true)}
-
-/* ---- ملاحظات النوم من بياناتك ---- */
-function hlInsights(){var rows=[];
-  for(var i=0;i<30;i++){var k=key(new Date(Date.now()-i*864e5)),h=HL[k];if(h&&h.sl!=null)rows.push({s:h.sl,en:h.en,k:tot(D[k]).k})}
-  var sh=rows.filter(function(r){return r.s<7}),lo=rows.filter(function(r){return r.s>=7});
-  if(rows.length<10||sh.length<3||lo.length<3)return['سجّلي نومك 10 أيام على الأقل (فيها أيام نوم قصير وأيام كفاية) وبطلعلك هون إذا قلة النوم بتأثر على طاقتك وأكلك.'];
-  function av(a,f){var v=a.map(function(r){return r[f]}).filter(function(x){return x!=null&&x>(f==='k'?500:0)});if(v.length<3)return null;var s=0;v.forEach(function(x){s+=x});return s/v.length}
-  var o=[],es=av(sh,'en'),el2=av(lo,'en'),ks=av(sh,'k'),kl=av(lo,'k');
-  if(es!=null&&el2!=null&&el2-es>=.5)o.push('طاقتك أعلى بالأيام اللي نمتي فيها 7 ساعات أو أكتر ('+r1(el2)+' مقابل '+r1(es)+' من 5).');
-  if(ks!=null&&kl!=null&&ks-kl>=100)o.push('بالأيام اللي نمتي فيها أقل من 7 ساعات أكلتي حوالي '+Math.round(ks-kl)+' سعرة زيادة.');
-  if(!o.length)o.push('ما بان فرق واضح بين أيام النوم القصير والكافي لحد هلأ.');
-  o.push('هاد ارتباط من بياناتك، مش دليل مؤكد على السبب.');return o}
-function slRender(){var c=$('slc');if(!c)return;c.textContent='';c.appendChild(el('h3','','النوم آخر 7 أيام'));
-  var wk=el('div','wk'),sum=0,n=0;
-  for(var i=6;i>=0;i--){var d=new Date(Date.now()-i*864e5),v=(HL[key(d)]||{}).sl,b=el('div'),a=el('div','',v!=null?v:''),f=el('i');
-    f.style.height=Math.max(2,(v||0)/10*80)+'px';if(v!=null){sum+=v;n++;if(v<6)f.style.background='#ef4444';else if(v>=7)f.style.background='#4ade80'}
-    b.appendChild(a);b.appendChild(f);b.appendChild(el('div','',d.toLocaleDateString('ar-u-nu-latn',{weekday:'narrow'})));wk.appendChild(b)}
-  c.appendChild(wk);
-  var s=el('div','s',n?'المتوسط '+r1(sum/n)+' ساعة · الأخضر 7 ساعات أو أكتر، الأحمر أقل من 6':'سجّلي نومك من تبويب اليوم.');s.style.marginTop='8px';c.appendChild(s);
-  hlInsights().forEach(function(t){var d=el('div','s',t);d.style.marginTop='6px';c.appendChild(d)})}
+/* ===== ملخص أسبوعي + تذكير ذكي ===== */
+var SRC={on:true,t:'20:00'};
+try{var _s0=JSON.parse(localStorage.getItem('cal_src')||'null');if(_s0){SRC.on=_s0.on!==false;SRC.t=_s0.t||'20:00'}}catch(e){}
+function saveSR(){try{localStorage.setItem('cal_src',JSON.stringify(SRC))}catch(e){}}
 
 /* ---- الملخص الأسبوعي ---- */
 function wkRender(){var c=$('wsc');if(!c)return;c.textContent='';c.appendChild(el('h3','','ملخص آخر 7 أيام'));
   var ds=[],ks={};for(var i=0;i<7;i++){var d=new Date(Date.now()-i*864e5);ds.push(d);ks[key(d)]=1}
-  var nl=0,sk=0,sp=0,sn=0,sc2=0,ss=0,wc=0,cs=0,cn=0,T=0,H=0,pr=0,sl=0,sln=0,md=0,mdn=0,en=0,enn=0;
+  var nl=0,sk=0,sp=0,sn=0,sc2=0,ss=0,wc=0,cs=0,T=0,H=0,pr=0;
   var tw=P&&P.w?Math.ceil(P.w*35/250):8;
   ds.forEach(function(d){var k=key(d),t=tot(D[k]);if(t.k>500){nl++;sk+=t.k;sp+=t.p}
     if(ST[k]>0){sn++;sc2+=ST[k];if(ST[k]>=SG)ss++}
-    cn++;cs+=Math.min(WT[k]||0,99);
+    cs+=Math.min(WT[k]||0,99);
     var q=mdoses(d),g=MLOG[k]||{};T+=q.length;H+=q.filter(function(x){return g[x.k]}).length;
-    var p=PR[k]||{};for(var z in p)pr+=p[z]?1:0;
-    var h=HL[k]||{};if(h.sl!=null){sl+=h.sl;sln++}if(h.md){md+=h.md;mdn++}if(h.en){en+=h.en;enn++}});
+    var p=PR[k]||{};for(var z in p)pr+=p[z]?1:0});
   WS.forEach(function(s){if(ks[s.d])wc++});
   var wk=Object.keys(W).filter(function(k){return ks[k]}).sort(function(a,b){return pk(a)-pk(b)}),wd=wk.length>1?r1(W[wk[wk.length-1]]-W[wk[0]]):null;
-  var aK=nl?sk/nl:0,aP=nl?sp/nl:0,aW=cs/cn,aS=sn?sc2/sn:0;
-  var rows=[['🍽 أيام سجّلتي فيها أكلك',nl+' من 7'],['🔥 متوسط السعرات',nl?Math.round(aK)+' / '+G.k:'—'],['🥩 متوسط البروتين',nl?Math.round(aP)+' / '+G.p+' غ':'—'],
-    ['💧 متوسط الماء',r1(aW)+' / '+tw+' كوب'],['👟 متوسط الخطوات',sn?Math.round(aS).toLocaleString('en-US')+' (وصلتي الهدف '+ss+' أيام)':'—'],
-    ['🏋️ تمارين',wc+' جلسة'],['😴 متوسط النوم',sln?r1(sl/sln)+' ساعة':'—'],['🙂 المزاج / الطاقة',(mdn?r1(md/mdn):'—')+' / '+(enn?r1(en/enn):'—')+' من 5'],
-    ['⚖️ تغيّر الوزن',wd==null?'—':(wd>0?'+':'')+wd+' كغ']];
+  var aK=nl?sk/nl:0,aP=nl?sp/nl:0,aW=cs/7,aS=sn?sc2/sn:0;
+  var rows=[['🍽 أيام سجّلت فيها أكلك',nl+' من 7'],['🔥 متوسط السعرات',nl?Math.round(aK)+' / '+G.k:'—'],['🥩 متوسط البروتين',nl?Math.round(aP)+' / '+G.p+' غ':'—'],
+    ['💧 متوسط الماء',r1(aW)+' / '+tw+' كوب'],['👟 متوسط الخطوات',sn?Math.round(aS).toLocaleString('en-US')+' (وصلت الهدف '+ss+' أيام)':'—'],
+    ['🏋️ تمارين',wc+' جلسة'],['⚖️ تغيّر الوزن',wd==null?'—':(wd>0?'+':'')+wd+' كغ']];
   if(MD.length&&T)rows.push(['💊 الالتزام بالأدوية',Math.round(H/T*100)+'%']);
   if(PL)rows.push(['🕌 الصلوات',pr+' من 35']);
   rows.forEach(function(r){var d=el('div','meal'),a=el('span','',r[0]),b=el('b','',r[1]);b.style.fontSize='14px';d.appendChild(a);d.appendChild(b);c.appendChild(d)});
   var N=[];
-  if(nl<4)N.push('سجّلتي أكلك '+nl+' أيام بس، الأرقام بتكون أدق لما تسجلي أغلب الأيام.');
-  else{if(aP<G.p*.9)N.push('متوسط بروتينك أقل من هدفك بحوالي '+Math.round(G.p-aP)+' غ باليوم. زيدي مصدر بروتين بكل وجبة.');
+  if(nl<4)N.push('سجّلت أكلك '+nl+' أيام بس، الأرقام بتكون أدق لما تسجّل أغلب الأيام.');
+  else{if(aP<G.p*.9)N.push('متوسط بروتينك أقل من هدفك بحوالي '+Math.round(G.p-aP)+' غ باليوم. زيد مصدر بروتين بكل وجبة.');
     if(aK>G.k*1.1)N.push('متوسط سعراتك أعلى من هدفك بحوالي '+Math.round(aK-G.k)+' سعرة.');else if(aK<G.k*.8)N.push('أكلك أقل من هدفك بكتير ('+Math.round(aK)+' من '+G.k+'). الأكل القليل جداً بيبطّئ العضل والطاقة.')}
-  if(sn&&aS<SG*.8)N.push('متوسط خطواتك أقل من 80% من هدفك. جربي مشي 10 دقايق بعد كل وجبة.');
-  if(sln&&sl/sln<7)N.push('متوسط نومك أقل من 7 ساعات. النوم الكافي بيساعد على الشبع وخسارة الدهون.');
-  if(T&&H/T<.8)N.push('التزامك بالأدوية أقل من 80%. جربي ربط الدواء بروتين ثابت.');
-  if(aW<tw*.7)N.push('شربتي ماء أقل من 70% من هدفك.');
-  if(!N.length)N.push('أسبوع ممتاز، كل أرقامك قريبة من أهدافك. كمّلي.');
+  if(sn&&aS<SG*.8)N.push('متوسط خطواتك أقل من 80% من هدفك. جرب مشي 10 دقايق بعد كل وجبة.');
+  if(T&&H/T<.8)N.push('التزامك بالأدوية أقل من 80%. جرب ربط الدواء بروتين ثابت.');
+  if(aW<tw*.7)N.push('شربت ماء أقل من 70% من هدفك.');
+  if(!N.length)N.push('أسبوع ممتاز، كل أرقامك قريبة من أهدافك. كمّل.');
   var h2=el('div','s','ملاحظات');h2.style.cssText='margin-top:12px;font-weight:700';c.appendChild(h2);
   N.slice(0,4).forEach(function(t){var d=el('div','s','• '+t);d.style.marginTop='6px';c.appendChild(d)})}
 
 /* ---- التذكير الذكي ---- */
 function srMissing(){var k=key(new Date()),a=D[k]||[],t=tot(a),m=[],tw=P&&P.w?Math.ceil(P.w*35/250):8,wc=WT[k]||0;
-  if(!a.length)m.push('ما سجّلتي أكلك');else if(G.p-t.p>G.p*.1)m.push('بروتين ناقص '+Math.round(G.p-t.p)+' غ');
+  if(!a.length)m.push('ما سجّلت أكلك');else if(G.p-t.p>G.p*.1)m.push('بروتين ناقص '+Math.round(G.p-t.p)+' غ');
   if(wc<tw)m.push('ماء ناقص '+(tw-wc)+' أكواب');
   if(ST[k]!=null&&ST[k]<SG*.8)m.push('خطواتك '+ST[k]+' من '+SG);
-  if(!(HL[k]&&HL[k].md))m.push('ما قيّمتي مزاجك');
   return m}
 function srMin(){var p=String(SRC.t||'').split(':'),v=(+p[0])*60+(+p[1]);return isNaN(v)?null:v}
 function tdRender(){var c=$('tdc');if(!c)return;c.textContent='';var d=new Date(),t0=srMin();
@@ -1430,8 +1389,8 @@ function tdRender(){var c=$('tdc');if(!c)return;c.textContent='';var d=new Date(
 function srRender(){var c=$('src');if(!c)return;c.textContent='';c.appendChild(el('h3','','تذكير ذكي آخر النهار'));
   var r=el('div','f'),ti=el('input');ti.type='time';ti.value=SRC.t;
   var tb=el('button',SRC.on?'':'o',SRC.on?'مفعّل ✓':'متوقف');tb.style.flex='none';
-  tb.onclick=function(){SRC.on=!SRC.on;saveHL();if(SRC.on&&'Notification' in window&&Notification.permission==='default')Notification.requestPermission();srRender();tdRender()};
-  ti.onchange=function(){if(ti.value){SRC.t=ti.value;saveHL();tdRender()}};
+  tb.onclick=function(){SRC.on=!SRC.on;saveSR();if(SRC.on&&'Notification' in window&&Notification.permission==='default')Notification.requestPermission();srRender();tdRender()};
+  ti.onchange=function(){if(ti.value){SRC.t=ti.value;saveSR();tdRender()}};
   r.appendChild(ti);r.appendChild(tb);c.appendChild(r);
   var s=el('div','s','بعد هالوقت بطلع كرت «ناقصك اليوم» بتبويب اليوم، وبيجيك إشعار واحد بس باليوم (إذا كان في شي ناقص). الإشعار بيشتغل والتطبيق مفتوح مثل تذكيرات الوجبات.');s.style.marginTop='8px';c.appendChild(s)}
 setInterval(function(){if(!SRC.on)return;var d=new Date(),k=key(d),t0=srMin(),m=d.getHours()*60+d.getMinutes();
@@ -1441,10 +1400,10 @@ setInterval(function(){if(!SRC.on)return;var d=new Date(),k=key(d),t0=srMin(),m=
   if('Notification' in window&&Notification.permission==='granted'){try{new Notification('نظامي',{body:'ناقصك اليوم: '+ms.join('، ')})}catch(e){}}},30000);
 setInterval(tdRender,60000);
 
-var _render=render;render=function(){_render.apply(this,arguments);hcRender();tdRender()};
-var _gt=gt;gt=function(n){_gt(n);if(n===2){wkRender();slRender()}if(n===3)srRender()};
+var _render=render;render=function(){_render.apply(this,arguments);tdRender()};
+var _gt=gt;gt=function(n){_gt(n);if(n===2)wkRender();if(n===3)srRender()};
 var _water=water;water=function(){_water();tdRender()};
-hcRender();tdRender();slRender();wkRender();srRender();
+tdRender();wkRender();srRender();
 
 (function(){
   var RX=/[0-9\u0660-\u0669]+(?:[.,\u066B:\/][0-9\u0660-\u0669]+)*/g,SK={SCRIPT:1,STYLE:1,OPTION:1,TEXTAREA:1,TITLE:1,INPUT:1,SELECT:1},busy=false,q=false;
