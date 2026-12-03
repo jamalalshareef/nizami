@@ -905,12 +905,21 @@ function adl(k){
   if(k==='d')return[['رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ',0],['رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي ۝ وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي ۝ يَفْقَهُوا قَوْلِي',0],['رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً ۚ إِنَّكَ أَنْتَ الْوَهَّابُ',0],['يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ',0],['لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ',0,'دعاء ذي النون'],['اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ',0],['لَا إِلَهَ إِلَّا اللَّهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَهَ إِلَّا اللَّهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ',0,'دعاء الكرب'],['اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي',0],['اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ',0],['رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ',0],['رَبِّ زِدْنِي عِلْمًا',0]];
   return[['اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ، اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ',1,'الصلاة الإبراهيمية'],['اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ',100,'في صحيح مسلم: من صلّى عليّ صلاة صلّى الله عليه بها عشرًا']]}
 var ADN={m:'أذكار الصباح',e:'أذكار المساء',p:'أذكار بعد الصلاة',s:'أذكار النوم',d:'أدعية',r:'الصلاة على النبي'};
-function adprog(k){var st=ADP[key(new Date())+'|'+k]||[],t=0,d=0;adl(k).forEach(function(it,i){if(it[1]>0){t++;if((st[i]||0)>=it[1])d++}});return[d,t]}
-function radk(c){var td=key(new Date()),k=PSEC,L=adl(k),sk=td+'|'+k;
-  Object.keys(ADP).forEach(function(x){if(x.split('|')[0]!==td)delete ADP[x]});var st=ADP[sk]=ADP[sk]||[];
+var PNM={f:'الفجر',d:'الظهر',a:'العصر',g:'المغرب',i:'العشاء'},PSEC_K='';
+/* آخر صلاة دخل وقتها (للتصفير التلقائي لأذكار بعد الصلاة) */
+function curPr(){if(!PL)return null;var n=new Date(),nm=n.getHours()*60+n.getMinutes(),T=ptimes(n,PL.la,PL.lo,PM),id=null;
+  ['f','d','a','g','i'].forEach(function(x){if(Math.round(T[x]*60)%1440<=nm)id=x});
+  if(id)return{id:id,d:key(n)};
+  return{id:'i',d:key(new Date(n.getTime()-864e5))}}
+function adk(k){if(k==='p'){var c=curPr();if(c)return c.d+'|p|'+c.id}return key(new Date())+'|'+k}
+function adprog(k){var st=ADP[adk(k)]||[],t=0,d=0;adl(k).forEach(function(it,i){if(it[1]>0){t++;if((st[i]||0)>=it[1])d++}});return[d,t]}
+function radk(c){var td=key(new Date()),yd=key(new Date(Date.now()-864e5)),k=PSEC,L=adl(k),sk=adk(k);PSEC_K=sk;
+  Object.keys(ADP).forEach(function(x){var dd=x.split('|')[0];if(dd!==td&&dd!==yd)delete ADP[x]});var st=ADP[sk]=ADP[sk]||[];
   var tp=el('div','row');tp.style.cssText='justify-content:space-between;margin-bottom:12px';var bk=el('button','g','→ رجوع');bk.onclick=function(){PSEC='';rpr();scrollTo(0,0)};
-  var nm=el('b','',ADN[k]);nm.style.fontSize='17px';tp.appendChild(bk);tp.appendChild(nm);tp.appendChild(el('span'));c.appendChild(tp);
+  var cp=k==='p'?curPr():null,nm=el('b','',ADN[k]+(cp?' · '+PNM[cp.id]:''));nm.style.fontSize='17px';tp.appendChild(bk);tp.appendChild(nm);tp.appendChild(el('span'));c.appendChild(tp);
+  if(k==='p'){var hn=el('div','s',PL?'بتتصفّر الأذكار تلقائياً مع كل صلاة جديدة.':'اختر مدينتك من تبويب صلاتي عشان تتصفّر الأذكار تلقائياً بعد كل صلاة.');hn.style.cssText='text-align:center;margin:-4px 0 10px';c.appendChild(hn)}
   var pg=adprog(k);if(pg[1]){var pl=el('div','s','تم '+pg[0]+' من '+pg[1]+' ذكر'),pb=el('div','bar'),pi=el('i');pl.style.textAlign='center';pi.style.width=(pg[0]/pg[1]*100)+'%';if(pg[0]>=pg[1])pi.style.background='#4ade80';pb.appendChild(pi);pb.style.marginBottom='12px';c.appendChild(pl);c.appendChild(pb)}
+  if(k==='p'&&st.some(function(v){return v>0})){var ra=el('button','g','↺ صلاة جديدة (صفّر الكل)');ra.style.cssText='width:100%;font-size:13px;padding:6px;margin-bottom:8px';ra.onclick=function(){ADP[sk]=[];svP();var y=scrollY;rpr();scrollTo(0,y)};c.appendChild(ra)}
   L.forEach(function(it,i){var cd=el('div','card'),tx=el('div','',it[0]);tx.style.cssText='font-size:20px;line-height:2.1;text-align:center';cd.appendChild(tx);
     if(it[2]){var n2=el('div','s',it[2]);n2.style.cssText='text-align:center;margin-top:4px';cd.appendChild(n2)}
     if(it[1]>0){var cur=st[i]||0,dn=cur>=it[1],b=el('button','o'),bg=el('span','',dn?'✓':it[1]-cur),sl=el('span','s',dn?'تم':'باقي من '+it[1]);
@@ -950,7 +959,7 @@ function rpr(){var c=$('pr');c.textContent='';if(PSEC){radk(c);return}
     if(p2[1]){var s2=el('div','s',p2[0]>=p2[1]?'✓ خلصت':p2[0]+' من '+p2[1]);s2.style.marginTop='4px';if(p2[0]>=p2[1])s2.style.color='#4ade80';b.appendChild(s2)}
     b.style.cssText='padding:16px 8px;font-size:15px';b.onclick=function(){PSEC=x[0];rpr();scrollTo(0,0)};g.appendChild(b)});
   c.appendChild(g)}
-setInterval(function(){if(document.body.dataset.tab==='5'&&!PSEC)rpr()},30000);
+setInterval(function(){if(document.body.dataset.tab==='5'&&(!PSEC||(PSEC==='p'&&PSEC_K!==adk('p'))))rpr()},30000);
 function topOf(r){var m=String(r).match(/\d+/g);return m?+m[m.length-1]:0}
 function restFor(e){return RSX[e.n]||REST}
 function sugOf(e,lw){if(e.tm||!lw.length)return 0;var top=topOf(e.tr),ws=lw.filter(function(z){return z.w>0});
