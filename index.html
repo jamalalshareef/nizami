@@ -782,7 +782,7 @@ function saveST(){try{localStorage.setItem('cal_st',JSON.stringify(ST));localSto
 /* ---- إشعارات حقيقية (Web Push عبر سيرفر Cloudflare) ---- */
 var PW='',PT='',PS=null;
 try{PW=localStorage.getItem('cal_pw')||'';PT=localStorage.getItem('cal_pt')||'';PS=JSON.parse(localStorage.getItem('cal_ps')||'null')}catch(e){}
-function pwReq(p,m,b){return fetch(PW.replace(/\/+$/,'')+p,{method:m,headers:{'content-type':'application/json','x-token':PT},body:b?JSON.stringify(b):undefined}).then(function(r){return r.json().then(function(j){j._s=r.status;return j})})}
+function pwReq(p,m,b){var o={method:m};if(p!=='/vapid'){o.headers={'content-type':'application/json','x-token':PT};o.body=b?JSON.stringify(b):undefined}return fetch(PW.replace(/\/+$/,'')+p,o).then(function(r){return r.json().then(function(j){j._s=r.status;return j})})}
 function u8(b){b=b.replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';var s=atob(b),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
 function pItems(){var o=[],now=Date.now(),P5=[['f','الفجر'],['d','الظهر'],['a','العصر'],['g','المغرب'],['i','العشاء']],NM=['فطورك','غداءك','عشاءك'],t0=new Date();
   function at(d,h,m){return new Date(d.getFullYear(),d.getMonth(),d.getDate(),h,m).getTime()}
@@ -800,12 +800,13 @@ function pushEnable(){
   .then(function(s){PS=s.toJSON();try{localStorage.setItem('cal_ps',JSON.stringify(PS))}catch(e){}return pwReq('/sync','POST',{sub:PS,items:pItems()})})
   .then(function(j){if(j._s===401)throw new Error('كلمة السر غلط.');if(!j.ok)throw new Error('السيرفر رفض الطلب.');tst('تم التفعيل ✓ ('+j.n+' تنبيه). لحظة وبتوصلك رسالة تجربة.');return pwReq('/test','POST')})
   .then(function(j){if(j&&j._s&&j._s!==200)tst('السيرفر اشتغل بس Apple رفضت الرسالة (رمز '+j.status+').')})
-  .catch(function(e){tst(e&&e.message&&!/fetch|Load failed|NetworkError/i.test(e.message)?e.message:'ما قدرت أوصل للسيرفر. تأكدي من الرابط والنت.')})}
+  .catch(function(e){tst(e&&e.message&&!/fetch|Load failed|NetworkError|headers|ISO-8859/i.test(e.message)?e.message:'ما قدرت أوصل للسيرفر ('+(e&&e.message?String(e.message).slice(0,60):'')+'). تأكدي من الرابط وكلمة السر.')})}
 function pushDlg(){
   dlg('إشعارات حقيقية',[['الحالة: '+(PS?'مفعّلة ✓':'مش مفعّلة')+'\nالإشعارات بتوصلك حتى لو التطبيق مسكّر، عن طريق سيرفر Cloudflare مجاني (طريقة الإعداد بملف الشرح).\n\nرابط السيرفر:',PW],['كلمة السر:',PT]],function(v){
-    var u=v[0].trim(),t=v[1].trim();
+    var u=v[0].replace(/[\u200e\u200f\u202a-\u202e\s]/g,'').replace(/\/+$/,''),t=v[1].replace(/[\u200e\u200f\u202a-\u202e\s]/g,'');
     if(!u&&!t){PW=PT='';PS=null;try{['cal_pw','cal_pt','cal_ps'].forEach(function(k){localStorage.removeItem(k)})}catch(e){}if('serviceWorker' in navigator)navigator.serviceWorker.ready.then(function(r){return r.pushManager.getSubscription()}).then(function(s){if(s)s.unsubscribe()}).catch(function(){});tst('انلغت الإشعارات.');rpr();return true}
-    if(!/^https:\/\/.+/.test(u)||!t){tst('اكتبي رابط السيرفر (يبدأ بـ https://) وكلمة السر.');return false}
+    if(!/^https:\/\/[A-Za-z0-9.-]+$/.test(u)){tst('الرابط لازم يكون بالشكل: https://اسم.workers.dev (حروف إنجليزية، بدون / بالآخر).');return false}
+    if(!/^[\x21-\x7E]+$/.test(t)){tst('كلمة السر لازم تكون حروف إنجليزية وأرقام بس. بدّلي الكيبورد للإنجليزي.');return false}
     PW=u;PT=t;try{localStorage.setItem('cal_pw',PW);localStorage.setItem('cal_pt',PT)}catch(e){}
     pushEnable();return true})}
 (function(){var a=svM,b=svP,c=save;svM=function(){a();pushSync()};svP=function(){b();pushSync()};save=function(){c();pushSync()}})();
