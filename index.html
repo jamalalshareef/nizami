@@ -59,6 +59,7 @@ h3{margin:0 0 12px;font-size:13px;font-weight:700;color:var(--mut);letter-spacin
 .tb{border:0;flex:1;padding:9px 4px;font-size:14px;background:transparent;color:var(--mut);border-radius:9px;font-weight:500}
 .tb.on{background:#262930;color:var(--tx);font-weight:700}
 .f{display:flex;gap:8px;margin-top:8px}
+.fl{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--mut)}
 body{padding-bottom:90px}
 body[data-tab="0"] [data-t]:not([data-t="0"]),body[data-tab="1"] [data-t]:not([data-t="1"]),body[data-tab="2"] [data-t]:not([data-t="2"]),body[data-tab="3"] [data-t]:not([data-t="3"]),body[data-tab="4"] [data-t]:not([data-t="4"]),body[data-tab="5"] [data-t]:not([data-t="5"]),body[data-tab="6"] [data-t]:not([data-t="6"]){display:none}
 #bn{position:fixed;bottom:0;left:0;right:0;margin:0 auto;width:100%;max-width:520px;display:flex;background:rgba(11,12,14,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
@@ -150,9 +151,9 @@ html{min-height:100%}html,body,button,input,select,a,div{touch-action:manipulati
   </div>
   <div id="p3" style="display:none">
     <div class="s" id="mnote" style="margin-bottom:6px">أدخل القيم للكمية كاملة اللي أكلتها. إذا تركت السعرات فاضية بتنحسب من البروتين والكارب والدهون.</div>
-    <input id="mn" placeholder="الاسم">
-    <div class="f"><input id="mg" type="number" inputmode="decimal" placeholder="غرام (اختياري)"><input id="mk" type="number" inputmode="decimal" placeholder="سعرات"></div>
-    <div class="f"><input id="mp" type="number" inputmode="decimal" placeholder="بروتين"><input id="mc" type="number" inputmode="decimal" placeholder="كارب"><input id="mf" type="number" inputmode="decimal" placeholder="دهون"></div>
+    <label class="fl" style="margin-top:6px"><span>الاسم</span><input id="mn" placeholder="مثلاً: رز بالدجاج"></label>
+    <div class="f"><label class="fl"><span>الكمية (غرام)</span><input id="mg" type="number" inputmode="decimal" placeholder="اختياري"></label><label class="fl"><span>السعرات (كالوري)</span><input id="mk" type="number" inputmode="decimal" placeholder="0"></label></div>
+    <div class="f"><label class="fl"><span>بروتين (غ)</span><input id="mp" type="number" inputmode="decimal" placeholder="0"></label><label class="fl"><span>كارب (غ)</span><input id="mc" type="number" inputmode="decimal" placeholder="0"></label><label class="fl"><span>دهون (غ)</span><input id="mf" type="number" inputmode="decimal" placeholder="0"></label></div>
     <div class="f" style="margin-top:10px"><button id="madd" style="flex:2">أضف</button><button class="o" id="mcl" style="flex:1">إلغاء</button></div>
     <button class="o" id="cf" style="margin-top:10px;padding:10px;font-size:14px;width:100%">+ صنف جديد (من الملصق)</button>
   </div>
