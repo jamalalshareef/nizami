@@ -471,7 +471,8 @@ if(!akey())$('kr').style.display='';
 $('kt').onclick=async function(){var k=($('ki').value||'').replace(/[^\x21-\x7E]/g,'')||akey();if(!k){msg('الصق المفتاح أول.');return}msg('عم أختبر الاتصال...');
   try{var r=await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1',{headers:{'x-goog-api-key':k}});msg(r.ok?'الاتصال شغّال والمفتاح صحيح ✓':'وصلت لـ Google بس المفتاح مرفوض ('+r.status+'). انسخه من جديد بزر النسخ وحفظه.')}
   catch(e){msg('الجوال ما قدر يوصل لـ Google ('+(e&&e.message)+'). جرّب تطفي VPN أو حاجب الإعلانات أو Private Relay، أو بدّل بين واي فاي وبيانات الجوال.')}};
-var ACT=[[1,'بدون نشاط (REE فقط، حسب المعادلة بالضبط)'],[1.2,'قليل الحركة (شغل مكتبي، بدون رياضة)'],[1.375,'خفيف (رياضة 1-3 أيام بالأسبوع)'],[1.55,'متوسط (رياضة 3-5 أيام)'],[1.725,'عالي (رياضة 6-7 أيام)'],[1.9,'عالي جداً (شغل بدني + تمرين)']];
+var ACT=[[1,'بدون نشاط (REE + أثر الطعام فقط)'],[1.2,'قليل الحركة Sedentary (×1.2)'],[1.6,'نشاط متوسط Moderate (×1.6)'],[2,'نشاط عالي Active (×2.0)']];
+function nAct(v){var b=ACT[0][0];ACT.forEach(function(x){if(Math.abs(x[0]-v)<Math.abs(b-v))b=x[0]});return b}
 var GOALS={lose:'خسارة وزن',recomp:'خسارة دهون + زيادة عضل',keep:'ثبات الوزن',gain:'زيادة وزن (عضل)'};
 function fillSel(id,arr){var e=$(id);e.textContent='';arr.forEach(function(x){var o=document.createElement('option');o.value=x[0];o.textContent=x[1];e.appendChild(o)})}
 fillSel('pact',ACT);fillSel('pgoal',[['lose',GOALS.lose],['recomp',GOALS.recomp],['keep',GOALS.keep],['gain',GOALS.gain]]);
@@ -480,7 +481,7 @@ function fillRate(){var g=$('pgoal').value;$('prw').style.display=(g==='keep'||g
   if(P&&P.r&&P.g===g)$('prate').value=P.r}
 $('pgoal').onchange=fillRate;
 function calcPlan(p,ko){
-  var bmr=p.s==='m'?66+13.7*p.w+5*p.h-6.8*p.a:655+9.6*p.w+1.8*p.h-4.7*p.a,tdee=bmr*p.act,rate=(p.g==='keep'||p.g==='recomp')?0:p.r,delta=p.g==='recomp'?tdee*0.1:rate*1100,k,notes=[],floor=p.s==='m'?1500:1200;
+  var bmr=p.s==='m'?66+13.7*p.w+5*p.h-6.8*p.a:655+9.6*p.w+1.8*p.h-4.7*p.a,tdee=(bmr+0.1*bmr)*nAct(p.act),rate=(p.g==='keep'||p.g==='recomp')?0:p.r,delta=p.g==='recomp'?tdee*0.1:rate*1100,k,notes=[],floor=p.s==='m'?1500:1200;
   k=ko||((p.g==='lose'||p.g==='recomp')?tdee-delta:p.g==='gain'?tdee+delta:tdee);
   if(p.g==='lose'||p.g==='recomp'){var mn=Math.max(floor,tdee*0.75);if(k<mn){k=mn;notes.push('رفعت السعرات للحد الأدنى الآمن عشان ما يكون العجز كبير.')}}
   if(p.g==='gain'&&k>tdee*1.2)k=tdee*1.2;
@@ -497,10 +498,10 @@ function plan_ui(){
   if(!P){s.textContent='حدّد بياناتك وبحسبلك سعراتك وماكروزك حسب جسمك وهدفك، وبعدلها حسب نتيجتك الفعلية.';x.textContent='';$('adv').textContent='';wchart();return}
   var r=calcPlan(P);
   s.textContent=GOALS[P.g]+((P.g==='keep'||P.g==='recomp')?'':' · '+P.r+' كغ/أسبوع')+' · '+P.w+' كغ · '+P.h+' سم';
-  x.textContent='حرقك الأساسي ≈ '+Math.round(r.bmr)+' سعرة، ومع نشاطك استهلاكك اليومي ≈ '+Math.round(r.tdee)+'. '+(P.g==='recomp'?'عجز خفيف ≈ '+Math.round(r.delta)+' سعرة (حوالي 10%) لتنزل الدهون وتبني عضل بنفس الوقت، بشرط تمرين مقاومة (أثقال) 3 مرات بالأسبوع على الأقل. ':P.g==='lose'?'عجز يومي ≈ '+Math.round(r.delta)+' سعرة للخسارة. ':P.g==='gain'?'فائض يومي ≈ '+Math.round(r.delta)+' سعرة للزيادة. ':'')+'بروتين '+r.p+' غ ('+r.pg+' غ لكل كغ) '+(P.g==='recomp'?'لبناء العضل وحمايته أثناء خسارة الدهون':P.g==='lose'?'لحماية العضل أثناء الخسارة':P.g==='gain'?'لبناء العضل':'للحفاظ على العضل')+'، دهون '+r.f+' غ للهرمونات، والباقي كارب '+r.c+' غ. اشرب ≈ '+(Math.round(P.w*0.35)/10)+' لتر ماء، وألياف ≈ '+Math.round(r.k/1000*14)+' غ. '+r.notes.join(' ');
+  x.textContent='حرقك الأساسي REE ≈ '+Math.round(r.bmr)+' سعرة، ومع أثر الطعام (10%) ونشاطك استهلاكك اليومي TEE ≈ '+Math.round(r.tdee)+'. '+(P.g==='recomp'?'عجز خفيف ≈ '+Math.round(r.delta)+' سعرة (حوالي 10%) لتنزل الدهون وتبني عضل بنفس الوقت، بشرط تمرين مقاومة (أثقال) 3 مرات بالأسبوع على الأقل. ':P.g==='lose'?'عجز يومي ≈ '+Math.round(r.delta)+' سعرة للخسارة. ':P.g==='gain'?'فائض يومي ≈ '+Math.round(r.delta)+' سعرة للزيادة. ':'')+'بروتين '+r.p+' غ ('+r.pg+' غ لكل كغ) '+(P.g==='recomp'?'لبناء العضل وحمايته أثناء خسارة الدهون':P.g==='lose'?'لحماية العضل أثناء الخسارة':P.g==='gain'?'لبناء العضل':'للحفاظ على العضل')+'، دهون '+r.f+' غ للهرمونات، والباقي كارب '+r.c+' غ. اشرب ≈ '+(Math.round(P.w*0.35)/10)+' لتر ماء، وألياف ≈ '+Math.round(r.k/1000*14)+' غ. '+r.notes.join(' ');
   wchart();advice()}
 $('pbtn').onclick=function(){var f=$('pform'),o=f.style.display==='none';f.style.display=o?'':'none';
-  if(o){if(P){$('psex').value=P.s;$('page').value=P.a;$('phh').value=P.h;$('pww').value=lastW()||P.w;$('pact').value=P.act;$('pgoal').value=P.g}else if(lastW())$('pww').value=lastW();fillRate()}};
+  if(o){if(P){$('psex').value=P.s;$('page').value=P.a;$('phh').value=P.h;$('pww').value=lastW()||P.w;$('pact').value=nAct(P.act);$('pgoal').value=P.g}else if(lastW())$('pww').value=lastW();fillRate()}};
 $('pgo').onclick=function(){
   var p={s:$('psex').value,a:+$('page').value,h:+$('phh').value,w:+$('pww').value,act:+$('pact').value,g:$('pgoal').value,r:+$('prate').value||0};
   if(!(p.a>0&&p.h>0&&p.w>0)){alert('عبّي العمر والطول والوزن.');return}
