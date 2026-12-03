@@ -480,7 +480,7 @@ function fillRate(){var g=$('pgoal').value;$('prw').style.display=(g==='keep'||g
   if(P&&P.r&&P.g===g)$('prate').value=P.r}
 $('pgoal').onchange=fillRate;
 function calcPlan(p,ko){
-  var bmr=10*p.w+6.25*p.h-5*p.a+(p.s==='m'?5:-161),tdee=bmr*p.act,rate=(p.g==='keep'||p.g==='recomp')?0:p.r,delta=p.g==='recomp'?tdee*0.1:rate*1100,k,notes=[],floor=p.s==='m'?1500:1200;
+  var bmr=p.s==='m'?66+13.7*p.w+5*p.h-6.8*p.a:655+9.6*p.w+1.8*p.h-4.7*p.a,tdee=bmr*p.act,rate=(p.g==='keep'||p.g==='recomp')?0:p.r,delta=p.g==='recomp'?tdee*0.1:rate*1100,k,notes=[],floor=p.s==='m'?1500:1200;
   k=ko||((p.g==='lose'||p.g==='recomp')?tdee-delta:p.g==='gain'?tdee+delta:tdee);
   if(p.g==='lose'||p.g==='recomp'){var mn=Math.max(floor,tdee*0.75);if(k<mn){k=mn;notes.push('رفعت السعرات للحد الأدنى الآمن عشان ما يكون العجز كبير.')}}
   if(p.g==='gain'&&k>tdee*1.2)k=tdee*1.2;
