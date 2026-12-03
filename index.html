@@ -488,7 +488,7 @@ function calcPlan(p,ko){
   return{bmr:bmr,tdee:tdee,k:k,p:pr,c:cb,f:fat,pg:pg,notes:notes,delta:delta}}
 function pk(k){var a=k.split('-');return new Date(+a[0],+a[1]-1,+a[2]).getTime()}
 function lastW(){var b=0,v=0;Object.keys(W).forEach(function(k){var t=pk(k);if(t>b){b=t;v=W[k]}});return v}
-function applyPlan(q){G={k:q.k,p:q.p,c:q.c,f:q.f};save();render();plan_ui()}
+function applyPlan(q,force){G={k:q.k,p:q.p,c:q.c,f:q.f};if(force){SGM=false;try{localStorage.removeItem('cal_sgm')}catch(e){}}if(!SGM&&P){SG=stepGoal(P).n;saveST()}save();render();plan_ui()}
 function plan_ui(){
   var s=$('psum'),x=$('pexp');
   if(!P){s.textContent='حدّد بياناتك وبحسبلك سعراتك وماكروزك حسب جسمك وهدفك، وبعدلها حسب نتيجتك الفعلية.';x.textContent='';$('adv').textContent='';wchart();return}
@@ -503,7 +503,7 @@ $('pgo').onclick=function(){
   if(!(p.a>0&&p.h>0&&p.w>0)){alert('عبّي العمر والطول والوزن.');return}
   if(p.a<18){alert('هالحاسبة للبالغين (18+). للأعمار الأصغر استشر دكتور أو أخصائي تغذية.');return}
   if(p.a>90||p.h<120||p.h>230||p.w<35||p.w>250){alert('تأكد من الأرقام: العمر بالسنوات، الطول بالسم، الوزن بالكغ.');return}
-  P=p;$('pform').style.display='none';applyPlan(calcPlan(P))};
+  P=p;$('pform').style.display='none';applyPlan(calcPlan(P),true)};
 $('wadd').onclick=function(){var v=parseFloat($('wi').value);if(!(v>30&&v<300)){alert('اكتب وزنك بالكيلو.');return}W[key()]=v;$('wi').value='';save();wchart();advice()};
 function wchart(){
   var ks=Object.keys(W).sort(function(a,b){return pk(a)-pk(b)}).slice(-10),C=$('wch');C.textContent='';
@@ -776,7 +776,11 @@ function fdur(s){s=Math.max(0,Math.floor(s));var h=Math.floor(s/3600),m=Math.flo
 function e1(w,r){return w>0&&r>0?w*(1+Math.min(r,30)/30):0}
 
 
-var ST={},SG=8000,SB=false;try{SB=localStorage.getItem('cal_sb')==='1'}catch(e){}
+var ST={},SG=8000,SGM=false,SB=false;try{SGM=localStorage.getItem('cal_sgm')==='1'}catch(e){}
+function stepGoal(p){var b=p.a>=60?7000:8000,why=p.a>=60?'العمر 60+: 6000-8000 خطوة بتعطي معظم الفايدة':'أقل من 60: الفايدة بتثبت عند 8000-10000 خطوة';
+  if(p.g==='lose'||p.g==='recomp'){b+=1000;why+=' · +1000 لدعم العجز بالسعرات'}
+  if(p.act<=1.2){b-=1000;why+=' · -1000 كبداية واقعية لقليل الحركة'}
+  return{n:Math.round(b/500)*500,why:why}}try{SB=localStorage.getItem('cal_sb')==='1'}catch(e){}
 try{ST=JSON.parse(localStorage.getItem('cal_st')||'{}')||{};SG=+localStorage.getItem('cal_sg')||8000}catch(e){}
 function saveST(){try{localStorage.setItem('cal_st',JSON.stringify(ST));localStorage.setItem('cal_sg',SG)}catch(e){}}
 /* ---- إشعارات حقيقية (Web Push عبر سيرفر Cloudflare) ---- */
@@ -823,10 +827,11 @@ function ntSync(){if(!NT)return;var ac=new AbortController(),tm=setTimeout(funct
 function ntDlg(){var rnd='nizami-'+Math.random().toString(36).slice(2,8)+Math.random().toString(36).slice(2,8);
   dlg('ربط الخطوات تلقائياً',[['الآيفون بيبعت خطواتك لكود سري، والتطبيق بيجيبها لما تفتحيه.\n\nالإعداد مرة وحدة بتطبيق الاختصارات (Shortcuts):\n1) أتمتة ← جديدة ← وقت اليوم. سوّي أكتر من وحدة (مثلاً 9 ص، 3 م، 9 م) وفعّلي "تشغيل فوراً".\n2) أضيفي الإجراءات بالترتيب: Find Health Samples (النوع: الخطوات، التاريخ: اليوم) ← Calculate Statistics (المجموع) ← Get Contents of URL.\n3) الرابط: https://ntfy.sh/ + الكود تحت، الطريقة POST، ونص الطلب (Request Body) = الرقم الناتج.\n\nملاحظات: الخدمة بتحتفظ بالرسائل 12 ساعة بس، فلا تتركي التطبيق أكتر من نص يوم بدون فتح. الكود هو الحماية الوحيدة فلا تشاركيه. لإلغاء الربط امسحي الكود.\n\nالكود:',NT||rnd]],function(v){var x=v[0].replace(/\s/g,'');if(x&&!/^[A-Za-z0-9_-]{8,64}$/.test(x)){tst('الكود حروف إنجليزية وأرقام، 8 خانات على الأقل.');return false}NT=x;try{localStorage.setItem('cal_nt',NT)}catch(e){}ntSync();render();tst(NT?'انربط. انسخي الكود لرابط الاختصار.':'انلغى الربط')})}
 function stcard(){
+  if(!SGM&&P){var _g=stepGoal(P);if(_g.n!==SG){SG=_g.n;saveST()}}
   var c=$('stc'),k=key(),n=ST[k]||0;c.textContent='';
   var h=el('div','row');h.style.justifyContent='space-between';h.appendChild(el('h3','','الخطوات'));
   var gb=el('button','g','الهدف '+SG);gb.style.cssText='padding:0 0 12px;font-size:13px';
-  gb.onclick=function(){dlg('هدف الخطوات اليومي',[['',SG,'number']],function(v){var x=Math.round(+ln(v[0]));if(!(x>=1000&&x<=50000)){tst('اكتب رقم بين 1000 و 50000.');return false}SG=x;saveST();render()})};
+  gb.onclick=function(){dlg('هدف الخطوات اليومي',[['',SG,'number']],function(v){var x=Math.round(+ln(v[0]));if(!(x>=1000&&x<=50000)){tst('اكتب رقم بين 1000 و 50000.');return false}SG=x;SGM=true;try{localStorage.setItem('cal_sgm','1')}catch(e){}saveST();render()})};
   var lb=el('button','g',NT?'ربط تلقائي ✓':'ربط تلقائي');lb.style.cssText='padding:0 0 12px;font-size:13px;margin-inline-start:auto;margin-inline-end:12px'+(NT?';color:#4ade80':'');lb.onclick=ntDlg;
   h.appendChild(lb);h.appendChild(gb);c.appendChild(h);
   var r=el('div','row');r.style.cssText='justify-content:space-between;align-items:flex-end';
@@ -838,6 +843,7 @@ function stcard(){
   var sm=el('div','s',n>=SG?'🎉 وصلت لهدفك':(n?'باقي '+(SG-n).toLocaleString('en-US')+' خطوة':'ما سجّلت خطوات لهاليوم بعد.'));sm.style.marginTop='8px';
   if(n)sm.textContent+=' · ≈ '+(Math.round(n*0.0008*10)/10)+' كم · ≈ '+Math.round(n*bwNow()*0.00057)+' سعرة';
   c.appendChild(sm);
+  if(P&&!SGM){var wy=el('div','s','الهدف محسوب من خطتك: '+stepGoal(P).why);wy.style.marginTop='4px';c.appendChild(wy)}
   if(n){var sb=el('div','s',SB?'🔥 مضاف لميزانية اليوم: +'+stBurn(k)+' سعرة (نص حرق المشي، لأن خطتك أصلاً محسوبة على نشاطك).':'مش مضافة لميزانية اليوم. خطتك أصلاً محسوبة على نشاطك.');sb.style.marginTop='6px';c.appendChild(sb);
     var sbb=el('button','o',SB?'شيلها من الميزانية':'أضف سعرات المشي للميزانية');sbb.style.cssText='margin-top:8px;padding:9px 14px;font-size:14px';
     sbb.onclick=function(){SB=!SB;try{localStorage.setItem('cal_sb',SB?'1':'0')}catch(x){}render()};c.appendChild(sbb)}
