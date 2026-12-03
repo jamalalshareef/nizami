@@ -126,19 +126,16 @@ html{min-height:100%}html,body,button,input,select,a,div{touch-action:manipulati
 </div>
 <div class="card" data-t="1">
   <div class="s">الوجبة:</div><div class="tabs" id="mt"></div>
-  <div class="tabs"><button class="tb on" id="t1">بحث</button><button class="tb" id="t2">صورة</button><button class="tb" id="t3">يدوي</button><button class="tb" id="t4">باركود</button></div>
-  <div id="p1">
-    <input id="q" placeholder="ابحث عن صنف: رز، دجاج، زيت زيتون...">
-    <div class="res" id="res"></div>
-    <div id="sel" style="display:none;margin-top:10px">
-      <b id="sn"></b> <button class="g" id="fv"></button> <span class="s" id="s100"></span>
+  <div class="tabs"><button class="tb on" id="t2">صورة</button><button class="tb" id="t3">يدوي</button><button class="tb" id="t4">باركود</button></div>
+  <div id="p1" style="display:none">
+    <div id="sel" style="display:none">
+      <b id="sn"></b> <span class="s" id="s100"></span>
       <div class="row" style="margin-top:8px"><input id="g" type="number" inputmode="decimal" placeholder="الوزن بالغرام"><button id="add">أضف</button></div>
       <div class="chips" id="un"></div>
       <div class="s" id="pv" style="margin-top:8px"></div>
     </div>
-    <button class="o" id="cf" style="margin-top:10px;padding:10px;font-size:14px">+ صنف جديد (من الملصق)</button>
   </div>
-  <div id="p2" style="display:none">
+  <div id="p2">
     <div class="f"><input id="tx2" placeholder="اسم الأكل (اختياري)"><input id="gr2" type="number" inputmode="decimal" placeholder="غرام" style="width:100px"></div>
     <div class="f" id="kr" style="display:none"><input id="ki" type="password" placeholder="مفتاح Gemini (يبدأ بـ AIza)"><button id="ks" style="white-space:nowrap">حفظ</button><button id="kt" class="o" style="white-space:nowrap">اختبار</button></div>
     <div class="f"><button id="cam" style="flex:1">صوّر</button><button id="gal" style="flex:1">استديو</button></div>
@@ -157,6 +154,7 @@ html{min-height:100%}html,body,button,input,select,a,div{touch-action:manipulati
     <div class="f"><input id="mg" type="number" inputmode="decimal" placeholder="غرام (اختياري)"><input id="mk" type="number" inputmode="decimal" placeholder="سعرات"></div>
     <div class="f"><input id="mp" type="number" inputmode="decimal" placeholder="بروتين"><input id="mc" type="number" inputmode="decimal" placeholder="كارب"><input id="mf" type="number" inputmode="decimal" placeholder="دهون"></div>
     <button id="madd" style="width:100%;margin-top:10px">أضف</button>
+    <button class="o" id="cf" style="margin-top:10px;padding:10px;font-size:14px;width:100%">+ صنف جديد (من الملصق)</button>
   </div>
 </div>
 
@@ -180,7 +178,7 @@ html{min-height:100%}html,body,button,input,select,a,div{touch-action:manipulati
   <button class="g" id="imp">استرجاع نسخة</button>
   <input type="file" id="impf" accept=".json" hidden>
 </div>
-<div class="s" data-t="3" style="padding:0 4px 20px">البحث والإدخال اليدوي بيشتغلوا بدون إنترنت. الصورة بتحتاج إنترنت ومفتاح Gemini. القيم لكل 100 غرام حسب جداول تركيب الأغذية (USDA) وهي متوسطات. الأصناف المطبوخة ممكن تختلف حسب طريقة الطبخ، والمنتجات الجاهزة الأدق منها قيم الملصق.</div>
+<div class="s" data-t="3" style="padding:0 4px 20px">الإدخال اليدوي بيشتغل بدون إنترنت. الصورة بتحتاج إنترنت ومفتاح Gemini. القيم لكل 100 غرام حسب جداول تركيب الأغذية (USDA) وهي متوسطات. الأصناف المطبوخة ممكن تختلف حسب طريقة الطبخ، والمنتجات الجاهزة الأدق منها قيم الملصق.</div>
 
 <div id="wo" data-t="4"></div>
 <div id="pr" data-t="5"></div>
@@ -323,15 +321,6 @@ function week(){
   $('rs').textContent=tx
 }
 function norm(t){return t.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[\u064B-\u0652]/g,'').toLowerCase()}
-function search(){
-  var q=norm($('q').value.trim()),R=$('res');R.textContent='';
-  var L=q?all().filter(function(f){return norm(f[0]).indexOf(q)>=0}):FV.concat(RC.filter(function(x){return FV.indexOf(x)<0})).slice(0,12).map(function(n){return all().filter(function(f){return f[0]===n})[0]}).filter(Boolean);
-  L.slice(0,40).forEach(function(f){
-    var d=document.createElement('div'),a=document.createElement('span'),b=document.createElement('span');
-    a.textContent=(FV.indexOf(f[0])>=0?'★ ':'')+f[0];b.className='s';b.textContent=f[1]+' سعرة/100غ';
-    d.appendChild(a);d.appendChild(b);d.onclick=function(){pick(f)};R.appendChild(d)});
-  if(!L.length&&q)R.textContent='ما لقيت الصنف. أضفه بزر "صنف جديد".'
-}
 function pick(f){
   cur=f;$('sel').style.display='block';$('sn').textContent=f[0];fvui();
   $('s100').textContent='لكل 100 غ: '+f[1]+' سعرة، ب '+f[2]+' ك '+f[3]+' د '+f[4];
@@ -342,14 +331,14 @@ function pick(f){
 }
 function calc(f,g){var x=g/100;return{n:f[0],g:g,k:f[1]*x,p:f[2]*x,c:f[3]*x,f:f[4]*x,t:now2()}}
 function prev(){var g=parseFloat($('g').value)||0;$('pv').textContent=g>0&&cur?'= '+fmt(calc(cur,g)):''}
-$('q').oninput=search;$('g').oninput=prev;
+$('g').oninput=prev;
 $('add').onclick=function(){
   var g=parseFloat($('g').value);if(!cur||!(g>0))return;
-  RC=[cur[0]].concat(RC.filter(function(x){return x!==cur[0]})).slice(0,8);add(calc(cur,g));$('sel').style.display='none';$('g').value='';cur=null;$('q').value='';search()
+  RC=[cur[0]].concat(RC.filter(function(x){return x!==cur[0]})).slice(0,8);add(calc(cur,g));$('sel').style.display='none';$('g').value='';cur=null;tab(2)
 };
 function nums(v,n){var q=v.split(/[,،]\s*/);if(q.length<n)return null;var x=q.slice(1,n).map(Number);return x.some(function(y){return isNaN(y)||y<0})?null:[q[0]].concat(x)}
-$('cf').onclick=function(){dlg('صنف جديد (القيم لكل 100 غرام من الملصق)',[['الاسم',''],['سعرات','','number'],['بروتين','','number'],['كارب','','number'],['دهون','','number']],function(v){var n=v.slice(1).map(Number);if(!v[0]||n.some(function(x){return isNaN(x)||x<0})||!(n[0]>0)){tst('اكتب الاسم والسعرات، والباقي أرقام.');return false}CF.unshift([v[0],n[0],n[1],n[2],n[3],'',0]);save();$('q').value=v[0];search();pick(CF[0])})};
-$('myf').onclick=function(){if(!CF.length){tst('ما عندك أصناف مضافة بعد.');return}dlg('أصنافي',[[CF.map(function(f,i){return (i+1)+'. '+f[0]}).join('\n')+'\n\nرقم الصنف لحذفه:','','number']],function(v){var i=parseInt(v[0])-1;if(!CF[i]){tst('رقم غير صحيح.');return false}CF.splice(i,1);save();search()})};
+$('cf').onclick=function(){dlg('صنف جديد (القيم لكل 100 غرام من الملصق)',[['الاسم',''],['سعرات','','number'],['بروتين','','number'],['كارب','','number'],['دهون','','number']],function(v){var n=v.slice(1).map(Number);if(!v[0]||n.some(function(x){return isNaN(x)||x<0})||!(n[0]>0)){tst('اكتب الاسم والسعرات، والباقي أرقام.');return false}CF.unshift([v[0],n[0],n[1],n[2],n[3],'',0]);save();tab(1);pick(CF[0])})};
+$('myf').onclick=function(){if(!CF.length){tst('ما عندك أصناف مضافة بعد.');return}dlg('أصنافي',[[CF.map(function(f,i){return (i+1)+'. '+f[0]}).join('\n')+'\n\nرقم الصنف لحذفه:','','number']],function(v){var i=parseInt(v[0])-1;if(!CF[i]){tst('رقم غير صحيح.');return false}CF.splice(i,1);save()})};
 $('tdy').onclick=function(){day=new Date();render()};
 $('prev').onclick=function(){day=new Date(day.getTime()+864e5);render()};
 $('next').onclick=function(){day=new Date(day.getTime()-864e5);render()};
@@ -362,19 +351,22 @@ $('imp').onclick=function(){$('impf').click()};
 $('impf').onchange=function(e){
   var f=e.target.files[0];if(!f)return;var r=new FileReader();
   r.onload=function(){try{var o=JSON.parse(r.result);
-    if(o.D&&o.G)dlg('استبدال البيانات الحالية بالنسخة؟',[],function(){D=o.D;G=o.G;CF=o.CF||[];W=o.W||{};P=o.P||null;WT=o.WT||{};FV=o.FV||[];RC=o.RC||[];SM=o.SM||[];RS=o.RS||RS;if(o.WO)WO=o.WO;if(o.WD)WD=o.WD;if(o.WH)WH=o.WH;if(o.WS)WS=o.WS;if(o.WSCH)WSCH=o.WSCH;if(o.MD){MD=o.MD;MLOG=o.MLOG||{};svM()}if(o.PR){PR=o.PR;PL=o.PL||null;PM=o.PM||0;svP()}if(o.ST){ST=o.ST;SG=+o.SG||SG;saveST()}if(o.RSX){RSX=o.RSX;try{localStorage.setItem('cal_rsx',JSON.stringify(RSX))}catch(e){}}if(o.EQP){EQP=o.EQP;try{localStorage.setItem('cal_eq',JSON.stringify(EQP))}catch(e){}}saveW();save();render();search();plan_ui()});else tst('الملف غير صالح.')}catch(x){alert('الملف غير صالح.')}};
+    if(o.D&&o.G)dlg('استبدال البيانات الحالية بالنسخة؟',[],function(){D=o.D;G=o.G;CF=o.CF||[];W=o.W||{};P=o.P||null;WT=o.WT||{};FV=o.FV||[];RC=o.RC||[];SM=o.SM||[];RS=o.RS||RS;if(o.WO)WO=o.WO;if(o.WD)WD=o.WD;if(o.WH)WH=o.WH;if(o.WS)WS=o.WS;if(o.WSCH)WSCH=o.WSCH;if(o.MD){MD=o.MD;MLOG=o.MLOG||{};svM()}if(o.PR){PR=o.PR;PL=o.PL||null;PM=o.PM||0;svP()}if(o.ST){ST=o.ST;SG=+o.SG||SG;saveST()}if(o.RSX){RSX=o.RSX;try{localStorage.setItem('cal_rsx',JSON.stringify(RSX))}catch(e){}}if(o.EQP){EQP=o.EQP;try{localStorage.setItem('cal_eq',JSON.stringify(EQP))}catch(e){}}saveW();save();render();plan_ui()});else tst('الملف غير صالح.')}catch(x){alert('الملف غير صالح.')}};
   r.readAsText(f);e.target.value=''
 };
 var ERR={},APR='أنت خبير تغذية متخصص بتقدير الوجبات من الصور، وبتعرف الأكل العربي والشرق أوسطي (مندي، منسف، مقلوبة، شاورما، فلافل، حمص، فتة، كبسة، مناقيش...) والأكل العالمي.\n'+
+'مهمتك تحديد الأصناف وأوزانها فقط، والتطبيق بيحسب السعرات من جدول USDA.\n'+
 'الخطوات:\n'+
 '1) حدّد كل صنف ظاهر بالصورة بشكل منفصل (الرز لحاله، اللحم لحاله، الخبز، السلطة، الصوص، المشروب...). لا تدمج الأصناف.\n'+
-'2) قدّر وزن كل صنف بالغرام كما هو بالصورة (مطبوخ وجاهز للأكل). استخدم مراجع الحجم: الصحن العادي قطره ~25 سم، الملعقة الكبيرة ~15 غ، الكوب ~240 مل، الكف ~ 100 غ لحم مطبوخ، رغيف الخبز العربي ~60-90 غ.\n'+
-'3) احسب سعرات وماكروز كل صنف حسب وزنه من قيم USDA للأكل المطبوخ (مش النيء)، وللأكلات العربية استخدم قيم واقعية للوصفات الشائعة.\n'+
-'4) أضف الزيت والسمن والزبدة والمايونيز والصلصات والسكر المخفي اللي الأكل بيتحضر فيها عادةً (مثلاً الرز المطبوخ بالسمن، الأكل المقلي، السلطة بزيت). لا تقلل ولا تبالغ.\n'+
-'5) لا تحسب الأواني ولا الديكور، فقط الأكل والمشروبات الظاهرة. إذا الصورة ما فيها أكل، رجّع items فاضية.\n'+
+'2) قدّر وزن كل صنف بالغرام كما هو بالصورة، وهو مطبوخ وجاهز للأكل. وزن اللحم والدجاج لازم يكون الأكل الصافي بدون عظم (إذا في عظم قدّر نسبته واطرحها). استخدم مراجع الحجم: الصحن العادي قطره ~25 سم، الملعقة الكبيرة ~15 غ، الكوب ~240 مل، الكف ~100 غ لحم مطبوخ، رغيف الخبز العربي ~60-90 غ.\n'+
+'3) الزيت والسمن والزبدة والمايونيز والصلصات والسكر اللي الأكل بيتحضر فيها عادةً (مثلاً الرز المطبوخ بالسمن، الأكل المقلي، السلطة بزيت) اكتبها كأصناف مستقلة بوزنها. لا تقلل ولا تبالغ.\n'+
+'4) لكل صنف شوف إذا موجود بقائمة الجدول تحت. إذا موجود اكتب اسمه بالضبط (حرفياً من القائمة) بحقل db، ولا تكتب سعرات. اختر النسخة المطابقة (مطبوخ مش نيء). إذا مش موجود خلّي db فاضي ("") وقدّر k وp وc وf للكمية الفعلية.\n'+
+'5) لا تحسب الأواني ولا الديكور. إذا الصورة ما فيها أكل، رجّع items فاضية.\n'+
 'أجب بـ JSON فقط بدون أي نص ثاني، بهالشكل بالضبط:\n'+
-'{"items":[{"n":"اسم الصنف بالعربي","g":وزن_بالغرام,"k":سعرات,"p":بروتين_غ,"c":كارب_غ,"f":دهون_غ}],"conf":"high أو medium أو low"}\n'+
-'كل الأرقام للكمية الفعلية المعروضة بالصورة (مش لكل 100 غرام). السعرات لازم تتطابق تقريباً مع 4×بروتين + 4×كارب + 9×دهون.';
+'{"items":[{"n":"اسم الصنف بالعربي","db":"الاسم من القائمة أو فاضي","g":وزن_بالغرام,"k":سعرات,"p":بروتين_غ,"c":كارب_غ,"f":دهون_غ}],"conf":"high أو medium أو low"}\n'+
+'k وp وc وf مطلوبة فقط إذا db فاضي، وبتكون للكمية الفعلية (مش لكل 100 غرام) وبتتطابق تقريباً مع 4×بروتين + 4×كارب + 9×دهون.';
+function dbList(){return all().map(function(f){return f[0]}).join(' | ')}
+function dbFind(n){if(!n)return null;var L=all(),i;for(i=0;i<L.length;i++)if(L[i][0]===n)return L[i];var q=norm(String(n).trim());for(i=0;i<L.length;i++)if(norm(L[i][0])===q)return L[i];return null}
 function jparse(t){
   t=String(t||'').replace(/```(?:json)?/gi,'');
   var a=t.indexOf('{'),b=t.lastIndexOf('}');if(a<0||b<=a)return null;
@@ -384,22 +376,25 @@ function jparse(t){
 function nn(x){x=parseFloat(ln(String(x==null?'':x)).replace(',','.'));return isFinite(x)&&x>0?x:0}
 function mealFrom(r,g,h){
   var it=Array.isArray(r.items)?r.items:(r.k!=null?[{n:r.n,g:r.g,k:r.k,p:r.p,c:r.c,f:r.f}]:[]),out=[];
-  it.forEach(function(x){
-    var p=nn(x.p),c=nn(x.c),f=nn(x.f),k=nn(x.k),mk=4*p+4*c+9*f;
-    if(mk>0&&(!k||Math.abs(k-mk)/mk>.15))k=mk;
-    else if(!mk&&k){/* سعرات بدون ماكروز: نتركها كما هي */}
-    if(k>0)out.push({n:String(x.n||'صنف').trim(),g:nn(x.g),k:k,p:p,c:c,f:f})
+  it.forEach(function(x){var d=dbFind(x.db),w=nn(x.g);
+    if(d&&w>0)out.push({n:String(x.n||d[0]).trim(),g:w,d:d,src:1,k:0,p:0,c:0,f:0});
+    else{var p=nn(x.p),c=nn(x.c),f=nn(x.f),k=nn(x.k),mk=4*p+4*c+9*f;
+      if(mk>0&&(!k||Math.abs(k-mk)/mk>.15))k=mk;
+      if(k>0)out.push({n:String(x.n||'صنف').trim(),g:w,src:0,k:k,p:p,c:c,f:f})}
   });
   if(!out.length)return null;
   var sg=0;out.forEach(function(x){sg+=x.g});
-  if(g>0&&sg>0&&Math.abs(sg-g)/g>.03){var s=g/sg;out.forEach(function(x){x.g*=s;x.k*=s;x.p*=s;x.c*=s;x.f*=s})}
+  var s=(g>0&&sg>0&&Math.abs(sg-g)/g>.03)?g/sg:1;
+  out.forEach(function(x){x.g*=s;
+    if(x.src){var q=x.g/100;x.k=x.d[1]*q;x.p=x.d[2]*q;x.c=x.d[3]*q;x.f=x.d[4]*q}
+    else if(s!==1){x.k*=s;x.p*=s;x.c*=s;x.f*=s}});
   var T={g:0,k:0,p:0,c:0,f:0};out.forEach(function(x){T.g+=x.g;T.k+=x.k;T.p+=x.p;T.c+=x.c;T.f+=x.f});
   T.g=g>0?g:(T.g>0?Math.round(T.g):0);
   T.n=h||out.map(function(x){return x.n+(x.g>0?' '+Math.round(x.g)+'غ':'')}).join(' + ');
   T.items=out;T.low=r.conf==='low';return T
 }
-function tab(n){[1,2,3,4].forEach(function(i){$('p'+i).style.display=i===n?'':'none';$('t'+i).className='tb'+(i===n?' on':'')})}
-[1,2,3,4].forEach(function(i){$('t'+i).onclick=function(){tab(i)}});
+function tab(n){[1,2,3,4].forEach(function(i){$('p'+i).style.display=i===n?'':'none';var b=$('t'+i);if(b)b.className='tb'+(i===n?' on':'')})}
+[2,3,4].forEach(function(i){$('t'+i).onclick=function(){tab(i)}});
 function num(id){var v=parseFloat($(id).value);return isNaN(v)?0:v}
 $('madd').onclick=function(){
   var p=num('mp'),c=num('mc'),f=num('mf'),k=num('mk');
@@ -414,35 +409,35 @@ function akey(){try{return localStorage.getItem('cal_key')||''}catch(e){return '
 function b64(b){return new Promise(function(r){var f=new FileReader();f.onload=function(){r(String(f.result).split(',')[1])};f.readAsDataURL(b)})}
 function shrink(f){return new Promise(function(res,rej){
   var im=new Image(),u=URL.createObjectURL(f);
-  im.onload=function(){var s=Math.min(1,1024/Math.max(im.width,im.height)),c=document.createElement('canvas');
+  im.onload=function(){var s=Math.min(1,768/Math.max(im.width,im.height)),c=document.createElement('canvas');
     c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
-    URL.revokeObjectURL(u);c.toBlob(function(b){b?res(b):rej()},'image/jpeg',.8)};
+    URL.revokeObjectURL(u);c.toBlob(function(b){b?res(b):rej()},'image/jpeg',.75)};
   im.onerror=rej;im.src=u})}
-function fx(u,o){var c=new AbortController(),t=setTimeout(function(){c.abort()},25000);o.signal=c.signal;return fetch(u,o).finally(function(){clearTimeout(t)})}
+function fx(u,o){var c=new AbortController(),t=setTimeout(function(){c.abort()},18000);o.signal=c.signal;return fetch(u,o).finally(function(){clearTimeout(t)})}
 function slp(ms){return new Promise(function(r){setTimeout(r,ms)})}
 async function gem(parts){
   var k=akey();if(!k){msg('أولاً الصق مفتاح Gemini المجاني بالخانة فوق (من aistudio.google.com) واضغط حفظ.');$('kr').style.display='';throw ERR}
-  var M=localStorage.getItem('cal_model')||'gemini-flash-latest',ms=[M];
-  ['gemini-2.5-flash','gemini-flash-lite-latest','gemini-2.5-flash-lite'].forEach(function(x){if(ms.indexOf(x)<0)ms.push(x)});
-  var gb=JSON.stringify({contents:[{role:'user',parts:parts}],generationConfig:{responseMimeType:'application/json',temperature:.2}}),busy=0,quota=0,tmo=0,last='';
+  var M=localStorage.getItem('cal_model')||'gemini-2.5-flash',ms=[M];
+  ['gemini-2.5-flash-lite','gemini-flash-lite-latest','gemini-2.5-flash'].forEach(function(x){if(ms.indexOf(x)<0)ms.push(x)});
+  var gc=function(m){var c={responseMimeType:'application/json',temperature:.2,maxOutputTokens:1500};if(/2\.5-flash(?!-lite)/.test(m))c.thinkingConfig={thinkingBudget:0};return JSON.stringify({contents:[{role:'user',parts:parts}],generationConfig:c})},busy=0,quota=0,tmo=0,last='';
   for(var i=0;i<ms.length;i++){
     var gu='https://generativelanguage.googleapis.com/v1beta/models/'+ms[i]+':generateContent';
     for(var t=0;t<2;t++){
       msg(i||t?'النموذج مشغول، عم أجرّب مرة ثانية ('+(i*2+t+1)+'/'+ms.length*2+')...':'عم أقرأ الصورة...');
       var r,j;
-      try{try{r=await fx(gu,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':k},body:gb})}
-        catch(e1){if(e1&&e1.name==='AbortError')throw e1;r=await fx(gu+'?key='+encodeURIComponent(k),{method:'POST',headers:{'content-type':'application/json'},body:gb})}
-        j=await r.json()}catch(e2){if(e2&&e2.name==='AbortError'){last='انتهت المهلة';tmo++;break}last=e2&&e2.message||'network';await slp(1500);continue}
+      try{try{r=await fx(gu,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':k},body:gc(ms[i])})}
+        catch(e1){if(e1&&e1.name==='AbortError')throw e1;r=await fx(gu+'?key='+encodeURIComponent(k),{method:'POST',headers:{'content-type':'application/json'},body:gc(ms[i])})}
+        j=await r.json()}catch(e2){if(e2&&e2.name==='AbortError'){last='انتهت المهلة';tmo++;break}last=e2&&e2.message||'network';await slp(700);continue}
       if((r.status===400||r.status===403)&&/api key|api_key|permission/i.test(JSON.stringify(j))){localStorage.removeItem('cal_key');msg('المفتاح غير صحيح. الصقه من جديد واضغط حفظ.');$('kr').style.display='';throw ERR}
       if(r.ok){var c=(j.candidates||[])[0],x=((c&&c.content&&c.content.parts)||[]).map(function(p){return p.text||''}).join('');if(x)return x;last='رد فاضي';break}
       if(r.status===429){quota++;break}
       if(r.status===404){last='النموذج '+ms[i]+' غير موجود';break}
-      if(r.status===503||r.status===500||r.status===502||r.status===504||/high demand|overloaded|unavailable/i.test(JSON.stringify(j))){busy++;last='busy';await slp(1500+t*1500);continue}
+      if(r.status===503||r.status===500||r.status===502||r.status===504||/high demand|overloaded|unavailable/i.test(JSON.stringify(j))){busy++;last='busy';await slp(700+t*700);continue}
       throw new Error((j.error&&j.error.message)||'api '+r.status)
     }
   }
   if(tmo&&!busy){msg('الاتصال بـ Google بطيء أو معلّق. تأكد من النت (وطفّي VPN إذا شغّال) وجرّب مرة ثانية.');throw ERR}
-  if(busy){msg('سيرفرات Google مشغولة هلأ (ضغط مؤقت). جرّب بعد دقيقة أو دقيقتين، أو استخدم البحث أو الإدخال اليدوي.');throw ERR}
+  if(busy){msg('سيرفرات Google مشغولة هلأ (ضغط مؤقت). جرّب بعد دقيقة أو دقيقتين، أو استخدم الإدخال اليدوي أو الباركود.');throw ERR}
   if(quota){msg('خلصت الحصة المجانية أو الطلبات كتيرة. جرب بعد شوي.');throw ERR}
   throw new Error(last||'api')
 }
@@ -450,15 +445,15 @@ async function photo(f){
   var st=$('st');st.textContent='عم أقرأ الصورة...';$('cam').disabled=$('gal').disabled=true;
   try{
     var g=num('gr2'),h=$('tx2').value.trim();
-    var p=APR+(g?'\nالوزن الكلي المقاس لكل الأكل بالصورة: '+g+' غرام. وزّعه على الأصناف بحيث مجموع أوزانها = '+g+' غرام بالضبط، وحسب السعرات على هالأوزان.':'\nما في وزن مقاس، قدّر الأوزان من الصورة بالمراجع.')+(h?'\nالمستخدم بيقول إن الأكل: '+h+'.':'');
+    var p=APR+'\nقائمة أصناف الجدول: '+dbList()+'\n'+(g?'\nالوزن الكلي المقاس لكل الأكل بالصورة: '+g+' غرام. وزّعه على الأصناف بحيث مجموع أوزانها = '+g+' غرام بالضبط، وحسب السعرات على هالأوزان.':'\nما في وزن مقاس، قدّر الأوزان من الصورة بالمراجع.')+(h?'\nالمستخدم بيقول إن الأكل: '+h+'.':'');
     var t=await gem([{inline_data:{mime_type:'image/jpeg',data:await b64(await shrink(f))}},{text:p}]);
     var r=jparse(t),T=r&&mealFrom(r,g,h);
     if(!T)throw new Error(r&&Array.isArray(r.items)&&!r.items.length?'ما لقيت أكل بالصورة':'رد غير مفهوم');
     $('mn').value=T.n;$('mg').value=T.g?Math.round(T.g):'';$('mk').value=Math.round(T.k);
     $('mp').value=r1(T.p);$('mc').value=r1(T.c);$('mf').value=r1(T.f);
-    $('mnote').textContent='تقدير بالذكاء الاصطناعي'+(T.low?' (الصورة مش واضحة، الثقة قليلة)':'')+'. التفصيل: '+T.items.map(function(x){return x.n+(x.g>0?' ~'+Math.round(x.g)+'غ':'')+' = '+Math.round(x.k)+' سعرة'}).join(' · ')+'. راجع الأرقام وعدّلها قبل ما تضيف.';
+    $('mnote').textContent='تقدير بالذكاء الاصطناعي'+(T.low?' (الصورة مش واضحة، الثقة قليلة)':'')+'. التفصيل: '+T.items.map(function(x){return x.n+(x.g>0?' ~'+Math.round(x.g)+'غ':'')+' = '+Math.round(x.k)+' سعرة'+(x.src?' (جدول)':' (تقدير)')}).join(' · ')+'. راجع الأرقام وعدّلها قبل ما تضيف.';
     st.textContent='الذكاء الاصطناعي بيقدّر الأكل من الصورة. اكتب الوزن بالغرام للدقة.';tab(3)
-  }catch(e){if(e!==ERR)st.textContent='ما قدرت أحسب من الصورة'+(e&&e.message?' ('+e.message+')':'')+'. تأكد من الإنترنت وجرب مرة ثانية، أو استخدم البحث.'}
+  }catch(e){if(e!==ERR)st.textContent='ما قدرت أحسب من الصورة'+(e&&e.message?' ('+e.message+')':'')+'. تأكد من الإنترنت وجرب مرة ثانية، أو استخدم الإدخال اليدوي.'}
   $('cam').disabled=$('gal').disabled=false
 }
 $('cam').onclick=function(){$('fc').click()};$('gal').onclick=function(){$('fg').click()};
@@ -556,8 +551,7 @@ function editM(m){dlg('تعديل الوجبة',[['الاسم',m.n],['الكمي
   if(same&&m.g>0&&ng>0){var q=ng/m.g;m.k*=q;m.p*=q;m.c*=q;m.f*=q}else{m.p=+v[3]||0;m.c=+v[4]||0;m.f=+v[5]||0;m.k=+v[2]||4*m.p+4*m.c+9*m.f}
   m.n=v[0]||m.n;m.g=ng;save();render()})}
 function mtui(){var b=$('mt');b.textContent='';['فطور','غداء','عشاء','سناك'].forEach(function(n,i){var x=document.createElement('button');x.className='tb'+(i===MT?' on':'');x.textContent=n;x.onclick=function(){MT=i;mtui()};b.appendChild(x)})}
-function fvui(){if(cur)$('fv').textContent=(FV.indexOf(cur[0])>=0?'★':'☆')+' مفضّل'}
-$('fv').onclick=function(){if(!cur)return;var i=FV.indexOf(cur[0]);if(i>=0)FV.splice(i,1);else FV.unshift(cur[0]);save();fvui();search()};
+function fvui(){}
 function water(){var c=WT[key()]||0,g=P&&P.w?Math.ceil(P.w*35/250):8;$('wtx').textContent=c+' كوب ('+c*250+' مل) من '+g+' أكواب';$('wbar').style.width=Math.min(100,c/g*100)+'%';dsum()}
 $('wp').onclick=function(){WT[key()]=(WT[key()]||0)+1;save();water()};
 $('wm').onclick=function(){WT[key()]=Math.max(0,(WT[key()]||0)-1);save();water()};
@@ -584,7 +578,7 @@ async function look(c){
     var p=j.product,n=p.nutriments||{},k=+n['energy-kcal_100g'];
     if(!(k>0)){$('bst').textContent='المنتج موجود بس بدون قيم غذائية.';return}
     var sv=+p.serving_quantity||0,f=[(p.product_name_ar||p.product_name||'منتج')+(p.brands?' - '+p.brands.split(',')[0]:''),k,+n.proteins_100g||0,+n.carbohydrates_100g||0,+n.fat_100g||0,sv?'حصة':'',sv];
-    if(!CF.some(function(x){return x[0]===f[0]}))CF.unshift(f);save();$('bst').textContent='لقيته. اكتب الكمية بالغرام.';tab(1);$('q').value=f[0];search();pick(f)
+    if(!CF.some(function(x){return x[0]===f[0]}))CF.unshift(f);save();$('bst').textContent='لقيته. اكتب الكمية بالغرام.';tab(1);pick(f)
   }catch(x){$('bst').textContent='ما قدرت أوصل للقاعدة. تأكد من الإنترنت.'}}
 $('bgo').onclick=function(){look($('bc').value.trim())};
 function loadZX(){return new Promise(function(res,rej){if(window.ZXing)return res();var sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)})}
@@ -1269,7 +1263,7 @@ setInterval(function(){var d=new Date(),z=function(n){return('0'+n).slice(-2)},t
     try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}
     if(document.body.dataset.tab==='6')mrender()})},15000);
 
-render();search();plan_ui();wlk();
+render();plan_ui();wlk();
 
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 try{var bk=+localStorage.getItem('cal_bk')||0;if(Object.keys(D).length>=3&&Date.now()-bk>7*864e5)setTimeout(function(){atoast('احفظ نسخة من بياناتك','حفظ',function(){$('exp').click()},9000)},1500)}catch(e){}
