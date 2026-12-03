@@ -787,7 +787,8 @@ function u8(b){b=b.replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';v
 function pItems(){var o=[],now=Date.now(),P5=[['f','الفجر'],['d','الظهر'],['a','العصر'],['g','المغرب'],['i','العشاء']],NM=['فطورك','غداءك','عشاءك'],t0=new Date();
   function at(d,h,m){return new Date(d.getFullYear(),d.getMonth(),d.getDate(),h,m).getTime()}
   for(var i=0;i<10;i++){var d=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+i,12);
-    if(PL){var T=ptimes(d,PL.la,PL.lo,PM);P5.forEach(function(p){var m=Math.round(T[p[0]]*60)%1440,a=at(d,Math.floor(m/60),m%60);if(a>now)o.push({at:a,title:'🕌 أذان '+p[1],body:'حان وقت صلاة '+p[1]})})}
+    if(PL){var T=ptimes(d,PL.la,PL.lo,PM);P5.forEach(function(p){var m=Math.round(T[p[0]]*60)%1440,a=at(d,Math.floor(m/60),m%60);var dn=(PR[key(d)]||{})[p[0]];if(a>now)o.push({at:a,title:'🕌 أذان '+p[1],body:'حان وقت صلاة '+p[1]});if(!dn){var NX={f:'s',d:'a',a:'g',g:'i'},en,q;if(NX[p[0]]){q=Math.round(T[NX[p[0]]]*60)%1440;en=at(d,Math.floor(q/60),q%60)}else en=a+3*36e5;
+      for(var mm=30;a+mm*6e4<en-3e5;mm+=30){var b=a+mm*6e4,w=mm<60?'نص ساعة':(mm%60?Math.floor(mm/60)+' ساعة ونص':(mm===60?'ساعة':mm===120?'ساعتين':mm/60+' ساعات'));if(b>now)o.push({at:b,title:'🕌 صلّيت '+p[1]+'؟',body:'مرّ '+w+' على أذان '+p[1]+'. قوم صلّي.'})}}})}
     mdoses(d).forEach(function(x){var q=x.t.split(':'),a=at(d,+q[0],+q[1]);if(a>now)o.push({at:a,title:'💊 وقت دواءك',body:x.m.n+(x.m.dose?' · '+x.m.dose:'')+(x.m.note?' · '+x.m.note:'')})});
     (RS||[]).forEach(function(v,j){if(!v)return;var q=String(v).split(':'),a=at(d,+q[0],+q[1]);if(a>now)o.push({at:a,title:'🍽️ سجّلي '+NM[j],body:'خذي دقيقة وسجّلي أكلك بنظامي'})})}
   return o}
