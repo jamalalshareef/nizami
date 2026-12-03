@@ -130,7 +130,7 @@ html{min-height:100%}html,body,button,input,select,a,div{touch-action:manipulati
   <div id="p1" style="display:none">
     <div id="sel" style="display:none">
       <b id="sn"></b> <span class="s" id="s100"></span>
-      <div class="row" style="margin-top:8px"><input id="g" type="number" inputmode="decimal" placeholder="الوزن بالغرام"><button id="add">أضف</button></div>
+      <div class="row" style="margin-top:8px"><input id="g" type="number" inputmode="decimal" placeholder="الوزن بالغرام"><button id="add">أضف</button><button class="o" id="scl">إلغاء</button></div>
       <div class="chips" id="un"></div>
       <div class="s" id="pv" style="margin-top:8px"></div>
     </div>
@@ -153,7 +153,7 @@ html{min-height:100%}html,body,button,input,select,a,div{touch-action:manipulati
     <input id="mn" placeholder="الاسم">
     <div class="f"><input id="mg" type="number" inputmode="decimal" placeholder="غرام (اختياري)"><input id="mk" type="number" inputmode="decimal" placeholder="سعرات"></div>
     <div class="f"><input id="mp" type="number" inputmode="decimal" placeholder="بروتين"><input id="mc" type="number" inputmode="decimal" placeholder="كارب"><input id="mf" type="number" inputmode="decimal" placeholder="دهون"></div>
-    <button id="madd" style="width:100%;margin-top:10px">أضف</button>
+    <div class="f" style="margin-top:10px"><button id="madd" style="flex:2">أضف</button><button class="o" id="mcl" style="flex:1">إلغاء</button></div>
     <button class="o" id="cf" style="margin-top:10px;padding:10px;font-size:14px;width:100%">+ صنف جديد (من الملصق)</button>
   </div>
 </div>
@@ -404,6 +404,9 @@ $('madd').onclick=function(){
   ['mn','mg','mk','mp','mc','mf'].forEach(function(i){$(i).value=''});
   $('mnote').textContent='تمت الإضافة. أدخل القيم للكمية كاملة اللي أكلتها.'
 };
+var MNOTE0='أدخل القيم للكمية كاملة اللي أكلتها. إذا تركت السعرات فاضية بتنحسب من البروتين والكارب والدهون.';
+$('mcl').onclick=function(){['mn','mg','mk','mp','mc','mf'].forEach(function(i){$(i).value=''});$('mnote').textContent=MNOTE0;tab(2)};
+$('scl').onclick=function(){$('sel').style.display='none';$('g').value='';cur=null;tab(2)};
 function msg(t){$('st').textContent=t}
 function akey(){try{return localStorage.getItem('cal_key')||''}catch(e){return ''}}
 function b64(b){return new Promise(function(r){var f=new FileReader();f.onload=function(){r(String(f.result).split(',')[1])};f.readAsDataURL(b)})}
@@ -775,12 +778,22 @@ function e1(w,r){return w>0&&r>0?w*(1+Math.min(r,30)/30):0}
 var ST={},SG=8000;
 try{ST=JSON.parse(localStorage.getItem('cal_st')||'{}')||{};SG=+localStorage.getItem('cal_sg')||8000}catch(e){}
 function saveST(){try{localStorage.setItem('cal_st',JSON.stringify(ST));localStorage.setItem('cal_sg',SG)}catch(e){}}
+var NT='';try{NT=localStorage.getItem('cal_nt')||''}catch(e){}
+function ntSync(){if(!NT)return;var ac=new AbortController(),tm=setTimeout(function(){ac.abort()},12000);
+  fetch('https://ntfy.sh/'+NT+'/json?poll=1&since=all',{signal:ac.signal}).then(function(r){return r.ok?r.text():''}).then(function(t){var ch=false;
+    String(t).split('\n').forEach(function(l){try{var m=JSON.parse(l);if(m.event!=='message')return;var x=ln(String(m.message||'')).trim(),mt=x.match(/^(\d{4})-(\d{1,2})-(\d{1,2})\D+(\d+)$/),d,n;
+      if(mt){d=+mt[1]+'-'+(+mt[2])+'-'+(+mt[3]);n=+mt[4]}else if(/^\d+$/.test(x)){d=key(new Date(m.time*1000));n=+x}else return;
+      if(n>=0&&n<=100000&&ST[d]!==n){ST[d]=n;ch=true}}catch(e){}});
+    if(ch){saveST();render()}}).catch(function(){}).then(function(){clearTimeout(tm)})}
+function ntDlg(){var rnd='nizami-'+Math.random().toString(36).slice(2,8)+Math.random().toString(36).slice(2,8);
+  dlg('ربط الخطوات تلقائياً',[['الآيفون بيبعت خطواتك لكود سري، والتطبيق بيجيبها لما تفتحيه.\n\nالإعداد مرة وحدة بتطبيق الاختصارات (Shortcuts):\n1) أتمتة ← جديدة ← وقت اليوم. سوّي أكتر من وحدة (مثلاً 9 ص، 3 م، 9 م) وفعّلي "تشغيل فوراً".\n2) أضيفي الإجراءات بالترتيب: Find Health Samples (النوع: الخطوات، التاريخ: اليوم) ← Calculate Statistics (المجموع) ← Get Contents of URL.\n3) الرابط: https://ntfy.sh/ + الكود تحت، الطريقة POST، ونص الطلب (Request Body) = الرقم الناتج.\n\nملاحظات: الخدمة بتحتفظ بالرسائل 12 ساعة بس، فلا تتركي التطبيق أكتر من نص يوم بدون فتح. الكود هو الحماية الوحيدة فلا تشاركيه. لإلغاء الربط امسحي الكود.\n\nالكود:',NT||rnd]],function(v){var x=v[0].replace(/\s/g,'');if(x&&!/^[A-Za-z0-9_-]{8,64}$/.test(x)){tst('الكود حروف إنجليزية وأرقام، 8 خانات على الأقل.');return false}NT=x;try{localStorage.setItem('cal_nt',NT)}catch(e){}ntSync();render();tst(NT?'انربط. انسخي الكود لرابط الاختصار.':'انلغى الربط')})}
 function stcard(){
   var c=$('stc'),k=key(),n=ST[k]||0;c.textContent='';
   var h=el('div','row');h.style.justifyContent='space-between';h.appendChild(el('h3','','الخطوات'));
   var gb=el('button','g','الهدف '+SG);gb.style.cssText='padding:0 0 12px;font-size:13px';
   gb.onclick=function(){dlg('هدف الخطوات اليومي',[['',SG,'number']],function(v){var x=Math.round(+ln(v[0]));if(!(x>=1000&&x<=50000)){tst('اكتب رقم بين 1000 و 50000.');return false}SG=x;saveST();render()})};
-  h.appendChild(gb);c.appendChild(h);
+  var lb=el('button','g',NT?'ربط تلقائي ✓':'ربط تلقائي');lb.style.cssText='padding:0 0 12px;font-size:13px;margin-inline-start:auto;margin-inline-end:12px'+(NT?';color:#4ade80':'');lb.onclick=ntDlg;
+  h.appendChild(lb);h.appendChild(gb);c.appendChild(h);
   var r=el('div','row');r.style.cssText='justify-content:space-between;align-items:flex-end';
   var big=el('span','',n?n.toLocaleString('en-US'):'0');big.style.cssText='font-size:30px;font-weight:800;line-height:1';
   var bt=el('button','',n?'تعديل':'+ سجّل خطواتي');bt.style.cssText='padding:10px 16px;font-size:14px';if(!n){bt.style.background='var(--ac)';bt.style.color='#111';bt.style.border='0'}
@@ -859,6 +872,13 @@ function radk(c){var td=key(new Date()),k=PSEC,L=adl(k),sk=td+'|'+k;
       b.onclick=function(){if(dn)return;st[i]=cur+1;if(st[i]>=it[1]){try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}}svP();var y=scrollY;rpr();scrollTo(0,y)};cd.appendChild(b);
       if(cur>0){var rs=el('button','g','↺ إعادة');rs.style.cssText='width:100%;font-size:13px;padding:6px';rs.onclick=function(){st[i]=0;svP();var y=scrollY;rpr();scrollTo(0,y)};cd.appendChild(rs)}}
     c.appendChild(cd)})}
+function pics(){
+  if(!PL){tst('اختر مدينتك أول.');return}
+  var z=function(n){return('0'+n).slice(-2)},P5=[['f','الفجر'],['d','الظهر'],['a','العصر'],['g','المغرب'],['i','العشاء']],L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//calories//AR'],st=new Date();
+  for(var i=0;i<30;i++){var d=new Date(st.getFullYear(),st.getMonth(),st.getDate()+i,12),ds=d.getFullYear()+z(d.getMonth()+1)+z(d.getDate()),T=ptimes(d,PL.la,PL.lo,PM);
+    P5.forEach(function(p){var m=Math.round(T[p[0]]*60)%1440,t=z(Math.floor(m/60))+z(m%60)+'00';
+      L.push('BEGIN:VEVENT','UID:pray-'+ds+'-'+p[0]+'@calories','DTSTAMP:'+ds+'T000000','DTSTART:'+ds+'T'+t,'DTEND:'+ds+'T'+t,'SUMMARY:🕌 أذان '+p[1],'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:أذان '+p[1],'TRIGGER:PT0M','END:VALARM','END:VEVENT')})}
+  L.push('END:VCALENDAR');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar'}));a.download='prayer-reminders.ics';document.body.appendChild(a);a.click();a.remove()}
 function rpr(){var c=$('pr');c.textContent='';if(PSEC){radk(c);return}
   var td=key(new Date()),tp=PR[td]=PR[td]||{},cd=el('div','card'),h=el('div','row');h.style.justifyContent='space-between';
   h.appendChild(el('h3','','مواقيت الصلاة'+(PL?' · '+PL.n:'')));var cb=el('button','g',PL?'تغيير':'اختر مدينتك');cb.style.cssText='padding:0 0 12px;font-size:13px;color:var(--ac)';cb.onclick=cityDlg;h.appendChild(cb);cd.appendChild(h);
@@ -874,7 +894,8 @@ function rpr(){var c=$('pr');c.textContent='';if(PSEC){radk(c);return}
     var w=0;for(var i=0;i<7;i++){var q=PR[key(new Date(Date.now()-i*864e5))]||{};for(var z in q)w+=q[z]?1:0}
     var sm=el('div','s','صلّيت '+w+' من 35 صلاة هالأسبوع (علّم الصلاة بدائرة ✓)');sm.style.marginTop='10px';cd.appendChild(sm);
     var mb=el('button','g','طريقة الحساب: '+MTH[PM][0]);mb.style.cssText='padding:8px 0;font-size:13px';mb.onclick=function(){PM=(PM+1)%MTH.length;svP();rpr()};cd.appendChild(mb);
-    var nt=el('div','s','المواقيت محسوبة، قارنها بتقويم مسجدك أو الأوقاف عندكم.');nt.style.fontSize='12px';cd.appendChild(nt)}
+    var ib=el('button','','🔔 تنبيه الأذان بالتقويم (30 يوم)');ib.style.cssText='width:100%;margin-top:10px;font-size:14px';ib.onclick=pics;cd.appendChild(ib);
+    var nt=el('div','s','التنبيه بيجي من تطبيق التقويم حتى لو نظامي مسكّر. جدّديه كل شهر. المواقيت محسوبة، قارنها بتقويم مسجدك أو الأوقاف عندكم.');nt.style.cssText='font-size:12px;margin-top:8px;line-height:1.7';cd.appendChild(nt)}
   c.appendChild(cd);
   var g=el('div');g.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:10px';
   [['m','🌅'],['e','🌙'],['p','🤲'],['s','😴'],['d','📿'],['r','🕋']].forEach(function(x){var b=el('button'),p2=adprog(x[0]);b.appendChild(el('div','',x[1]+'  '+ADN[x[0]]));
@@ -900,7 +921,7 @@ function bsum(){var e=$('bsum'),b=Math.round(burnDay(key()));if(!b){e.style.disp
   bt.onclick=function(){EB=!EB;try{localStorage.setItem('cal_eb',EB?'1':'0')}catch(x){}render()};
   e.appendChild(t);e.appendChild(s2);e.appendChild(bt)}
 function wlk(){try{if(WA&&navigator.wakeLock&&!WL&&document.visibilityState==='visible'){navigator.wakeLock.request('screen').then(function(l){WL=l;l.addEventListener('release',function(){WL=null})}).catch(function(){})}else if(!WA&&WL){WL.release();WL=null}}catch(e){}}
-document.addEventListener('visibilitychange',wlk);
+document.addEventListener('visibilitychange',wlk);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')ntSync()});
 function tickT(){if(!TMR)return;var l=Math.ceil((TMR.end-Date.now())/1000);
   if(l<=0){var T=TMR;TMR=null;T.q.r=T.v;T.q.d=1;saveW();beep();rest(restFor(T.e));if(WA){var y=scrollY;wrender();scrollTo(0,y)}return}
   var b=$('tmb');if(b)b.textContent=fdur(l)}
@@ -1263,7 +1284,7 @@ setInterval(function(){var d=new Date(),z=function(n){return('0'+n).slice(-2)},t
     try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}
     if(document.body.dataset.tab==='6')mrender()})},15000);
 
-render();plan_ui();wlk();
+render();plan_ui();wlk();ntSync();
 
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 try{var bk=+localStorage.getItem('cal_bk')||0;if(Object.keys(D).length>=3&&Date.now()-bk>7*864e5)setTimeout(function(){atoast('احفظ نسخة من بياناتك','حفظ',function(){$('exp').click()},9000)},1500)}catch(e){}
