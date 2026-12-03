@@ -776,7 +776,7 @@ function fdur(s){s=Math.max(0,Math.floor(s));var h=Math.floor(s/3600),m=Math.flo
 function e1(w,r){return w>0&&r>0?w*(1+Math.min(r,30)/30):0}
 
 
-var ST={},SG=8000;
+var ST={},SG=8000,SB=false;try{SB=localStorage.getItem('cal_sb')==='1'}catch(e){}
 try{ST=JSON.parse(localStorage.getItem('cal_st')||'{}')||{};SG=+localStorage.getItem('cal_sg')||8000}catch(e){}
 function saveST(){try{localStorage.setItem('cal_st',JSON.stringify(ST));localStorage.setItem('cal_sg',SG)}catch(e){}}
 /* ---- إشعارات حقيقية (Web Push عبر سيرفر Cloudflare) ---- */
@@ -838,6 +838,9 @@ function stcard(){
   var sm=el('div','s',n>=SG?'🎉 وصلت لهدفك':(n?'باقي '+(SG-n).toLocaleString('en-US')+' خطوة':'ما سجّلت خطوات لهاليوم بعد.'));sm.style.marginTop='8px';
   if(n)sm.textContent+=' · ≈ '+(Math.round(n*0.0008*10)/10)+' كم · ≈ '+Math.round(n*bwNow()*0.00057)+' سعرة';
   c.appendChild(sm);
+  if(n){var sb=el('div','s',SB?'🔥 مضاف لميزانية اليوم: +'+stBurn(k)+' سعرة (نص حرق المشي، لأن خطتك أصلاً محسوبة على نشاطك).':'مش مضافة لميزانية اليوم. خطتك أصلاً محسوبة على نشاطك.');sb.style.marginTop='6px';c.appendChild(sb);
+    var sbb=el('button','o',SB?'شيلها من الميزانية':'أضف سعرات المشي للميزانية');sbb.style.cssText='margin-top:8px;padding:9px 14px;font-size:14px';
+    sbb.onclick=function(){SB=!SB;try{localStorage.setItem('cal_sb',SB?'1':'0')}catch(x){}render()};c.appendChild(sbb)}
   var wk=el('div','wk dense'),mx=SG,ds=[];wk.style.cssText='height:90px;margin-top:12px';
   for(var i=6;i>=0;i--){var d=new Date(day.getTime()-i*864e5),v=ST[key(d)]||0;ds.push([d,v]);if(v>mx)mx=v}
   ds.forEach(function(x){var b=el('div'),i2=el('i');i2.style.height=Math.max(2,x[1]/mx*52)+'px';if(x[1]>=SG)i2.style.background='#4ade80';
@@ -950,7 +953,8 @@ function bwNow(){var ks=Object.keys(W||{});if(ks.length){ks.sort(function(a,b){r
 function burnEst(du){return Math.round(4*bwNow()*Math.min(du,10800)/3600)}
 function kcOf(q){return q.kc!=null?q.kc:burnEst(q.du)}
 function burnDay(k){var t=0;(WS||[]).forEach(function(q){if(q.d===k)t+=kcOf(q)});return t}
-function GK(){return G.k+(EB?burnDay(key()):0)}
+function stBurn(k){return Math.round((ST[k]||0)*bwNow()*0.00057*0.5)}
+function GK(){return G.k+(EB?burnDay(key()):0)+(SB?stBurn(key()):0)}
 function bsum(){var e=$('bsum'),b=Math.round(burnDay(key()));if(!b){e.style.display='none';return}e.style.display='';e.textContent='';
   var t=el('div','','🔥 حرقت بالتمرين ≈ '+b+' سعرة (تقدير تقريبي)'),s2=el('div','s',EB?'مضافة لميزانية اليوم.':'مش مضافة لميزانية اليوم. خطتك أصلاً محسوبة على نشاطك.');s2.style.marginTop='4px';
   var bt=el('button','o',EB?'شيلها من الميزانية':'أضفها للميزانية');bt.style.cssText='margin-top:10px;padding:9px 14px;font-size:14px';
