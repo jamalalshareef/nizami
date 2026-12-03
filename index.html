@@ -779,6 +779,38 @@ function e1(w,r){return w>0&&r>0?w*(1+Math.min(r,30)/30):0}
 var ST={},SG=8000;
 try{ST=JSON.parse(localStorage.getItem('cal_st')||'{}')||{};SG=+localStorage.getItem('cal_sg')||8000}catch(e){}
 function saveST(){try{localStorage.setItem('cal_st',JSON.stringify(ST));localStorage.setItem('cal_sg',SG)}catch(e){}}
+/* ---- إشعارات حقيقية (Web Push عبر سيرفر Cloudflare) ---- */
+var PW='',PT='',PS=null;
+try{PW=localStorage.getItem('cal_pw')||'';PT=localStorage.getItem('cal_pt')||'';PS=JSON.parse(localStorage.getItem('cal_ps')||'null')}catch(e){}
+function pwReq(p,m,b){return fetch(PW.replace(/\/+$/,'')+p,{method:m,headers:{'content-type':'application/json','x-token':PT},body:b?JSON.stringify(b):undefined}).then(function(r){return r.json().then(function(j){j._s=r.status;return j})})}
+function u8(b){b=b.replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';var s=atob(b),u=new Uint8Array(s.length);for(var i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u}
+function pItems(){var o=[],now=Date.now(),P5=[['f','الفجر'],['d','الظهر'],['a','العصر'],['g','المغرب'],['i','العشاء']],NM=['فطورك','غداءك','عشاءك'],t0=new Date();
+  function at(d,h,m){return new Date(d.getFullYear(),d.getMonth(),d.getDate(),h,m).getTime()}
+  for(var i=0;i<10;i++){var d=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+i,12);
+    if(PL){var T=ptimes(d,PL.la,PL.lo,PM);P5.forEach(function(p){var m=Math.round(T[p[0]]*60)%1440,a=at(d,Math.floor(m/60),m%60);if(a>now)o.push({at:a,title:'🕌 أذان '+p[1],body:'حان وقت صلاة '+p[1]})})}
+    mdoses(d).forEach(function(x){var q=x.t.split(':'),a=at(d,+q[0],+q[1]);if(a>now)o.push({at:a,title:'💊 وقت دواءك',body:x.m.n+(x.m.dose?' · '+x.m.dose:'')+(x.m.note?' · '+x.m.note:'')})});
+    (RS||[]).forEach(function(v,j){if(!v)return;var q=String(v).split(':'),a=at(d,+q[0],+q[1]);if(a>now)o.push({at:a,title:'🍽️ سجّلي '+NM[j],body:'خذي دقيقة وسجّلي أكلك بنظامي'})})}
+  return o}
+var _pst;function pushSync(){if(!PW||!PT||!PS)return;clearTimeout(_pst);_pst=setTimeout(function(){pwReq('/sync','POST',{sub:PS,items:pItems()}).catch(function(){})},2500)}
+function pushEnable(){
+  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){tst('الإشعارات مش مدعومة هون. على الآيفون لازم تفتحي التطبيق من أيقونة الشاشة الرئيسية (iOS 16.4 أو أحدث).');return}
+  var pp=Notification.requestPermission();
+  Promise.resolve(pp).then(function(p){if(p!=='granted')throw new Error('الإذن مرفوض. فعّليه من إعدادات الآيفون ← الإشعارات ← نظامي.');return pwReq('/vapid','GET')})
+  .then(function(j){if(!j.pub)throw new Error('رابط السيرفر مش صحيح.');return navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription().then(function(s){return s?s.unsubscribe():0}).then(function(){return reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(j.pub)})})})})
+  .then(function(s){PS=s.toJSON();try{localStorage.setItem('cal_ps',JSON.stringify(PS))}catch(e){}return pwReq('/sync','POST',{sub:PS,items:pItems()})})
+  .then(function(j){if(j._s===401)throw new Error('كلمة السر غلط.');if(!j.ok)throw new Error('السيرفر رفض الطلب.');tst('تم التفعيل ✓ ('+j.n+' تنبيه). لحظة وبتوصلك رسالة تجربة.');return pwReq('/test','POST')})
+  .then(function(j){if(j&&j._s&&j._s!==200)tst('السيرفر اشتغل بس Apple رفضت الرسالة (رمز '+j.status+').')})
+  .catch(function(e){tst(e&&e.message&&!/fetch|Load failed|NetworkError/i.test(e.message)?e.message:'ما قدرت أوصل للسيرفر. تأكدي من الرابط والنت.')})}
+function pushDlg(){
+  dlg('إشعارات حقيقية',[['الحالة: '+(PS?'مفعّلة ✓':'مش مفعّلة')+'\nالإشعارات بتوصلك حتى لو التطبيق مسكّر، عن طريق سيرفر Cloudflare مجاني (طريقة الإعداد بملف الشرح).\n\nرابط السيرفر:',PW],['كلمة السر:',PT]],function(v){
+    var u=v[0].trim(),t=v[1].trim();
+    if(!u&&!t){PW=PT='';PS=null;try{['cal_pw','cal_pt','cal_ps'].forEach(function(k){localStorage.removeItem(k)})}catch(e){}if('serviceWorker' in navigator)navigator.serviceWorker.ready.then(function(r){return r.pushManager.getSubscription()}).then(function(s){if(s)s.unsubscribe()}).catch(function(){});tst('انلغت الإشعارات.');rpr();return true}
+    if(!/^https:\/\/.+/.test(u)||!t){tst('اكتبي رابط السيرفر (يبدأ بـ https://) وكلمة السر.');return false}
+    PW=u;PT=t;try{localStorage.setItem('cal_pw',PW);localStorage.setItem('cal_pt',PT)}catch(e){}
+    pushEnable();return true})}
+(function(){var a=svM,b=svP,c=save;svM=function(){a();pushSync()};svP=function(){b();pushSync()};save=function(){c();pushSync()}})();
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')pushSync()});
+(function(){var f=$('rics');if(!f)return;var p=f.parentNode,bt=document.createElement('button');bt.className='o';bt.id='rpush';bt.style.cssText='width:100%;margin-top:8px;font-size:14px';bt.textContent='🔔 إشعارات حقيقية (حتى لو التطبيق مسكّر)';bt.onclick=pushDlg;p.parentNode.insertBefore(bt,p.nextSibling)})();
 var NT='';try{NT=localStorage.getItem('cal_nt')||''}catch(e){}
 function ntSync(){if(!NT)return;var ac=new AbortController(),tm=setTimeout(function(){ac.abort()},12000);
   fetch('https://ntfy.sh/'+NT+'/json?poll=1&since=all',{signal:ac.signal}).then(function(r){return r.ok?r.text():''}).then(function(t){var ch=false;
@@ -896,6 +928,7 @@ function rpr(){var c=$('pr');c.textContent='';if(PSEC){radk(c);return}
     var sm=el('div','s','صلّيت '+w+' من 35 صلاة هالأسبوع (علّم الصلاة بدائرة ✓)');sm.style.marginTop='10px';cd.appendChild(sm);
     var mb=el('button','g','طريقة الحساب: '+MTH[PM][0]);mb.style.cssText='padding:8px 0;font-size:13px';mb.onclick=function(){PM=(PM+1)%MTH.length;svP();rpr()};cd.appendChild(mb);
     var ib=el('button','','🔔 تنبيه الأذان بالتقويم (30 يوم)');ib.style.cssText='width:100%;margin-top:10px;font-size:14px';ib.onclick=pics;cd.appendChild(ib);
+    var pb=el('button','o',PS?'🔔 إشعارات حقيقية: مفعّلة ✓':'🔔 تفعيل إشعارات حقيقية');pb.style.cssText='width:100%;margin-top:8px;font-size:14px';pb.onclick=pushDlg;cd.appendChild(pb);
     var nt=el('div','s','التنبيه بيجي من تطبيق التقويم حتى لو نظامي مسكّر. جدّديه كل شهر. المواقيت محسوبة، قارنها بتقويم مسجدك أو الأوقاف عندكم.');nt.style.cssText='font-size:12px;margin-top:8px;line-height:1.7';cd.appendChild(nt)}
   c.appendChild(cd);
   var g=el('div');g.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:10px';
@@ -1269,6 +1302,7 @@ function mrender(){
     var f=el('div','f'),nb=el('button','o','تفعيل الإشعارات'),ib=el('button','','إضافة للتقويم');nb.style.flex='1';ib.style.flex='1';
     nb.onclick=function(){if(!('Notification' in window)){tst('المتصفح ما بدعم الإشعارات.');return}Notification.requestPermission().then(function(p){tst(p==='granted'?'انفعّلت الإشعارات':'الإشعارات مرفوضة من إعدادات المتصفح')})};
     ib.onclick=mics;f.appendChild(nb);f.appendChild(ib);rc.appendChild(f);
+    var pb=el('button','o',PS?'🔔 إشعارات حقيقية: مفعّلة ✓':'🔔 تفعيل إشعارات حقيقية');pb.style.cssText='width:100%;margin-top:8px;font-size:14px';pb.onclick=pushDlg;rc.appendChild(pb);
     var dc=el('div','s','التطبيق للتذكير والتنظيم فقط. لا تغيّر جرعة ولا توقف دواء بدون استشارة الدكتور أو الصيدلاني.');dc.style.cssText='margin-top:10px;line-height:1.8';rc.appendChild(dc);c.appendChild(rc)}}
 function mics(){
   var z=function(n){return('0'+n).slice(-2)},d=new Date(),ds=d.getFullYear()+z(d.getMonth()+1)+z(d.getDate()),BD=['SU','MO','TU','WE','TH','FR','SA'],L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//calories//AR'];
@@ -1285,7 +1319,7 @@ setInterval(function(){var d=new Date(),z=function(n){return('0'+n).slice(-2)},t
     try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}
     if(document.body.dataset.tab==='6')mrender()})},15000);
 
-render();plan_ui();wlk();ntSync();
+render();plan_ui();wlk();ntSync();pushSync();
 
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 try{var bk=+localStorage.getItem('cal_bk')||0;if(Object.keys(D).length>=3&&Date.now()-bk>7*864e5)setTimeout(function(){atoast('احفظ نسخة من بياناتك','حفظ',function(){$('exp').click()},9000)},1500)}catch(e){}
