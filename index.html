@@ -152,6 +152,7 @@ html{min-height:100%}html,body,button,input,select,a,div{touch-action:manipulati
   </div>
   <div id="p3" style="display:none">
     <div class="s" id="mnote" style="margin-bottom:6px">أدخل القيم للكمية كاملة اللي أكلتها. إذا تركت السعرات فاضية بتنحسب من البروتين والكارب والدهون.</div>
+    <div id="mnbox" style="display:none;margin-bottom:8px"><div class="f"><input id="mnt" placeholder="ملاحظة للتعديل، مثلاً: فيه معلقة سمنة، أو بدون رز"><button id="mnb" style="white-space:nowrap">عدّل بالملاحظة</button></div><div class="s" id="mns" style="margin-top:4px"></div></div>
     <label class="fl" style="margin-top:6px"><span>الاسم</span><input id="mn" placeholder="مثلاً: رز بالدجاج"></label>
     <div class="f"><label class="fl"><span>الكمية (غرام)</span><input id="mg" type="number" inputmode="decimal" placeholder="اختياري"></label><label class="fl"><span>السعرات (كالوري)</span><input id="mk" type="number" inputmode="decimal" placeholder="0"></label></div>
     <div class="f"><label class="fl"><span>بروتين (غ)</span><input id="mp" type="number" inputmode="decimal" placeholder="0"></label><label class="fl"><span>كارب (غ)</span><input id="mc" type="number" inputmode="decimal" placeholder="0"></label><label class="fl"><span>دهون (غ)</span><input id="mf" type="number" inputmode="decimal" placeholder="0"></label></div>
@@ -406,10 +407,10 @@ $('madd').onclick=function(){
   if(!(k>0)){alert('اكتب السعرات أو القيم الغذائية.');return}
   add({n:$('mn').value.trim()||'وجبة',g:num('mg'),k:k,p:p,c:c,f:f,t:now2()});
   ['mn','mg','mk','mp','mc','mf'].forEach(function(i){$(i).value=''});
-  $('mnote').textContent='تمت الإضافة. أدخل القيم للكمية كاملة اللي أكلتها.'
+  $('mnote').textContent='تمت الإضافة. أدخل القيم للكمية كاملة اللي أكلتها.';mReset()
 };
 var MNOTE0='أدخل القيم للكمية كاملة اللي أكلتها. إذا تركت السعرات فاضية بتنحسب من البروتين والكارب والدهون.';
-$('mcl').onclick=function(){['mn','mg','mk','mp','mc','mf'].forEach(function(i){$(i).value=''});$('mnote').textContent=MNOTE0;tab(2)};
+$('mcl').onclick=function(){['mn','mg','mk','mp','mc','mf'].forEach(function(i){$(i).value=''});$('mnote').textContent=MNOTE0;mReset();tab(2)};
 $('scl').onclick=function(){$('sel').style.display='none';$('g').value='';cur=null;tab(2)};
 function msg(t){$('st').textContent=t}
 function akey(){try{return localStorage.getItem('cal_key')||''}catch(e){return ''}}
@@ -458,6 +459,8 @@ async function photo(f){
     if(!T)throw new Error(r&&Array.isArray(r.items)&&!r.items.length?'ما لقيت أكل بالصورة':'رد غير مفهوم');
     $('mn').value=T.n;$('mg').value=T.g?Math.round(T.g):'';$('mk').value=Math.round(T.k);
     $('mp').value=r1(T.p);$('mc').value=r1(T.c);$('mf').value=r1(T.f);
+    MB=T.g>0?{g:Math.round(T.g),k:T.k,p:T.p,c:T.c,f:T.f}:null;MI=T.items.map(function(x){return x.n+(x.g>0?' ~'+Math.round(x.g)+'غ':'')+' = '+Math.round(x.k)+' سعرة'}).join(' + ');
+    $('mnbox').style.display='';$('mnt').value='';$('mns').textContent='';
     $('mnote').textContent='تقدير بالذكاء الاصطناعي'+(T.low?' (الصورة مش واضحة، الثقة قليلة)':'')+'. التفصيل: '+T.items.map(function(x){return x.n+(x.g>0?' ~'+Math.round(x.g)+'غ':'')+' = '+Math.round(x.k)+' سعرة'+(x.src?' (جدول)':' (تقدير)')}).join(' · ')+'. راجع الأرقام وعدّلها قبل ما تضيف.';
     st.textContent='الذكاء الاصطناعي بيقدّر الأكل من الصورة. اكتب الوزن بالغرام للدقة.';tab(3)
   }catch(e){if(e!==ERR)st.textContent='ما قدرت أحسب من الصورة'+(e&&e.message?' ('+e.message+')':'')+'. تأكد من الإنترنت وجرب مرة ثانية، أو استخدم الإدخال اليدوي.'}
@@ -465,6 +468,33 @@ async function photo(f){
 }
 $('cam').onclick=function(){$('fc').click()};$('gal').onclick=function(){$('fg').click()};
 $('fc').onchange=$('fg').onchange=function(e){var f=e.target.files[0];e.target.value='';if(f)photo(f)};
+/* تعديل الغرامات بيعدّل باقي القيم بنفس النسبة، وملاحظات بعد الصورة */
+var MB=null,MI='';
+function mReset(){MB=null;MI='';$('mnbox').style.display='none';$('mnt').value='';$('mns').textContent=''}
+function mRebase(){var g=num('mg');MB=g>0?{g:g,k:num('mk'),p:num('mp'),c:num('mc'),f:num('mf')}:null}
+$('mg').addEventListener('input',function(){
+  var g=num('mg');if(!MB||!(g>0))return;var s=g/MB.g;
+  $('mk').value=Math.round(MB.k*s);$('mp').value=r1(MB.p*s);$('mc').value=r1(MB.c*s);$('mf').value=r1(MB.f*s)});
+['mk','mp','mc','mf'].forEach(function(i){$(i).addEventListener('input',mRebase)});
+$('mnb').onclick=async function(){
+  var h=$('mnt').value.trim(),s=$('mns'),b=$('mnb');if(!h){s.textContent='اكتب الملاحظة أولاً.';return}
+  var k0=num('mk');if(!(k0>0)){s.textContent='ما في أرقام للتعديل عليها.';return}
+  b.disabled=true;s.textContent='عم أعدّل...';
+  try{
+    var p='أنت خبير تغذية. وجبة مقدّرة من صورة، والمستخدم بيعطيك ملاحظة عنها. عدّل القيم الغذائية حسب الملاحظة: أضف أو احذف أو غيّر الكمية حسب ما بتقول، وخلّي باقي القيم كما هي.\n'+
+      'الوجبة الحالية: '+($('mn').value.trim()||'وجبة')+(num('mg')>0?'، الكمية '+num('mg')+' غرام':'')+'، سعرات '+k0+'، بروتين '+num('mp')+' غ، كارب '+num('mc')+' غ، دهون '+num('mf')+' غ.\n'+
+      (MI?'التفصيل الأصلي: '+MI+'.\n':'')+'ملاحظة المستخدم: '+h+'\n'+
+      'مثال: "معلقة سمنة" = حوالي 15 غ سمنة = 135 سعرة و15 غ دهون. استعمل قيم واقعية. رجّع JSON فقط بهالشكل:\n'+
+      '{"k":سعرات_جديدة,"p":بروتين_جديد,"c":كارب_جديد,"f":دهون_جديدة,"g":وزن_جديد_بالغرام_أو_0_إذا_ما_تغيّر,"why":"جملة قصيرة بالعربي بتشرح شو تغيّر"}';
+    var t=await gem([{text:p}]),r=jparse(t);
+    var k=r&&+r.k,pp=r&&+r.p,cc=r&&+r.c,ff=r&&+r.f;
+    if(!r||!(k>0)||[pp,cc,ff].some(function(x){return isNaN(x)||x<0}))throw new Error('رد غير مفهوم');
+    $('mk').value=Math.round(k);$('mp').value=r1(pp);$('mc').value=r1(cc);$('mf').value=r1(ff);
+    if(+r.g>0)$('mg').value=Math.round(+r.g);
+    mRebase();$('mnt').value='';
+    s.textContent='تعدّل: '+(r.why||'حسب ملاحظتك')+' (من '+Math.round(k0)+' إلى '+Math.round(k)+' سعرة). راجع الأرقام قبل الإضافة.'
+  }catch(e){s.textContent=(e===ERR?($('st').textContent||'تعذّر الاتصال'):'ما قدرت أعدّل ('+(e&&e.message||'خطأ')+'). جرّب مرة ثانية.')}
+  b.disabled=false};
 $('ai').onclick=function(){tab(2);$('kr').style.display='';dlg('اسم النموذج (اتركه الافتراضي إلا إذا طلعت رسالة خطأ)',[['',localStorage.getItem('cal_model')||'gemini-flash-latest']],function(v){if(v[0])localStorage.setItem('cal_model',v[0])})};
 $('ks').onclick=function(){var v=$('ki').value.replace(/[^\x21-\x7E]/g,'');if(v.length<20){msg('المفتاح قصير، تأكد إنك نسخته كامل.');return}try{localStorage.setItem('cal_key',v)}catch(e){msg('المتصفح ما بيسمح بحفظ المفتاح.');return}$('ki').value='';$('kr').style.display='none';msg('انحفظ المفتاح. صوّر هلأ.')};
 if(!akey())$('kr').style.display='';
