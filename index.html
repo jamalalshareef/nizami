@@ -72,6 +72,7 @@ body[data-tab="9"] [data-t]:not([data-t="9"]){display:none}
 .wk.dense{gap:2px}
 .n{color:var(--ac)}
 #left .n{color:inherit}
+#c90 button .n{color:inherit}
 input[type=number],input[type=time]{color:var(--ac)}
 .hd .nav{margin:0;gap:4px}
 .hd .nav b{font-size:14px;font-weight:700;white-space:nowrap}
@@ -2187,6 +2188,61 @@ function card(par,title){var c=h('div','card');if(title)c.appendChild(h('h3','',
 function tasksFor(n){var l=DT.filter(function(t){return n>=t[2]&&n<=t[3]&&!S.off[t[0]]}).map(function(t){return{id:t[0],t:t[1],c:t[4]}});
   S.custom.forEach(function(c){if(!S.off[c.id])l.push({id:c.id,t:c.t,c:'خاص'})});return l}
 function upd(){var n=Math.min(dayNum(),90),l=lg(),ts=tasksFor(n),d=0;ts.forEach(function(t){if(l.d[t.id])d++});l.p=ts.length?d/ts.length:0;sv()}
+
+/* ===== رسومات ===== */
+var PCOL={1:'#60a5fa',2:'#34d399',3:'#fbbf24',4:'#f7821b'},PEMO={1:'🌰',2:'🌱',3:'🌿',4:'🌳'},PRNG={1:[1,14],2:[15,42],3:[43,70],4:[71,90]};
+function plantScene(n,hgt){
+  var W=320,H=hgt||170,k=Math.max(0,Math.min(n,90))/90,s=sg('svg',{viewBox:'0 0 '+W+' '+H,width:'100%',role:'img','aria-label':'نبتة بتكبر مع أيامك'});
+  s.style.cssText='display:block;border-radius:14px;background:linear-gradient(180deg,#0e1a24 0%,#13221f 62%,#17261b 100%)';
+  var df=sg('defs',{}),gr=sg('radialGradient',{id:'pgl',cx:'50%',cy:'70%',r:'60%'});
+  gr.appendChild(sg('stop',{offset:'0','stop-color':'#f7821b','stop-opacity':.28+k*.25}));gr.appendChild(sg('stop',{offset:'1','stop-color':'#f7821b','stop-opacity':0}));df.appendChild(gr);s.appendChild(df);
+  s.appendChild(sg('rect',{x:0,y:0,width:W,height:H,fill:'url(#pgl)'}));
+  [[30,22],[78,46],[250,18],[292,52],[200,34],[120,16]].forEach(function(p,i){s.appendChild(sg('circle',{cx:p[0],cy:p[1],r:i%2?1:1.4,fill:'#fff','fill-opacity':.5-k*.25}))});
+  s.appendChild(sg('circle',{cx:48,cy:H-60-k*(H-110),r:12+k*6,fill:'#f7821b','fill-opacity':.9}));
+  var gy=H-34;
+  s.appendChild(sg('path',{d:'M0 '+gy+' Q80 '+(gy-12)+' 160 '+(gy-6)+' T320 '+(gy-8)+' V'+H+' H0Z',fill:'#2b1d14'}));
+  s.appendChild(sg('path',{d:'M0 '+(gy+10)+' Q90 '+(gy+2)+' 170 '+(gy+8)+' T320 '+(gy+4)+' V'+H+' H0Z',fill:'#22170f'}));
+  var cx=160,by=gy-6;
+  if(n<1){s.appendChild(sg('ellipse',{cx:cx,cy:by+2,rx:7,ry:5,fill:'#a16207'}));return s}
+  var th=16+k*(H-84),top=by-th,sw=2.5+k*4.5;
+  s.appendChild(sg('path',{d:'M'+cx+' '+by+' C'+(cx-5)+' '+(by-th*.35)+' '+(cx+5)+' '+(by-th*.7)+' '+cx+' '+top,fill:'none',stroke:'#4d7c0f','stroke-width':sw,'stroke-linecap':'round'}));
+  var lv=Math.min(16,2+Math.floor(n/6));
+  for(var i=0;i<lv;i++){var f=(i+1)/(lv+1),y=by-th*f*.92,sd=i%2?1:-1,ln=9+(1-f)*10+k*6,wob=Math.sin(i*1.7)*5;
+    var col=i%3===0?'#65a30d':i%3===1?'#84cc16':'#4ade80';
+    s.appendChild(sg('ellipse',{cx:cx+sd*(ln*.9+3),cy:y+wob,rx:ln,ry:ln*.46,fill:col,transform:'rotate('+(sd*-28)+' '+(cx+sd*(ln*.9+3))+' '+(y+wob)+')','fill-opacity':.95}))}
+  if(n>=43){var r=14+(n-43)*.55;[[-1,0],[1,-.3],[0,-.8]].forEach(function(o,i){s.appendChild(sg('circle',{cx:cx+o[0]*r*.8,cy:top-8+o[1]*r*.9,r:r*(i===2?.85:.7),fill:i===2?'#4d7c0f':'#3f6212','fill-opacity':.92}))})}
+  if(n>=71){for(var j=0;j<Math.min(7,Math.floor((n-70)/3)+1);j++){var a=j*2.4;s.appendChild(sg('circle',{cx:cx+Math.cos(a)*(18+j*3),cy:top-6+Math.sin(a)*(14+j*2),r:4,fill:'#f7821b'}))}}
+  if(n>=90){[[96,40],[226,56],[70,92],[256,100]].forEach(function(p){var t=sg('text',{x:p[0],y:p[1],'font-size':16,fill:'#fbbf24','text-anchor':'middle'});t.textContent='✦';s.appendChild(t)})}
+  return s}
+function phaseBar(n){
+  var w=h('div','');w.style.cssText='display:flex;gap:4px;direction:rtl';
+  [1,2,3,4].forEach(function(ph){var r=PRNG[ph],len=r[1]-r[0]+1,done=Math.max(0,Math.min(len,n-r[0]+1)),seg=h('div','');
+    seg.style.cssText='flex:'+len+';height:8px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden';
+    var i=h('i');i.style.cssText='display:block;height:100%;width:'+(done/len*100)+'%;background:'+PCOL[ph]+';border-radius:4px;transition:width .4s';seg.appendChild(i);w.appendChild(seg)});
+  return w}
+function dayDetail(d,dk){
+  var e=S.log[dk],t='يوم '+d;
+  if(pd(dk)>pd(today()))return t+': لسا ما جا';
+  if(!e)return t+': ما في تسجيل';
+  return t+': '+(e.slip?'زلّة · ':'')+'إنجاز '+Math.round((e.p||0)*100)+'%'+(e.u?' · رغبة '+e.u+'/10':'')}
+function dayMap(par,nn){
+  var legend=[['#16a34a','80%+'],['#ca8a04','40%+'],['#52525b','أقل'],['#b91c1c','زلّة']];
+  [1,2,3,4].forEach(function(ph){
+    var r=PRNG[ph],sec2=h('div','');sec2.style.cssText='margin-top:'+(ph===1?0:18)+'px';
+    var done=0,tot=r[1]-r[0]+1,hd=h('div','');hd.style.cssText='display:flex;align-items:center;gap:10px;margin-bottom:10px';
+    for(var d0=r[0];d0<=r[1];d0++){var e0=S.log[key(new Date(pd(S.start)+(d0-1)*864e5))];if(e0&&(e0.p||0)>=.8&&!e0.slip)done++}
+    var ic=h('div','',PEMO[ph]);ic.style.cssText='flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:'+PCOL[ph]+'22;border:1px solid '+PCOL[ph]+'55';
+    var tx=h('div','');tx.style.cssText='flex:1;min-width:0';var a=h('div','',PN[ph]);a.style.cssText='font-weight:700;font-size:14px;line-height:1.4';var b=h('div','s','أيام '+r[0]+' إلى '+r[1]+' · '+done+' من '+tot+' أيام ناجحة');tx.appendChild(a);tx.appendChild(b);hd.appendChild(ic);hd.appendChild(tx);sec2.appendChild(hd);
+    var gr=h('div','');gr.style.cssText='display:grid;grid-template-columns:repeat(7,1fr);gap:7px';
+    for(var d=r[0];d<=r[1];d++){(function(d){
+      var dk=key(new Date(pd(S.start)+(d-1)*864e5)),e=S.log[dk],fut=pd(dk)>pd(today()),p3=e?e.p||0:0,cur=d===nn;
+      var bg=fut?'rgba(255,255,255,.04)':e&&e.slip?'#b91c1c':p3>=.8?'#16a34a':p3>=.4?'#ca8a04':p3>0?'#52525b':'rgba(255,255,255,.09)';
+      var c=h('button','',d);c.style.cssText='aspect-ratio:1;padding:0;border-radius:11px;border:0;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;color:'+(fut?'var(--mut)':(!e||e.slip||p3<.4||p3>=.8)?'#fff':'#1a1203')+';background:'+bg+(cur?';outline:2px solid var(--ac);outline-offset:2px;box-shadow:0 0 14px rgba(247,130,27,.45)':'');
+      c.onclick=function(){tst(dayDetail(d,dk))};gr.appendChild(c)})(d)}
+    sec2.appendChild(gr);par.appendChild(sec2)});
+  var lg2=h('div','');lg2.style.cssText='display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;font-size:12.5px;color:var(--mut)';
+  legend.forEach(function(x){var i=h('span','');i.style.cssText='display:inline-flex;align-items:center;gap:6px';var d=h('i');d.style.cssText='width:12px;height:12px;border-radius:4px;background:'+x[0];i.appendChild(d);i.appendChild(document.createTextNode(x[1]));lg2.appendChild(i)});
+  par.appendChild(lg2)}
 function ago(n){var d=new Date(Date.now()-n*864e5);return key(d)}
 
 function rr(){
@@ -2203,6 +2259,7 @@ function rr(){
 
 function startView(){
   var c=card(root,'برنامج 90 يوم مبني على أسس علمية');
+  var ill=plantScene(0,150);ill.style.marginBottom='14px';c.insertBefore(ill,c.firstChild.nextSibling);
   var p=h('div','s','مبني على مبادئ العلاج المعرفي السلوكي (CBT) وعلاج القبول والالتزام (ACT) والوقاية من الانتكاس بالانتباه الذهني (MBRP). هو أداة مساعدة ذاتية مش علاج، ولا يغني عن مختص.');p.style.cssText='line-height:1.9;margin-bottom:12px';c.appendChild(p);
   [['1','الوعي والتحكم بالمحفزات','أيام 1 إلى 14','مراقبة ذاتية، ضبط المثيرات، قيمك وأسبابك'],
    ['2','بناء المهارات','أيام 15 إلى 42','ركوب الموجة، سجل الأفكار، لو-إذن، التنشيط السلوكي'],
@@ -2216,17 +2273,24 @@ function startView(){
 
 function vToday(){
   var n=dayNum(),nn=Math.min(n,90),ph=phase(nn),l=lg();
-  var hero=h('div','card');hero.style.textAlign='center';
-  var wr=h('div','');wr.style.cssText='display:flex;justify-content:center;gap:12px;align-items:center;flex-wrap:wrap';
-  wr.appendChild(ring(nn/90,150,n>90?'🎉':n,n>90?'خلصت':'من 90 يوم'));
-  var side=h('div','');side.style.cssText='text-align:right';
-  var ts=tasksFor(nn),dn=ts.filter(function(t){return l.d[t.id]}).length;
-  side.appendChild(ring(ts.length?dn/ts.length:0,90,Math.round(ts.length?dn/ts.length*100:0)+'%','اليوم','#60a5fa'));
-  wr.appendChild(side);hero.appendChild(wr);
-  var pc=h('div','s','المرحلة: '+PN[ph]);pc.style.cssText='margin-top:8px;font-weight:700;color:var(--tx)';hero.appendChild(pc);
-  var pd2=h('div','s',PD[ph]);pd2.style.cssText='line-height:1.8;margin-top:4px';hero.appendChild(pd2);
-  if(MS[n]){var m=h('div','',MS[n]);m.style.cssText='margin-top:10px;padding:10px;border-radius:12px;background:rgba(247,130,27,.12);line-height:1.7';hero.appendChild(m)}
-  var bt=h('div','row');bt.style.marginTop='12px';
+  var hero=h('div','card');hero.style.padding='12px 12px 16px';
+  var ts=tasksFor(nn),dn=ts.filter(function(t){return l.d[t.id]}).length,tp0=ts.length?dn/ts.length:0;
+  var scn=h('div','');scn.style.position='relative';scn.appendChild(plantScene(n>0?nn:0));
+  var ov=h('div','');ov.style.cssText='position:absolute;top:12px;right:14px;text-align:right;text-shadow:0 1px 8px rgba(0,0,0,.6)';
+  var bg1=h('div','',n>90?'🎉':n);bg1.style.cssText='font-size:44px;font-weight:800;line-height:1;color:var(--tx);font-variant-numeric:tabular-nums';
+  var sm1=h('div','',n>90?'خلصت التحدي':'من 90 يوم');sm1.style.cssText='font-size:13px;color:#d4d4d8;margin-top:2px';ov.appendChild(bg1);ov.appendChild(sm1);scn.appendChild(ov);hero.appendChild(scn);
+  var pb2=phaseBar(nn);pb2.style.marginTop='14px';hero.appendChild(pb2);
+  var pc=h('div','');pc.style.cssText='margin-top:12px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px';
+  var dot=h('i');dot.style.cssText='width:10px;height:10px;border-radius:50%;background:'+PCOL[ph];pc.appendChild(dot);pc.appendChild(h('span','','المرحلة '+ph+': '+PN[ph]));hero.appendChild(pc);
+  var pd2=h('div','s',PD[ph]);pd2.style.cssText='line-height:1.9;margin-top:6px';hero.appendChild(pd2);
+  var tr2=h('div','');tr2.style.cssText='display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px;border-radius:14px;background:#0e0f12;border:1px solid var(--ln)';
+  var rg2=sg('svg',{width:52,height:52,viewBox:'0 0 52 52'});rg2.style.flex='none';
+  rg2.appendChild(sg('circle',{cx:26,cy:26,r:21,fill:'none',stroke:'rgba(255,255,255,.08)','stroke-width':6}));
+  rg2.appendChild(sg('circle',{cx:26,cy:26,r:21,fill:'none',stroke:'#60a5fa','stroke-width':6,'stroke-linecap':'round','stroke-dasharray':2*Math.PI*21,'stroke-dashoffset':2*Math.PI*21*(1-tp0),transform:'rotate(-90 26 26)'}));
+  var tt=h('div','');tt.appendChild(h('div','','مهام اليوم')).style.fontWeight='700';tt.appendChild(h('div','s',dn+' من '+ts.length+' · '+Math.round(tp0*100)+'%'));
+  tr2.appendChild(rg2);tr2.appendChild(tt);hero.appendChild(tr2);
+  if(MS[n]){var m=h('div','',MS[n]);m.style.cssText='margin-top:12px;padding:12px;border-radius:12px;background:rgba(247,130,27,.12);line-height:1.8;text-align:right';hero.appendChild(m)}
+  var bt=h('div','row');bt.style.marginTop='14px';
   var ur=h('button','','🆘 رغبة هلأ');ur.style.cssText='flex:1;background:#7f1d1d;border-color:#b91c1c';ur.onclick=sos;
   var sl=h('button','o','سجّل زلّة');sl.onclick=slip;bt.appendChild(ur);bt.appendChild(sl);hero.appendChild(bt);root.appendChild(hero);
 
@@ -2337,10 +2401,7 @@ function vStats(){
     pts.forEach(function(p){u2.appendChild(sg('circle',{cx:p[0],cy:p[1],r:3,fill:col}))})}
   line('u','#ef4444');line('e','#60a5fa');uc.appendChild(u2);uc.appendChild(h('div','s','🔴 الرغبة · 🔵 الطاقة'));
 
-  var hc=card(root,'خريطة الـ90 يوم');var gr=h('div','');gr.style.cssText='display:grid;grid-template-columns:repeat(15,1fr);gap:4px';
-  for(var d=0;d<90;d++){var dk=key(new Date(pd(S.start)+d*864e5)),e=S.log[dk],fut=pd(dk)>pd(today()),p3=e?e.p||0:0;
-    var cell=h('div','');cell.style.cssText='aspect-ratio:1;border-radius:5px;background:'+(fut?'rgba(255,255,255,.04)':e&&e.slip?'#b91c1c':p3>=.8?'#16a34a':p3>=.4?'#ca8a04':p3>0?'#52525b':'rgba(255,255,255,.1)')+(d+1===nn?';outline:2px solid var(--ac)':'');gr.appendChild(cell)}
-  hc.appendChild(gr);
+  var hc=card(root,'خريطة الـ90 يوم');dayMap(hc,nn);
 
   var tr={};days.forEach(function(k){(S.log[k].t||[]).forEach(function(x){tr[x]=(tr[x]||0)+1})});
   var tl=Object.keys(tr).sort(function(a,b){return tr[b]-tr[a]});
