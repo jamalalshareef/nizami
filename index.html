@@ -97,6 +97,79 @@ select{appearance:none;-webkit-appearance:none}
 body.kb #bn,body.kb #fl{display:none}
 textarea{resize:vertical;line-height:1.7}
 html{min-height:100%}html,body,button,input,select,a,div{touch-action:manipulation;-webkit-tap-highlight-color:transparent}body{min-height:100vh;min-height:100dvh}
+
+/* ===== لمسة احترافية ===== */
+:root{--r:20px;--sh:0 1px 0 rgba(255,255,255,.05) inset,0 10px 28px rgba(0,0,0,.32);--g:linear-gradient(135deg,#ffa04a,#f7821b 55%,#e8690a)}
+html{background:radial-gradient(900px 420px at 50% -120px,rgba(247,130,27,.10),transparent 70%),var(--bg) fixed}
+body{line-height:1.6;letter-spacing:.1px;font-feature-settings:"tnum" 1}
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none}
+::selection{background:rgba(247,130,27,.35)}
+.hd{padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid var(--ln)}
+.hd b{font-size:23px;letter-spacing:.2px;display:inline-flex;align-items:center;gap:9px}
+.hd b::before{content:"";width:11px;height:11px;border-radius:4px;background:var(--g);box-shadow:0 0 14px rgba(247,130,27,.7)}
+.card{background:linear-gradient(180deg,#17181d,#121317);border:1px solid var(--ln);border-radius:var(--r);padding:18px;margin-bottom:14px;box-shadow:var(--sh);animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
+.card:nth-child(2){animation-delay:.04s}.card:nth-child(3){animation-delay:.08s}.card:nth-child(4){animation-delay:.12s}.card:nth-child(5){animation-delay:.16s}.card:nth-child(n+6){animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h3{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-size:13.5px;font-weight:700;color:#a1a5ae}
+h3::before{content:"";flex:none;width:3px;height:14px;border-radius:2px;background:var(--g)}
+.ring{box-shadow:0 0 34px rgba(247,130,27,.13),0 0 0 1px rgba(255,255,255,.04)}
+.big{text-shadow:0 0 22px rgba(247,130,27,.35)}
+.bar{height:7px;border-radius:4px;margin-top:8px;background:rgba(255,255,255,.065)}
+.bar i{border-radius:4px;box-shadow:0 0 10px currentColor;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+#pb{box-shadow:0 0 10px rgba(96,165,250,.45)}#cb{box-shadow:0 0 10px rgba(251,191,36,.4)}#fb{box-shadow:0 0 10px rgba(192,132,252,.4)}
+input,select,textarea{border-radius:14px;background:#0d0e11;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(247,130,27,.15)}
+button{border-radius:14px;background:linear-gradient(180deg,#2c2f37,#24272e);box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 2px 6px rgba(0,0,0,.25)}
+button:active{transform:scale(.97);filter:brightness(1.1)}
+button.g,button.o,.tb,.ck,.chips button,.nav button.g,#bn button{box-shadow:none}
+button.o{background:rgba(255,255,255,.02)}
+.cta{background:var(--g);box-shadow:0 8px 22px rgba(247,130,27,.32),0 1px 0 rgba(255,255,255,.35) inset;letter-spacing:.2px}
+.tabs{padding:5px;border-radius:15px;background:#0d0e11}
+.tb{border-radius:11px;transition:background .2s,color .2s}
+.tb.on{background:linear-gradient(180deg,#31343c,#272a31);box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.meal,.ex{padding:13px 0}
+.res div:active{background:rgba(255,255,255,.04)}
+.chips button{padding:9px 15px}
+.ck{transition:background .2s,transform .15s,box-shadow .2s}
+.ck.on{box-shadow:0 0 14px rgba(247,130,27,.5)}
+.sr.dn{background:rgba(247,130,27,.10);box-shadow:0 0 0 1px rgba(247,130,27,.18) inset}
+.wk i{background:linear-gradient(180deg,#ffa04a,#f7821b);opacity:1;transition:height .5s}
+.s{line-height:1.7}
+#bn{background:rgba(12,13,16,.82);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border-top:1px solid rgba(255,255,255,.08);box-shadow:0 -10px 30px rgba(0,0,0,.35)}
+#bn button{position:relative;transition:color .2s}
+#bn button i{transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+#bn button.on{box-shadow:none}
+#bn button.on::after{content:"";position:absolute;top:0;left:32%;right:32%;height:3px;border-radius:0 0 4px 4px;background:var(--g);box-shadow:0 0 14px var(--ac)}
+#bn button.on i{transform:translateY(-1px) scale(1.14)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== تنظيم احترافي ===== */
+.hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;margin:-20px -16px 16px;padding:14px 16px;background:rgba(11,12,14,.78);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);border-bottom:1px solid var(--ln)}
+#pgh{display:flex;align-items:center;gap:14px;margin:4px 0 20px}
+#pgh .pi{flex:none;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,rgba(247,130,27,.22),rgba(247,130,27,.06));border:1px solid rgba(247,130,27,.3);box-shadow:0 6px 18px rgba(247,130,27,.12)}
+#pgh h1{margin:0;font-size:25px;font-weight:800;line-height:1.25;letter-spacing:.2px}
+#pgh p{margin:3px 0 0;font-size:13.5px;color:var(--mut)}
+h3{padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--ln)}
+#ft{margin:26px 0 8px;padding-top:16px;border-top:1px solid var(--ln);text-align:center;font-size:12px;color:#5d616b;line-height:1.9}
+#ft b{color:#8b8f98;font-weight:700}
+#bn{overflow-x:auto}
+#bn button{min-width:56px}
+@media(min-width:900px){
+  body{max-width:none;margin:0;padding:0 48px 60px 48px;padding-right:310px}
+  .hd{margin:0 -48px 28px;padding:18px 48px;padding-right:310px;top:0}
+  .card,.tabs,#pgh,#ft{max-width:880px;margin-inline:auto}
+  .card{margin-bottom:18px;padding:22px}
+  #pgh{margin-bottom:24px}
+  #bn{top:0;bottom:0;right:0;left:auto;margin:0;width:260px;max-width:none;flex-direction:column;gap:4px;padding:26px 14px;overflow-y:auto;border-top:0;border-left:1px solid var(--ln);box-shadow:none;background:rgba(12,13,16,.9)}
+  #bn::before{content:"نظامي";display:block;padding:4px 16px 22px;font-size:26px;font-weight:800;color:var(--ac);letter-spacing:.3px}
+  #bn button,#bn button i{font-size:15px}
+  #bn button{flex:none;flex-direction:row;justify-content:flex-start;gap:14px;padding:13px 16px;border-radius:13px;min-width:0;font-weight:600}
+  #bn button i{font-size:20px;width:26px;text-align:center}
+  #bn button:hover{background:rgba(255,255,255,.04)}
+  #bn button.on{background:rgba(247,130,27,.13);color:#fff}
+  #bn button.on::after{top:22%;bottom:22%;left:auto;right:0;width:3px;height:auto;border-radius:3px 0 0 3px}
+  #bn button.on i{transform:none}
+}
 </style>
 </head>
 <body data-tab="0">
@@ -200,6 +273,7 @@ html{min-height:100%}html,body,button,input,select,a,div{touch-action:manipulati
 <div id="md" data-t="6"></div>
 <div id="sv" data-t="7"></div>
 <div id="c90" data-t="9"></div>
+<footer id="ft"><b>نظامي</b> · الأكل والتمارين والصلاة والتحدّي بمكان واحد<br>بياناتك محفوظة على جهازك فقط · الإصدار 1.0</footer>
 <nav id="bn"><button data-g="0" onclick="gt(0)"><i>🏠</i>اليوم</button><button data-g="1" onclick="gt(1)"><i>🍽</i>أكل</button><button data-g="7" onclick="gt(7)"><i>🛟</i>إنقاذ</button><button data-g="5" onclick="gt(5)"><i>🕌</i>صلاتي</button><button data-g="3" onclick="gt(3)"><i>🎯</i>الخطة</button><button data-g="4" onclick="gt(4)"><i>🏋️</i>التمارين</button><button data-g="2" onclick="gt(2)"><i>📊</i>التقارير</button><button data-g="6" onclick="gt(6)"><i>💊</i>أدويتي</button><button data-g="9" onclick="gt(9)"><i>🌱</i>تحدّي</button></nav>
 <script>
 /* [الاسم, سعرات, بروتين, كارب, دهون, وحدة, وزن الوحدة بالغرام] لكل 100 غ */
@@ -2208,7 +2282,8 @@ function ring(p,sz,main,sub,col){
 function stat(t,v,sub){var c=h('div','');c.style.cssText='flex:1;min-width:46%;background:#0e0f12;border:1px solid var(--ln);border-radius:14px;padding:12px;text-align:center';var a=h('div','',v);a.style.cssText='font-size:24px;font-weight:800;color:var(--ac)';var b=h('div','s',t);c.appendChild(a);c.appendChild(b);if(sub){var d=h('div','s',sub);d.style.opacity='.7';c.appendChild(d)}return c}
 function chip(par,txt,on,fn){var b=h('button','',txt);if(on){b.style.borderColor='var(--ac)';b.style.color='var(--ac)'}b.onclick=fn;par.appendChild(b);return b}
 function card(par,title){var c=h('div','card');if(title)c.appendChild(h('h3','',title));par.appendChild(c);return c}
-function tasksFor(n){var l=DT.filter(function(t){return n>=t[2]&&n<=t[3]&&!S.off[t[0]]}).map(function(t){return{id:t[0],t:t[1],c:t[4]}});
+SETUP=SETUP.filter(function(x){return !/أسباب|قيم|PHQ|حكيت|بدائل/.test(x[1])});
+function tasksFor(n){var l=DT.filter(function(t){return n>=t[2]&&n<=t[3]&&!S.off[t[0]]&&!/جملة لطف|تمرين الانتباه|نشاط ممتع|تسجيل المساء/.test(t[1])}).map(function(t){return{id:t[0],t:t[1],c:t[4]}});
   S.custom.forEach(function(c){if(!S.off[c.id])l.push({id:c.id,t:c.t,c:'خاص'})});return l}
 function upd(){var n=Math.min(dayNum(),90),l=lg(),ts=tasksFor(n),d=0;ts.forEach(function(t){if(l.d[t.id])d++});l.p=ts.length?d/ts.length:0;sv()}
 
@@ -2220,8 +2295,6 @@ function plantScene(n,hgt){
   var df=sg('defs',{}),gr=sg('radialGradient',{id:'pgl',cx:'50%',cy:'70%',r:'60%'});
   gr.appendChild(sg('stop',{offset:'0','stop-color':'#f7821b','stop-opacity':.28+k*.25}));gr.appendChild(sg('stop',{offset:'1','stop-color':'#f7821b','stop-opacity':0}));df.appendChild(gr);s.appendChild(df);
   s.appendChild(sg('rect',{x:0,y:0,width:W,height:H,fill:'url(#pgl)'}));
-  [[30,22],[78,46],[250,18],[292,52],[200,34],[120,16]].forEach(function(p,i){s.appendChild(sg('circle',{cx:p[0],cy:p[1],r:i%2?1:1.4,fill:'#fff','fill-opacity':.5-k*.25}))});
-  s.appendChild(sg('circle',{cx:48,cy:H-60-k*(H-110),r:12+k*6,fill:'#f7821b','fill-opacity':.9}));
   var gy=H-34;
   s.appendChild(sg('path',{d:'M0 '+gy+' Q80 '+(gy-12)+' 160 '+(gy-6)+' T320 '+(gy-8)+' V'+H+' H0Z',fill:'#2b1d14'}));
   s.appendChild(sg('path',{d:'M0 '+(gy+10)+' Q90 '+(gy+2)+' 170 '+(gy+8)+' T320 '+(gy+4)+' V'+H+' H0Z',fill:'#22170f'}));
@@ -2266,82 +2339,70 @@ function dayMap(par,nn){
   var lg2=h('div','');lg2.style.cssText='display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;font-size:12.5px;color:var(--mut)';
   legend.forEach(function(x){var i=h('span','');i.style.cssText='display:inline-flex;align-items:center;gap:6px';var d=h('i');d.style.cssText='width:12px;height:12px;border-radius:4px;background:'+x[0];i.appendChild(d);i.appendChild(document.createTextNode(x[1]));lg2.appendChild(i)});
   par.appendChild(lg2)}
+function dayRing(n,nn){
+  var S0=240,c=120,r=98,sw=15,pr=Math.max(0,Math.min(nn,90))/90*360;
+  var w=h('div','');w.style.cssText='position:relative;width:250px;max-width:100%;aspect-ratio:1;margin:8px auto 6px';
+  var sv2=sg('svg',{viewBox:'0 0 '+S0+' '+S0,width:'100%'});sv2.style.cssText='display:block;filter:drop-shadow(0 0 18px rgba(247,130,27,.2))';
+  function pt(a,q){var t=a*Math.PI/180;return [c+q*Math.sin(t),c-q*Math.cos(t)]}
+  function arc(a,b,col,op){var p1=pt(a,r),p2=pt(b,r);return sg('path',{d:'M'+p1[0]+' '+p1[1]+' A'+r+' '+r+' 0 '+((b-a)>180?1:0)+' 1 '+p2[0]+' '+p2[1],fill:'none',stroke:col,'stroke-width':sw,'stroke-linecap':'round','stroke-opacity':op})}
+  sv2.appendChild(sg('circle',{cx:c,cy:c,r:76,fill:'rgba(255,255,255,.025)',stroke:'rgba(255,255,255,.06)','stroke-width':1}));
+  [1,2,3,4].forEach(function(ph){var R=PRNG[ph],a=(R[0]-1)/90*360+3,b=R[1]/90*360-3,fe=Math.min(b,pr);
+    sv2.appendChild(arc(a,b,'#fff',.08));if(fe>a+.4)sv2.appendChild(arc(a,fe,PCOL[ph],1))});
+  if(nn>0&&n<=90){var m=pt(Math.max(pr,3),r);sv2.appendChild(sg('circle',{cx:m[0],cy:m[1],r:5,fill:'#fff'}))}
+  w.appendChild(sv2);
+  var ct=h('div','');ct.style.cssText='position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px';
+  var a1=h('div','',n>90?'🎉':n);a1.style.cssText='font-size:68px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-1px';
+  var a2=h('div','',n>90?'خلصت التحدّي':'من 90 يوم');a2.style.cssText='font-size:14px;color:var(--mut)';
+  ct.appendChild(a1);ct.appendChild(a2);w.appendChild(ct);return w}
 function ago(n){var d=new Date(Date.now()-n*864e5);return key(d)}
 
+var SETX=false,CKX=false;
 function rr(){
   root=document.getElementById('c90');if(!root)return;root.textContent='';
   if(S.pin&&!UNL){lock();return}
-  var top=h('div','card');var rw=h('div','row');rw.style.justifyContent='space-between';
-  var bk=h('button','g','→');bk.onclick=function(){gt(0)};rw.appendChild(h('b','','🌱 تحدّي 90 يوم'));rw.appendChild(bk);
-  top.appendChild(rw);root.appendChild(top);
   if(!S.start){startView();return}
-  var tabs=h('div','tabs');['اليوم','أدوات','طوارئ','تقدمي','العلم','إعدادات'].forEach(function(n,i){var b=h('button','tb'+(i===SUB?' on':''),n);b.style.fontSize='12px';b.style.padding='9px 2px';b.onclick=function(){SUB=i;rr();window.scrollTo(0,0)};tabs.appendChild(b)});
+  var tabs=h('div','tabs');[['اليوم',0],['طوارئ',2],['تقدّمي',3],['إعدادات',5]].forEach(function(v){var on=SUB===v[1];var b=h('button','tb'+(on?' on':''),v[0]);b.style.fontSize='13.5px';b.onclick=function(){SUB=v[1];rr();window.scrollTo(0,0)};tabs.appendChild(b)});
   root.appendChild(tabs);
-  [vToday,vTools,vSos,vStats,vSci,vSet][SUB]()
+  [vToday,vTools,vSos,vStats,vSci,vSet][SUB]();
 }
 
 function startView(){
-  var c=card(root,'برنامج 90 يوم مبني على أسس علمية');
+  var c=card(root,'برنامج 90 يوم');
   var ill=plantScene(0,150);ill.style.marginBottom='14px';c.insertBefore(ill,c.firstChild.nextSibling);
-  var p=h('div','s','مبني على مبادئ العلاج المعرفي السلوكي (CBT) وعلاج القبول والالتزام (ACT) والوقاية من الانتكاس بالانتباه الذهني (MBRP). هو أداة مساعدة ذاتية مش علاج، ولا يغني عن مختص.');p.style.cssText='line-height:1.9;margin-bottom:12px';c.appendChild(p);
-  [['1','الوعي والتحكم بالمحفزات','أيام 1 إلى 14','مراقبة ذاتية، ضبط المثيرات، قيمك وأسبابك'],
-   ['2','بناء المهارات','أيام 15 إلى 42','ركوب الموجة، سجل الأفكار، لو-إذن، التنشيط السلوكي'],
-   ['3','الدمج ومنع الانتكاس','أيام 43 إلى 70','خطة منع الانتكاس والتعامل مع الزلة بدون جلد'],
-   ['4','التثبيت','أيام 71 إلى 90','نمط حياة مستقر وخطة ما بعد التحدي']].forEach(function(x){
+  var p=h('div','s','برنامج بسيط على 90 يوم: مهام يومية، زر طوارئ، وإحصائيات لتقدّمك.');p.style.cssText='line-height:1.9;margin-bottom:12px';c.appendChild(p);
+  [['1','الوعي والتحكم بالمحفزات','أيام 1 إلى 14','بناء الروتين وإبعاد المثيرات'],
+   ['2','بناء المهارات','أيام 15 إلى 42','ثبّت العادات وتعامل مع الرغبة'],
+   ['3','الدمج ومنع الانتكاس','أيام 43 إلى 70','حافظ على تقدّمك'],
+   ['4','التثبيت','أيام 71 إلى 90','نمط حياة مستقر']].forEach(function(x){
     var r=h('div','meal');r.style.display='block';var a=h('div','','المرحلة '+x[0]+': '+x[1]);a.style.fontWeight='700';r.appendChild(a);r.appendChild(h('div','s',x[2]+' · '+x[3]));c.appendChild(r)});
-  var g=h('div','s','داخل التطبيق: مهام يومية حسب المرحلة، تسجيل مسائي، 6 أدوات (سجل أفكار، لو-إذن، قيمي، خطة منع الانتكاس، تمرين انتباه، فحوصات)، زر طوارئ، إحصائيات، وتبويب "العلم" بالمصادر والحدود.');g.style.cssText='margin-top:12px;line-height:1.9';c.appendChild(g);
-  var f=h('div','f');var wi=h('input');wi.placeholder='ليش بدي أبطل؟ (أهم أسبابي)';wi.value=S.why||'';f.appendChild(wi);c.appendChild(f);
-  var b=h('button','','ابدأ اليوم');b.style.cssText='width:100%;margin-top:12px';b.onclick=function(){S.why=wi.value.trim();S.start=today();sv();rr()};c.appendChild(b);
+  var b=h('button','','ابدأ اليوم');b.style.cssText='width:100%;margin-top:12px';b.onclick=function(){S.start=today();sv();rr()};c.appendChild(b);
   var n=h('div','s','إذا كانت الأمور صعبة أو بتأثر على حياتك، فالحكي مع مختص أو شخص موثوق قوة مش ضعف.');n.style.cssText='margin-top:10px;line-height:1.8';c.appendChild(n)}
 
 function vToday(){
   var n=dayNum(),nn=Math.min(n,90),ph=phase(nn),l=lg();
-  var hero=h('div','card');hero.style.padding='12px 12px 16px';
+  var hero=h('div','card');hero.style.padding='16px 16px 18px';
   var ts=tasksFor(nn),dn=ts.filter(function(t){return l.d[t.id]}).length,tp0=ts.length?dn/ts.length:0;
-  var scn=h('div','');scn.style.position='relative';scn.appendChild(plantScene(n>0?nn:0));
-  var ov=h('div','');ov.style.cssText='position:absolute;top:12px;right:14px;text-align:right;text-shadow:0 1px 8px rgba(0,0,0,.6)';
-  var bg1=h('div','',n>90?'🎉':n);bg1.style.cssText='font-size:44px;font-weight:800;line-height:1;color:var(--tx);font-variant-numeric:tabular-nums';
-  var sm1=h('div','',n>90?'خلصت التحدي':'من 90 يوم');sm1.style.cssText='font-size:13px;color:#d4d4d8;margin-top:2px';ov.appendChild(bg1);ov.appendChild(sm1);scn.appendChild(ov);hero.appendChild(scn);
-  var pb2=phaseBar(nn);pb2.style.marginTop='14px';hero.appendChild(pb2);
-  var pc=h('div','');pc.style.cssText='margin-top:12px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px';
+  hero.appendChild(dayRing(n,nn));
+  var pc=h('div','');pc.style.cssText='margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px';
   var dot=h('i');dot.style.cssText='width:10px;height:10px;border-radius:50%;background:'+PCOL[ph];pc.appendChild(dot);pc.appendChild(h('span','','المرحلة '+ph+': '+PN[ph]));hero.appendChild(pc);
-  var pd2=h('div','s',PD[ph]);pd2.style.cssText='line-height:1.9;margin-top:6px';hero.appendChild(pd2);
-  var tr2=h('div','');tr2.style.cssText='display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px;border-radius:14px;background:#0e0f12;border:1px solid var(--ln)';
-  var rg2=sg('svg',{width:52,height:52,viewBox:'0 0 52 52'});rg2.style.flex='none';
-  rg2.appendChild(sg('circle',{cx:26,cy:26,r:21,fill:'none',stroke:'rgba(255,255,255,.08)','stroke-width':6}));
-  rg2.appendChild(sg('circle',{cx:26,cy:26,r:21,fill:'none',stroke:'#60a5fa','stroke-width':6,'stroke-linecap':'round','stroke-dasharray':2*Math.PI*21,'stroke-dashoffset':2*Math.PI*21*(1-tp0),transform:'rotate(-90 26 26)'}));
-  var tt=h('div','');tt.appendChild(h('div','','مهام اليوم')).style.fontWeight='700';tt.appendChild(h('div','s',dn+' من '+ts.length+' · '+Math.round(tp0*100)+'%'));
-  tr2.appendChild(rg2);tr2.appendChild(tt);hero.appendChild(tr2);
-  if(MS[n]){var m=h('div','',MS[n]);m.style.cssText='margin-top:12px;padding:12px;border-radius:12px;background:rgba(247,130,27,.12);line-height:1.8;text-align:right';hero.appendChild(m)}
+  var tp=h('div','',TIPS[Math.min(nn,90)-1]);tp.style.cssText='margin-top:10px;font-size:14px;line-height:1.9;color:#c9ccd3;text-align:center';hero.appendChild(tp);
   var bt=h('div','row');bt.style.marginTop='14px';
   var ur=h('button','','🆘 رغبة هلأ');ur.style.cssText='flex:1;background:#7f1d1d;border-color:#b91c1c';ur.onclick=sos;
   var sl=h('button','o','سجّل زلّة');sl.onclick=slip;bt.appendChild(ur);bt.appendChild(sl);hero.appendChild(bt);root.appendChild(hero);
 
-  var tc=card(root,'رسالة اليوم');var tp=h('div','',TIPS[Math.min(nn,90)-1]);tp.style.cssText='line-height:2;font-size:15px';tc.appendChild(tp);
 
   var setupDone=SETUP.every(function(x){return S.setup[x[0]]});
-  if(!setupDone&&n<=14){var sc=card(root,'إعداد البيئة (مرة وحدة)');
-    SETUP.forEach(function(x){var r=h('div','meal');var cb=h('button','g',S.setup[x[0]]?'✅':'⬜');cb.style.cssText='font-size:22px;padding:4px 8px';cb.onclick=function(){S.setup[x[0]]=!S.setup[x[0]];sv();rr()};var t=h('div','',x[1]);t.style.cssText='flex:1;margin:0 8px;font-size:14px;line-height:1.7';if(S.setup[x[0]])t.style.opacity='.5';r.appendChild(cb);r.appendChild(t);sc.appendChild(r)})}
+  if(!setupDone&&n<=14){var sc=card(root,'إعداد البيئة · '+SETUP.filter(function(x){return S.setup[x[0]]}).length+'/'+SETUP.length+'  '+(SETX?'▴':'▾'));var sh=sc.querySelector('h3');sh.style.cursor='pointer';if(!SETX){sh.style.border='0';sh.style.margin='0';sh.style.padding='0'}sh.onclick=function(){SETX=!SETX;rr()};
+    if(SETX)SETUP.forEach(function(x){var r=h('div','meal');var cb=h('button','g',S.setup[x[0]]?'✅':'⬜');cb.style.cssText='font-size:22px;padding:4px 8px';cb.onclick=function(){S.setup[x[0]]=!S.setup[x[0]];sv();rr()};var t=h('div','',x[1]);t.style.cssText='flex:1;margin:0 8px;font-size:14px;line-height:1.7';if(S.setup[x[0]])t.style.opacity='.5';r.appendChild(cb);r.appendChild(t);sc.appendChild(r)})}
 
   var tk=card(root,'مهام اليوم');
   var hd=tk.querySelector('h3');hd.textContent='مهام اليوم ('+dn+'/'+ts.length+')';
   CATS.forEach(function(cat){var cs=ts.filter(function(t){return t.c===cat});if(!cs.length)return;
-    var g=h('div','s',CI[cat]+' '+cat);g.style.cssText='margin:10px 0 2px;font-weight:700';tk.appendChild(g);
+    
     cs.forEach(function(t){var ok=!!l.d[t.id];var r=h('div','meal');var cb=h('button','g',ok?'✅':'⬜');cb.style.cssText='font-size:22px;padding:4px 8px';cb.onclick=function(){l.d[t.id]=!l.d[t.id];upd();rr()};var tx=h('div','',t.t);tx.style.cssText='flex:1;margin:0 8px;font-size:14px;line-height:1.7';if(ok)tx.style.opacity='.5';r.appendChild(cb);r.appendChild(tx);tk.appendChild(r)})});
   var ed=h('button','g','تخصيص المهام');ed.style.marginTop='6px';ed.onclick=editTasks;tk.appendChild(ed);
 
-  var ck=card(root,'تسجيل المساء');
-  function slider(lbl,key2,min,max,fmt){var w=h('div','');w.style.marginTop='10px';var s2=h('div','s',lbl+': '+fmt(l[key2]));w.appendChild(s2);var rg=h('input');rg.type='range';rg.min=min;rg.max=max;rg.value=l[key2];rg.style.cssText='width:100%;margin:6px 0;padding:0';rg.oninput=function(){l[key2]=+rg.value;s2.textContent=lbl+': '+fmt(l[key2]);sv()};w.appendChild(rg);ck.appendChild(w)}
-  slider('مستوى الرغبة','u',0,10,function(v){return v+' من 10'});
-  slider('الطاقة','e',0,10,function(v){return v+' من 10'});
-  slider('ساعات النوم','sl',0,12,function(v){return v+' ساعة'});
-  var m1=h('div','s','المزاج:');m1.style.marginTop='10px';ck.appendChild(m1);var mc=h('div','chips');
-  ['ممتاز','عادي','تعبان','ضغط','حزين'].forEach(function(x){chip(mc,x,l.m===x,function(){l.m=l.m===x?'':x;sv();rr()})});ck.appendChild(mc);
-  var m2=h('div','s','المحفزات اللي حسّيت فيها:');m2.style.marginTop='10px';ck.appendChild(m2);var tr=h('div','chips');
-  CTX.forEach(function(x){chip(tr,x,l.t.indexOf(x)>=0,function(){var i=l.t.indexOf(x);if(i>=0)l.t.splice(i,1);else l.t.push(x);sv();rr()})});ck.appendChild(tr);
-  var ni=h('input');ni.placeholder='ملاحظة أو خاطرة (اختياري)';ni.value=l.n||'';ni.style.marginTop='10px';ni.oninput=function(){l.n=ni.value;sv()};ck.appendChild(ni);
-
-  if(n%7===0&&n>0&&n<=90){var wc=card(root,'مراجعة الأسبوع '+(n/7));var q=h('div','',WK[(n/7-1)%WK.length]);q.style.cssText='line-height:1.9;font-size:15px';wc.appendChild(q);var wi=h('input');wi.placeholder='اكتب جوابك';wi.value=S.wk[n]||'';wi.style.marginTop='8px';wi.oninput=function(){S.wk[n]=wi.value;sv()};wc.appendChild(wi)}
+  var ck=card(root,'مستوى الرغبة اليوم');var s2=h('div','',l.u+' من 10');s2.style.cssText='font-size:15px;font-weight:700';ck.appendChild(s2);var rg=h('input');rg.type='range';rg.min=0;rg.max=10;rg.value=l.u;rg.style.cssText='width:100%;margin:8px 0 0;padding:0';rg.oninput=function(){l.u=+rg.value;s2.textContent=l.u+' من 10';sv()};ck.appendChild(rg);
 }
 
 function vSos(){
@@ -2587,5 +2648,14 @@ var _g=gt;gt=function(n){_g(n);if(n!==9)btn.style.display='none'};
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})</script>
 <script>['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},{passive:false})});var _lt=0;document.addEventListener('touchend',function(e){var n=Date.now();if(n-_lt<300&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))e.preventDefault();_lt=n},{passive:false})</script>
+<script>
+(function(){try{
+var T={0:['🏠','اليوم','نظرة سريعة على يومك'],1:['🍽','الأكل','سجّل وجباتك وتابع السعرات والماكروز'],2:['📊','التقارير','إحصائياتك وتقدّمك بالأرقام'],3:['🎯','الخطة','أهدافك وخطتك'],4:['🏋️','التمارين','برنامجك وتقدّمك بالأوزان'],5:['🕌','صلاتي','تتبّع صلواتك ومواقيتها'],6:['💊','أدويتي','أدويتك ومواعيدها'],7:['🛟','إنقاذ','دعم فوري وقت الحاجة'],9:['🌱','تحدّي 90 يوم','']};
+var hd=document.querySelector('.hd'),e=document.createElement('div');e.id='pgh';
+e.innerHTML='<span class="pi"></span><div><h1></h1><p></p></div>';hd.parentNode.insertBefore(e,hd.nextSibling);
+function pg(n){var t=T[n];e.style.display=t?'':'none';if(!t)return;e.querySelector('.pi').textContent=t[0];e.querySelector('h1').textContent=t[1];e.querySelector('p').textContent=t[2];e.querySelector('p').style.display=t[2]?'':'none'}
+var g0=window.gt;window.gt=function(n){var r=g0.apply(this,arguments);pg(n);var b=document.querySelector('#bn button.on');if(b&&b.scrollIntoView)b.scrollIntoView({inline:'center',block:'nearest'});return r};
+pg(+document.body.dataset.tab||0)}catch(x){}})();
+</script>
 </body>
 </html>
