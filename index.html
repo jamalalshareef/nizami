@@ -221,7 +221,7 @@ h3{padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--ln)}
   <div id="p2">
     <label class="fl"><span>اشرح للذكاء الاصطناعي شو هالأكل (اختياري)</span><textarea id="tx2" rows="3" placeholder="مثلاً: صحن مقلوبة دجاج بدون عظم، معه سلطة وخيار لبن. أو: ساندويش شاورما فيه ثوم وبطاطا"></textarea></label>
     <div class="f"><input id="gr2" type="number" inputmode="decimal" placeholder="الوزن الكلي بالغرام (اختياري)"></div>
-    <div class="f" id="kr" style="display:none"><input id="ki" type="password" placeholder="مفتاح Gemini (يبدأ بـ AIza)"><button id="ks" style="white-space:nowrap">حفظ</button><button id="kt" class="o" style="white-space:nowrap">اختبار</button></div>
+    <div class="f" id="kr" style="display:none"><input id="ki" type="password" placeholder="مفتاح Gemini (يبدأ بـ AIza أو AQ.)"><button id="ks" style="white-space:nowrap">حفظ</button><button id="kt" class="o" style="white-space:nowrap">اختبار</button></div>
     <div class="f"><button id="cam" style="flex:1">صوّر</button><button id="gal" style="flex:1">استديو</button></div>
     <div class="f"><button id="txe" class="o" style="flex:1">قدّر من الوصف بدون صورة</button></div>
     <input type="file" id="fc" accept="image/*" capture="environment" hidden><input type="file" id="fg" accept="image/*" hidden>
@@ -521,7 +521,7 @@ function shrink(f){return new Promise(function(res,rej){
     c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
     URL.revokeObjectURL(u);c.toBlob(function(b){b?res(b):rej()},'image/jpeg',.75)};
   im.onerror=rej;im.src=u})}
-function fx(u,o){var c=new AbortController(),t=setTimeout(function(){c.abort()},18000);o.signal=c.signal;return fetch(u,o).finally(function(){clearTimeout(t)})}
+function fx(u,o){return new Promise(function(res,rej){var t=setTimeout(function(){var e=new Error('timeout');e.name='AbortError';rej(e)},18000);fetch(u,o).then(function(r){clearTimeout(t);res(r)},function(e){clearTimeout(t);rej(e)})})}
 function slp(ms){return new Promise(function(r){setTimeout(r,ms)})}
 async function gem(parts){
   var k=akey();if(!k){msg('أولاً الصق مفتاح Gemini المجاني بالخانة فوق (من aistudio.google.com) واضغط حفظ.');$('kr').style.display='';throw ERR}
@@ -601,7 +601,7 @@ $('mnb').onclick=async function(){
     s.textContent='تعدّل: '+(r.why||'حسب ملاحظتك')+' (من '+Math.round(k0)+' إلى '+Math.round(k)+' سعرة). راجع الأرقام قبل الإضافة.'
   }catch(e){s.textContent=(e===ERR?($('st').textContent||'تعذّر الاتصال'):'ما قدرت أعدّل ('+(e&&e.message||'خطأ')+'). جرّب مرة ثانية.')}
   b.disabled=false};
-$('ai').onclick=function(){tab(2);$('kr').style.display='';dlg('اسم النموذج (اتركه الافتراضي إلا إذا طلعت رسالة خطأ)',[['',localStorage.getItem('cal_model')||'gemini-flash-latest']],function(v){if(v[0])localStorage.setItem('cal_model',v[0])})};
+$('ai').onclick=function(){gt(1);tab(2);$('kr').style.display='';dlg('اسم النموذج (اتركه الافتراضي إلا إذا طلعت رسالة خطأ)',[['',localStorage.getItem('cal_model')||'gemini-flash-latest']],function(v){if(v[0])localStorage.setItem('cal_model',v[0])})};
 $('ks').onclick=function(){var v=$('ki').value.replace(/[^\x21-\x7E]/g,'');if(v.length<20){msg('المفتاح قصير، تأكد إنك نسخته كامل.');return}try{localStorage.setItem('cal_key',v)}catch(e){msg('المتصفح ما بيسمح بحفظ المفتاح.');return}$('ki').value='';$('kr').style.display='none';msg('انحفظ المفتاح. صوّر هلأ.')};
 if(!akey())$('kr').style.display='';
 $('kt').onclick=async function(){var k=($('ki').value||'').replace(/[^\x21-\x7E]/g,'')||akey();if(!k){msg('الصق المفتاح أول.');return}msg('عم أختبر الاتصال...');
@@ -2645,6 +2645,59 @@ ti.addEventListener('click',function(){c++;clearTimeout(tm);tm=setTimeout(functi
 var _g=gt;gt=function(n){_g(n);if(n!==9)btn.style.display='none'};
 })();
 
+</script>
+<script>
+(function(){try{
+function g(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
+function sv(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function h(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function cp(v,b){var ok=false;try{if(navigator.clipboard){navigator.clipboard.writeText(v);ok=true}}catch(e){}
+  if(!ok){try{var t=document.createElement('textarea');t.value=v;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}catch(e){}}
+  var o=b.textContent;b.textContent='اننسخ ✓';setTimeout(function(){b.textContent=o},1500)}
+function ro(v){var i=h('input');i.value=v;i.readOnly=true;i.dir='ltr';i.style.cssText='text-align:left;font-size:14px;margin-top:8px';i.onfocus=function(){i.select()};return i}
+var ov=null,st=0,changed=false,code=g('cal_nt')||('nizami-'+Math.random().toString(36).slice(2,8)+Math.random().toString(36).slice(2,8));
+function end(){if(ov){ov.remove();ov=null}sv('cal_wiz','1');if(changed)location.reload()}
+function show(){
+  if(!ov){ov=h('div');ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:16px;z-index:11';document.body.appendChild(ov)}
+  ov.textContent='';
+  var c=h('div','card');c.style.cssText='width:100%;max-width:420px;margin:0;max-height:90vh;overflow:auto';
+  function p(t){var d=h('div','s',t);d.style.cssText='margin-top:8px;line-height:1.9;white-space:pre-line;font-size:13.5px';c.appendChild(d);return d}
+  function row(){var r=h('div','f');r.style.marginTop='14px';c.appendChild(r);return r}
+  function btn(t,cls,fn,fl){var b=h('button',cls||'',t);b.style.flex=fl||'1';b.onclick=fn;return b}
+  if(st===0){
+    c.appendChild(h('h3','','أهلاً فيك 👋'));
+    p('ثلاث خطوات سريعة بتشغّل الصور والذكاء الاصطناعي وخطواتك على تلفونك. بتاخد دقيقتين.\n\nالإعدادات بتنحفظ على هالتلفون بس.');
+    var r=row();r.appendChild(btn('تخطّي','o',end));r.appendChild(btn('يلا نبدأ',0,function(){st=1;show()},'2'));
+  }else if(st===1){
+    c.appendChild(h('h3','','١ من ٣ · الصور والذكاء الاصطناعي'));
+    p('1) افتح الرابط تحت وسجّل دخول بحساب Google.\n2) اضغط Create API key وانسخ المفتاح (بيبدأ بـ AIza أو AQ.).\n3) ارجع هون والصقه بالخانة.');
+    var a=h('a','',' فتح aistudio.google.com');a.href='https://aistudio.google.com/apikey';a.target='_blank';a.rel='noopener';
+    a.style.cssText='display:block;text-align:center;margin-top:10px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.14);color:var(--ac);text-decoration:none;font-weight:700';c.appendChild(a);
+    var ki=h('input');ki.type='password';ki.placeholder='الصق المفتاح هون';ki.dir='ltr';ki.style.marginTop='10px';c.appendChild(ki);
+    var m=h('div','s','');m.style.cssText='margin-top:6px;color:#f87171;min-height:18px';c.appendChild(m);
+    var r=row();r.appendChild(btn('تخطّي','o',function(){st=2;show()}));
+    r.appendChild(btn('حفظ والتالي',0,function(){var v=ki.value.replace(/[^\x21-\x7E]/g,'');if(v.length<20){m.textContent='المفتاح قصير، تأكد إنك نسخته كامل.';return}sv('cal_key',v);changed=true;st=2;show()},'2'));
+  }else if(st===2){
+    c.appendChild(h('h3','','٢ من ٣ · الخطوات (آيفون)'));
+    p('هاد الكود الخاص فيك. الآيفون بيبعت خطواتك له والتطبيق بيجيبها. لا تشاركه مع حدا.');
+    c.appendChild(ro(code));
+    var cb=btn('نسخ الكود','o',function(){cp(code,cb)});cb.style.cssText='width:100%;margin-top:8px';c.appendChild(cb);
+    p('افتح تطبيق الاختصارات (Shortcuts):\n1) أتمتة ← + ← وقت اليوم. اختار 9 ص، يومياً، وفعّل تشغيل فوراً. كرر نفس الشي لـ 3 م و9 م.\n2) أضف الإجراءات بالترتيب: Find Health Samples (النوع: الخطوات، التاريخ: اليوم) ← Calculate Statistics (المجموع) ← Get Contents of URL.\n3) الرابط هاد، والطريقة POST، ونص الطلب (Request Body) = الرقم الناتج:');
+    var url='https://ntfy.sh/'+code;c.appendChild(ro(url));
+    var ub=btn('نسخ الرابط','o',function(){cp(url,ub)});ub.style.cssText='width:100%;margin-top:8px';c.appendChild(ub);
+    var r=row();r.appendChild(btn('تخطّي','o',function(){st=3;show()}));
+    r.appendChild(btn('خلصت الإعداد',0,function(){sv('cal_nt',code);changed=true;st=3;show()},'2'));
+  }else{
+    c.appendChild(h('h3','','جاهز ✓'));
+    var k=!!g('cal_key'),n=!!g('cal_nt');
+    p((k?'✓ الصور والذكاء الاصطناعي مفعّلة':'• الصور: ما انضاف مفتاح')+'\n'+(n?'✓ الخطوات انربطت':'• الخطوات: ما انربطت')+'\n\nبتقدر ترجع تفتح هالشاشة من تبويب الخطة ← إعداد سريع.');
+    var r=row();r.appendChild(btn('تمام',0,end));
+  }
+  ov.appendChild(c)}
+var a=document.getElementById('ai');
+if(a&&a.parentNode){var b=h('button','g','إعداد سريع');b.onclick=function(){st=0;show()};a.parentNode.insertBefore(b,a)}
+if(!g('cal_wiz')&&!g('cal_key')&&!g('cal_nt'))setTimeout(show,700);
+}catch(e){}})();
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})</script>
 <script>['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},{passive:false})});var _lt=0;document.addEventListener('touchend',function(e){var n=Date.now();if(n-_lt<300&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))e.preventDefault();_lt=n},{passive:false})</script>
