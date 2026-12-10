@@ -943,8 +943,8 @@ function pushEnable(){
   Promise.resolve(pp).then(function(p){if(p!=='granted')throw new Error('الإذن مرفوض. فعّله من إعدادات الآيفون ← الإشعارات ← نظامي.');return pwReq('/vapid','GET')})
   .then(function(j){if(!j.pub)throw new Error('رابط السيرفر مش صحيح.');return navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription().then(function(s){return s?s.unsubscribe():0}).then(function(){return reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(j.pub)})})})})
   .then(function(s){PS=s.toJSON();try{localStorage.setItem('cal_ps',JSON.stringify(PS))}catch(e){}return pwReq('/sync','POST',{sub:PS,items:pItems()})})
-  .then(function(j){if(j._s===401)throw new Error('كلمة السر غلط.');if(!j.ok)throw new Error('السيرفر رفض الطلب.');tst('تم التفعيل ✓ ('+j.n+' تنبيه). لحظة وبتوصلك رسالة تجربة.');return pwReq('/test','POST')})
-  .then(function(j){if(j&&j._s&&j._s!==200)tst('السيرفر اشتغل بس Apple رفضت الرسالة (رمز '+j.status+').')})
+  .then(function(j){if(j._s===401)throw new Error('كلمة السر غلط.');if(!j.ok)throw new Error('السيرفر رفض الطلب'+(j.err?' ['+j.err+']':'')+'.');tst('تم التفعيل ✓ ('+j.n+' تنبيه). لحظة وبتوصلك رسالة تجربة.');return pwReq('/test','POST')})
+  .then(function(j){if(j&&j._s&&j._s!==200)tst(j.err?('خطأ بالسيرفر ['+j.err+']'):'السيرفر اشتغل بس Apple رفضت الرسالة (رمز '+j.status+').')})
   .catch(function(e){tst(e&&e.message&&!/fetch|Load failed|NetworkError|headers|ISO-8859/i.test(e.message)?e.message:'ما قدرت أوصل للسيرفر ('+(e&&e.message?String(e.message).slice(0,60):'')+'). تأكد من الرابط وكلمة السر.')})}
 function pushDlg(){
   dlg('إشعارات حقيقية',[['الحالة: '+(PS?'مفعّلة ✓':'مش مفعّلة')+'\nالإشعارات بتوصلك حتى لو التطبيق مسكّر، عن طريق سيرفر Cloudflare مجاني (طريقة الإعداد بملف الشرح).\n\nرابط السيرفر:',PW],['كلمة السر:',PT]],function(v){
